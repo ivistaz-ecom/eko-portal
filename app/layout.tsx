@@ -3,8 +3,8 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: {
-    default: 'eKO Frontend',
-    template: '%s · eKO Frontend',
+    default: 'eKO',
+    template: '%s · eKO',
   },
   description: 'HCCB employee intranet',
   robots: { index: false, follow: false },

@@ -1,15 +1,19 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { getCurrentUser } from '@/lib/server-api';
-import FizzWelcome from '@/components/FizzWelcome';
+import HomeBanner from '@/components/HomeBanner';
+import WelcomeSetup from '@/components/WelcomeSetup';
 import { languageName } from '@/lib/languages';
 import { humanDuration } from '@/lib/duration';
 
 export const metadata: Metadata = { title: 'Home' };
 export const dynamic = 'force-dynamic';
 
+type Search = Promise<Record<string, string | string[] | undefined>>;
+
 /** Placeholder home: confirms sign-in and shows what was saved. The portal UI is the next build step. */
-export default async function HomePage() {
+export default async function HomePage({ searchParams }: { searchParams: Search }) {
+  const sp = await searchParams;
+  const fromLogin = (Array.isArray(sp.welcome) ? sp.welcome[0] : sp.welcome) === '1';
   const me = await getCurrentUser();
   if (!me.ok) return null; // layout already redirects
   const u = me.user;
@@ -19,6 +23,8 @@ export default async function HomePage() {
     ['Email', u.email],
     ['Phone', u.phone],
     ['Language', languageName(u.language)],
+    ['Function', u.jobFunction],
+    ['Location', u.workLocation],
     ['City', u.city],
     ['Department', u.department],
     ['Job title', u.jobTitle],
@@ -27,8 +33,10 @@ export default async function HomePage() {
   ];
 
   return (
+    <>
+    <WelcomeSetup user={u} openOnLogin={fromLogin} />
+    <HomeBanner firstName={u.name.split(' ')[0]} />
     <main className="pt-main">
-      <Suspense><FizzWelcome firstName={u.name.split(' ')[0]} /></Suspense>
       <h1>Hello, {u.name.split(' ')[0]}</h1>
       <section className="pt-card" aria-labelledby="profile-h">
         <h2 id="profile-h">Your eKO profile</h2>
@@ -42,5 +50,6 @@ export default async function HomePage() {
         For your security, eKO signs you out after {humanDuration(me.session.idleTimeoutMinutes)} without activity.
       </p>
     </main>
+    </>
   );
 }

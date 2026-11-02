@@ -70,9 +70,12 @@ export default function LoginForm(p: Props) {
     setFieldErr(err);
     if (err) { emailRef.current?.focus(); return; }
     setBusy(true);
+    const r = btnRef.current?.getBoundingClientRect();
+    const x = r ? r.left + r.width / 2 : window.innerWidth * 0.3;
+    const y = r ? r.top + r.height / 2 : window.innerHeight * 0.72;
+    sessionStorage.setItem('eko-zoom-from', `${Math.round(x)},${Math.round(y)}`);
     const q = new URLSearchParams({ email: email.trim().toLowerCase(), remember: String(remember) });
     if (p.next) q.set('next', p.next);
-    // Hand over to Microsoft: password + Microsoft Authenticator happen there.
     window.location.assign(`/api/auth/login?${q.toString()}`);
   }
 

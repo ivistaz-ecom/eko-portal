@@ -9,6 +9,8 @@ export type EkoUser = {
   city: string | null;
   department: string | null;
   jobTitle: string | null;
+  jobFunction: string | null;
+  workLocation: string | null;
   photoUrl: string | null;
   role: 'super_admin' | 'admin' | 'employee';
   lastLoginAt: string | null;

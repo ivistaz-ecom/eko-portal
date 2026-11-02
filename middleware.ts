@@ -18,7 +18,12 @@ export function middleware(req: NextRequest) {
     if (pathname !== '/' && pathname !== '/home') url.searchParams.set('next', pathname + search);
     return NextResponse.redirect(url);
   }
-  return NextResponse.next();
+
+  const requestHeaders = new Headers(req.headers);
+  if (pathname === '/home' && req.nextUrl.searchParams.get('welcome') === '1') {
+    requestHeaders.set('x-eko-welcome', '1');
+  }
+  return NextResponse.next({ request: { headers: requestHeaders } });
 }
 
 export const config = {

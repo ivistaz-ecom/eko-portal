@@ -9,10 +9,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
     "next": "15.5.28",
     "react": "19.2.9",
     "react-dom": "19.2.9",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
     "@types/node": "22.15.3",
