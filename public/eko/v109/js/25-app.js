@@ -203,13 +203,13 @@ const LEARN = [
   { t: 'Reading your payslip', m: 'Guide · HR', d: '3 min', col: 'lt-ochre', icon: 'card' }
 ];
 const QL_ALL = {
-  hrdesk: { t: 'HR Helpdesk', icon: 'chat', col: 'b-red', d: 'Ask HR a question', m: 'HR Helpdesk opens here' },
-  it: { t: 'IT Support', icon: 'monitor', col: 'b-blue', d: 'Raise a ServiceNow ticket', m: 'IT Support opens in ServiceNow' },
-  leave: { t: 'Leave & Attendance', icon: 'calendar', col: 'b-yellow', d: 'Apply and track leave', go: '/hr' },
-  pay: { t: 'Payslips', icon: 'card', col: 'b-green', d: 'View payslips in Workday', m: 'Payslips open in Workday' },
-  dir: { t: 'Directory', icon: 'user', col: 'b-teal', d: 'Find a colleague', go: '/hr' },
-  docs: { t: 'Documents', icon: 'doc', col: 'b-soft', d: 'Policies and SharePoint files', m: 'Documents open in SharePoint' },
-  learn: { t: 'Learning', icon: 'cap', col: 'b-orange', d: 'Courses and certifications', go: '/hr' },
+  hrdesk: { t: 'HR Helpdesk', icon: 'chat', col: 'b-red', d: 'Coming soon', m: 'HR Helpdesk is coming soon', soon: true },
+  it: { t: 'IT Support', icon: 'monitor', col: 'b-blue', d: 'Coming soon', m: 'IT Support is coming soon', soon: true },
+  leave: { t: 'Attendance', icon: 'calendar', col: 'b-yellow', d: 'Beeforce', m: 'Opening Beeforce', href: "https://app.beeforce.in/landing-page" },
+  pay: { t: 'Payroll', icon: 'card', col: 'b-green', d: 'Dayforce', m: 'Opening Dayforce', href: "https://ess.dayforce.com/ACS" },
+  dir: { t: 'Directory', icon: 'user', col: 'b-teal', d: 'Coming soon', m: 'Directory is coming soon', soon: true },
+  docs: { t: 'HR policies', icon: 'doc', col: 'b-soft', d: 'SharePoint', m: 'Opening HR policies', href: "https://hccbplcoke.sharepoint.com/sites/HCCBPL-MyOrganization/Pages/HRAwarenessPolicies.aspx" },
+  learn: { t: 'Learning', icon: 'cap', col: 'b-orange', d: 'Coming soon', m: 'Learning is coming soon', soon: true },
   events: { t: 'Events', icon: 'calendar', col: 'b-blue', d: 'Upcoming calendar items', go: '/calendar' }
 };
 const QL_DEFAULT = ['hrdesk', 'it', 'leave', 'pay', 'dir', 'docs', 'learn', 'events'];
@@ -304,19 +304,12 @@ function homeSay() {
 
 /* ---------- departments and tools (eKO tiles) ---------- */
 const DEPTS = [
-  { id: 'hr', lbl: 'HR', icon: 'users', col: 'b-red', items: [
-    { t: 'HR policies', icon: 'doc', go: '/svc?k=hrpolicies' }, { t: 'Third party HR portals', icon: 'link', ext: true }, { t: 'Visitor management', icon: 'userplus', ext: true },
-    { t: 'Internal job portal', icon: 'briefcase', ext: true }, { t: 'Employee referral', icon: 'users', go: '/svc?k=referral' }] },
-  { id: 'fin', lbl: 'Finance, procurement and compliance', icon: 'wallet', col: 'b-green', items: [
-    { t: 'Finance corner', icon: 'rupee', go: '/svc?k=finance' }, { t: 'Procurement', icon: 'cart', go: '/svc?k=procurement' }, { t: 'Compliance policies', icon: 'shield', go: '/svc?k=compliance' }] },
-  { id: 'conv', lbl: 'Conveyance and utilities', icon: 'card', col: 'b-orange', items: [
-    { t: 'Conveyance', icon: 'card', go: '/svc?k=conveyance' }, { t: 'Utilities', icon: 'key', go: '/svc?k=utilities' }] },
-  { id: 'learn', lbl: 'Learning and external sites', icon: 'cap', col: 'b-yellow', items: [
-    { t: 'Learning and development site', icon: 'cap', ext: true }, { t: 'Work That Matters', icon: 'target', ext: true }] },
-  { id: 'comm', lbl: 'Community', icon: 'chat', col: 'b-teal', items: [
-    { t: 'Employee resource groups (Viva Engage)', icon: 'chat', ext: true }] },
-  { id: 'sup', lbl: 'Support', icon: 'chat', col: 'b-red', items: [
-    { t: 'Contact support', icon: 'chat', xo: 'support' }, { t: 'IT Support ticket', icon: 'monitor', m: 'IT Support opens in ServiceNow' }, { t: 'HR Helpdesk', icon: 'users', go: '/hr' }, { t: 'Give feedback', icon: 'mail', xo: 'feedback' }] },
+  { id: 'hr', lbl: 'HR', icon: 'users', col: 'b-red', items: [{ t: "HR policies", icon: 'doc', ext: true, href: "https://hccbplcoke.sharepoint.com/sites/HCCBPL-MyOrganization/Pages/HRAwarenessPolicies.aspx" }, { t: "HR portal (Aprajitha)", icon: 'link', ext: true, href: "https://login.simplianceglobal.com/sso_login/sso_login_native/" }, { t: "SuccessFactors", icon: 'target', ext: true, href: "https://performancemanager10.successfactors.com/sf/goals?bplte_company=hindustancP&_s.crb=8cSXN%252fr1q9%252b5CaUljBiB5MMBmRp4DX2nMHHAyd3h9E4%253d" }, { t: "Payroll (Dayforce)", icon: 'rupee', ext: true, href: "https://ess.dayforce.com/ACS" }, { t: "Payroll ESS (HGS)", icon: 'rupee', ext: true, href: "https://ess.hgsbs.com/sso/HCCBPL_IdP/saml_rec" }, { t: "Attendance (Beeforce)", icon: 'calendar', ext: true, href: "https://app.beeforce.in/landing-page" }, { t: "Visitor management", icon: 'userplus', ext: true, href: "https://app.happy-visitor.com/visitor_management/ssoEmployeeCreateVisit" }, { t: "Celebrating You points (Tallect)", icon: 'award', ext: true, href: "https://coca-cola.tallect.com/home" }, { t: "Employee wellness (Zyla)", icon: 'heart', ext: true, href: "https://navigo.zyla.in/" }, { t: "Internal job openings", icon: 'briefcase', soon: true }, { t: "Employee referral", icon: 'users', soon: true }] },
+  { id: 'fin', lbl: 'Finance, procurement and compliance', icon: 'wallet', col: 'b-green', items: [{ t: "Finance corner", icon: 'rupee', soon: true }, { t: "Procurement", icon: 'cart', soon: true }, { t: "Compliance policies", icon: 'shield', soon: true }] },
+  { id: 'conv', lbl: 'Conveyance and utilities', icon: 'card', col: 'b-orange', items: [{ t: "Conveyance", icon: 'card', soon: true }, { t: "Utilities", icon: 'key', soon: true }] },
+  { id: 'learn', lbl: 'Learning and external sites', icon: 'cap', col: 'b-yellow', items: [{ t: "Know your HCCB acronyms", icon: 'book', ext: true, href: "https://hccbplcoke.sharepoint.com/sites/HCCBPL-MyOrganization/CSR%20Images%20%20photos/april%2023/Know%20your%20HCCB%20acronym_v9_14th%20oct.pdf?ga=1" }, { t: "Learning and development site", icon: 'cap', soon: true }, { t: "Work That Matters", icon: 'target', soon: true }] },
+  { id: 'comm', lbl: 'Community', icon: 'chat', col: 'b-teal', items: [{ t: "Employee resource groups (Viva Engage)", icon: 'chat', soon: true }] },
+  { id: 'sup', lbl: 'Support', icon: 'chat', col: 'b-red', items: [{ t: "KO Chat", icon: 'chat', ext: true, href: "https://teams.microsoft.com/l/app/ce8c2c75-42fb-49b8-b4ba-57e9adc3ccb1?source=app-profile-card" }, { t: 'Contact support', icon: 'chat', xo: 'support' }, { t: "IT Support ticket", icon: 'monitor', soon: true }, { t: "HR Helpdesk", icon: 'users', soon: true }, { t: 'Give feedback', icon: 'mail', xo: 'feedback' }] }
 ];
 const PAGES = [
   { t: 'Home', go: '/home', icon: 'home', col: 'b-yellow', d: 'Your day at a glance' },
@@ -711,8 +704,8 @@ function v4Conveyor() {
   return `<section class="fold f-conv rv" aria-label="On the conveyor">
     <div class="fw">${fhead('Shoutouts &amp; Milestones', 'On the Conveyor.', { light: 1, sub: 'Moments from the eKO community, rolling past.', right: `<a class="lnk l" href="#/community">Open feed ${ic('arrow', 16)}</a>` })}</div>
     <div class="belts ${S.beltPaused ? 'paused' : ''}" id="belts">
-      <div class="belt"><div class="bt-tr">${row(SHOUTS)}</div></div>
-      <div class="belt rev"><div class="bt-tr">${row(SHOUTS.slice().reverse())}</div></div>
+      <div class="belt"><div class="bt-tr">${row([{ ini: '', icon2: 'award', col: 'lt-red', tag: 'Award', icon: 'award', html: "<strong>Top Employer 2026</strong> Our people practices, now recognised globally <button class=\"eko-rm\" data-eko-read=\"award-top-employer\">Read more</button>" }, { ini: '', icon2: 'award', col: 'lt-teal', tag: 'Award', icon: 'award', html: "<strong>ET BrandEquity Shark Awards 2026</strong> GreenSweep: Driving Sustainability Through Community Engagement <button class=\"eko-rm\" data-eko-read=\"award-et-shark\">Read more</button>" }, { ini: '', icon2: 'award', col: 'lt-ochre', tag: 'Award', icon: 'award', html: "<strong>Pro MFG Manufacturing Confluence 2026</strong> Leading with Safety, Winning with Purpose <button class=\"eko-rm\" data-eko-read=\"award-pro-mfg\">Read more</button>" }, { ini: '', icon2: 'award', col: 'lt-red', tag: 'Award', icon: 'award', html: "<strong>Best Boiler Award</strong> Bidadi factory wins Best Boiler Award <button class=\"eko-rm\" data-eko-read=\"award-bidadi-boiler\">Read more</button>" }])}</div></div>
+      <div class="belt rev"><div class="bt-tr">${row([{ ini: '', icon2: 'award', col: 'lt-red', tag: 'Award', icon: 'award', html: "<strong>Top Employer 2026</strong> Our people practices, now recognised globally <button class=\"eko-rm\" data-eko-read=\"award-top-employer\">Read more</button>" }, { ini: '', icon2: 'award', col: 'lt-teal', tag: 'Award', icon: 'award', html: "<strong>ET BrandEquity Shark Awards 2026</strong> GreenSweep: Driving Sustainability Through Community Engagement <button class=\"eko-rm\" data-eko-read=\"award-et-shark\">Read more</button>" }, { ini: '', icon2: 'award', col: 'lt-ochre', tag: 'Award', icon: 'award', html: "<strong>Pro MFG Manufacturing Confluence 2026</strong> Leading with Safety, Winning with Purpose <button class=\"eko-rm\" data-eko-read=\"award-pro-mfg\">Read more</button>" }, { ini: '', icon2: 'award', col: 'lt-red', tag: 'Award', icon: 'award', html: "<strong>Best Boiler Award</strong> Bidadi factory wins Best Boiler Award <button class=\"eko-rm\" data-eko-read=\"award-bidadi-boiler\">Read more</button>" }].slice().reverse())}</div></div>
       <button class="belt-pp" data-act="beltPP" aria-pressed="${!!S.beltPaused}" aria-label="${S.beltPaused ? 'Play the conveyor' : 'Pause the conveyor'}">${ic(S.beltPaused ? 'play' : 'pause', 20)}</button>
     </div>
   </section>`;
@@ -968,7 +961,7 @@ function sideGroups() {
   const g = [];
   g.push({ id: 'ql', lbl: t('quick'), icon: 'link', col: 'b-yellow', mob: true, items: qlOrder().map((k) => { const q = QL_ALL[k]; return { t: q.t, icon: q.icon, go: q.go, m: q.m }; }) });
   g.push({ id: 'more', lbl: t('more'), icon: 'grid', col: 'b-soft', mob: true, items: MEGA.map((x) => ({ t: x.t, icon: x.icon, go: x.go })) });
-  DEPTS.forEach((d) => g.push({ id: d.id, lbl: t(d.k), icon: d.icon, col: d.col, items: d.items.map((x) => ({ t: x.t, icon: x.icon, go: x.go, ext: x.ext, xo: x.xo, m: x.m || (x.t + (x.ext ? ' opens in a new tab' : ' opens here')) })) }));
+  DEPTS.forEach((d) => g.push({ id: d.id, lbl: t(d.k), icon: d.icon, col: d.col, items: d.items.map((x) => ({ t: x.t, icon: x.icon, go: x.go, ext: x.ext, xo: x.xo, href: x.href, soon: x.soon, m: x.m || (x.t + (x.ext ? ' opens in a new tab' : ' opens here')) })) }));
   g.push({ id: 'tasks', lbl: t('dTasks'), icon: 'target', col: 'b-orange', items: TOP_TASKS.map((x) => ({ t: x.t, icon: x.icon, go: x.go })) });
   g.push({ id: 'apps', lbl: t('dApps'), icon: 'grid', col: 'b-teal', items: APPS.map((a) => ({ t: a.t, dot: a.col, m: a.t + ' opens with your HCC sign in' })) });
   return g;
@@ -978,7 +971,7 @@ function sgHtml(g) {
   return `<div class="sg ${open ? 'open' : ''} ${g.mob ? 'mob' : ''}" data-g="${g.id}">
     <button class="sg-h" data-act="sideGrp" data-v="${g.id}" data-fk="sg${g.id}" aria-expanded="${open}" aria-controls="sgp${g.id}" title="${esc(g.lbl)}" style="--tint:var(--${TINT[g.col] || 'card2'})"><span class="b ${g.col}">${ic(g.icon, 20)}</span><span class="lb">${g.lbl}</span><span class="cv" aria-hidden="true">${ic('down', 16)}</span></button>
     <div class="sgp" id="sgp${g.id}" ${open ? '' : 'inert'}><div class="sgi"><div class="sgl">${g.items.map((x, i) => {
-      const inner = `<span class="ii">${x.dot ? `<i style="background:${x.dot}"></i>` : ic(x.icon, 16)}</span><span>${esc(x.t)}</span>${x.ext ? `<span class="ex" aria-label="opens in a new tab">${ic('ext', 13)}</span>` : ''}`;
+      const inner = `<span class="ii">${x.dot ? `<i style="background:${x.dot}"></i>` : ic(x.icon, 16)}</span><span>${esc(x.t)}</span>${x.soon ? '<span class="eko-soon">Coming soon</span>' : ''}${x.ext ? `<span class="ex" aria-label="opens in a new tab">${ic('ext', 13)}</span>` : ''}`;
       return x.go ? `<a href="#${x.go}" data-act="sideGo" data-g="${g.id}" data-i="${i}">${inner}</a>` : `<button data-act="sideGo" data-g="${g.id}" data-i="${i}">${inner}</button>`;
     }).join('')}</div></div></div></div>`;
 }
@@ -1494,7 +1487,7 @@ function renderHeader() {
 function sideGroups() {
   const g = [];
   NAVX.filter((n) => n.items).forEach((n) => g.push({ id: 'n' + n.id, lbl: n.t, icon: n.id === 'our' ? 'building' : n.id === 'lead' ? 'users' : n.id === 'func' ? 'grid' : 'image', col: 'b-soft', mob: true, items: n.items.map((x) => ({ t: x.t, icon: x.icon, go: x.go })) }));
-  DEPTS.forEach((d) => g.push({ id: d.id, lbl: d.lbl, icon: d.icon, col: d.col, items: d.items.map((x) => ({ t: x.t, icon: x.icon, go: x.go, ext: x.ext, xo: x.xo, m: x.m || (x.t + (x.ext ? ' opens in a new tab' : ' opens here')) })) }));
+  DEPTS.forEach((d) => g.push({ id: d.id, lbl: d.lbl, icon: d.icon, col: d.col, items: d.items.map((x) => ({ t: x.t, icon: x.icon, go: x.go, ext: x.ext, xo: x.xo, href: x.href, soon: x.soon, m: x.m || (x.t + (x.ext ? ' opens in a new tab' : ' opens here')) })) }));
   return g;
 }
 
@@ -1926,10 +1919,10 @@ function pageAssets() {
   return `${crumbs('Brand Assets')}${pageHero('gptw', 'Colleagues celebrating together', 'Brand Assets', 'Represent HCC with confidence', 'Official logos, fonts, colour palettes, templates, an email signature generator, virtual backgrounds and guidelines.')}
   <nav class="ba-nav" aria-label="Brand Assets sections">${BA_SEC.map((s) => `<a class="pill" href="#/assets?s=${s[0]}" ${S.q.s === s[0] ? 'aria-current="true"' : ''}>${s[1]}</a>`).join('')}</nav>
   <section class="rv ba" id="ba-guide">${secH('Official logos, fonts, colour palettes and brand guidelines', { chip: '1' })}
-    <div class="grid g2"><article class="card pad"><h3>Logos</h3><div class="logos"><span class="lgt dk"><img src="${LOGO_WHITE}" alt="Coca-Cola logo, white"></span><span class="lgt lt"><img src="${LOGO_BLACK}" alt="Hindustan Coca-Cola logo" onerror="this.replaceWith(document.createTextNode('HCC logo'))"></span></div><button class="btn dark sm" data-act="toast" data-m="Logo pack download starts">${ic('download', 16)} Download the logo pack</button></article>
+    <div class="grid g2"><article class="card pad"><h3>Logos</h3><div class="logos"><span class="lgt dk"><img src="${LOGO_WHITE}" alt="Coca-Cola logo, white"></span><span class="lgt lt"><img src="${LOGO_BLACK}" alt="Hindustan Coca-Cola logo" onerror="this.replaceWith(document.createTextNode('HCC logo'))"></span></div><div class="row eko-dl"><a class="btn dark sm" href="/eko/content/brand/HCC-Logo-Transparent.zip" download>${ic('download', 16)} Logo pack, transparent</a><a class="btn sm" href="/eko/content/brand/HCC-Logo-With-Background.zip" download>${ic('download', 16)} Logo pack, with background</a></div></article>
     <article class="card pad"><h3>Fonts</h3><p class="tccc-h">Aa Bb Cc Dd Ee</p><p class="tccc-b">TCCC Unity Headline Bold</p><p class="tccc-t">TCCC Unity Text is open and functional, designed to bring geometric simplicity.</p><button class="btn dark sm" data-act="toast" data-m="Font pack download starts">${ic('download', 16)} Download the fonts</button></article></div>
     <article class="card pad" style="margin-top:20px"><h3>Colour bar and palette</h3><p class="muted">Our colour bar reflects the depth of our beverage brand portfolio, and the diversity of our talent.</p><div class="cbar" aria-hidden="true"></div><div class="swatches">${PAL.map((p) => `<button class="swt" data-act="copyText" data-txt="${p[1]}" data-m="${p[0]} ${p[1]} copied" aria-label="Copy ${p[0]} ${p[1]}"><i style="background:${p[1]}"></i><strong>${p[0]}</strong><span>${p[1]}</span></button>`).join('')}</div>
-    <div class="row" style="margin-top:16px"><button class="btn dark" data-act="toast" data-m="Brand guidelines PDF download starts">${ic('download', 16)} Download the brand guidelines</button></div></article></section>
+    <div class="row" style="margin-top:16px"><a class="btn dark" href="/eko/content/brand/HCC-Design-Philosophy.pdf" target="_blank" rel="noopener">${ic('download', 16)} Brand guidelines: Design Philosophy (PDF)</a><a class="btn" href="/eko/content/brand/HCC-Company-Profile.pdf" target="_blank" rel="noopener">${ic('download', 16)} Company profile (PDF)</a><a class="btn" href="/eko/content/brand/HCC-Vision-and-Values.pdf" target="_blank" rel="noopener">${ic('download', 16)} Vision and values (PDF)</a></div></article></section>
   <section class="rv ba" id="ba-templates">${secH('Corporate templates', { chip: '2', sub: 'Corporate PowerPoint templates (16:9), Word document headers and letterheads.' })}<div class="grid g3">${[['PowerPoint template', '16:9 widescreen', 'PPTX', 'doc'], ['Word document header', 'For reports and memos', 'DOCX', 'doc'], ['Letterhead', 'For official letters', 'DOCX', 'doc']].map((x, i) => `<article class="card pad lift tpl"><div class="tpl-th ${i === 0 ? 'w16' : 'a4'}" aria-hidden="true"><i></i><i></i><i></i></div><span class="chip">${x[2]}</span><h3>${x[0]}</h3><p class="muted">${x[1]}</p><button class="btn dark sm" data-act="toast" data-m="${x[0]} download starts">${ic('download', 16)} Download</button></article>`).join('')}</div></section>
   <section class="rv ba" id="ba-signature">${secH('Official email signature generator', { chip: '3', sub: 'Fill in your details and copy a signature that follows the brand rules.' })}<div class="sig"><article class="card pad"><div class="sig-f">${[['sigName', 'Name'], ['sigRole', 'Designation, function'], ['sigPhone', 'Phone'], ['sigMail', 'Email']].map((f) => `<label>${f[1]}<input class="fld" data-in2="sig" data-f="${f[0]}" value="${esc(S[f[0]])}" aria-label="${f[1]}"></label>`).join('')}</div></article><article class="card pad"><span class="chip k">Preview</span><div class="sig-prev" id="sig-prev">${sigHtml()}</div><div class="row" style="margin-top:14px"><button class="btn dark sm" data-act="sigCopy">${ic('link', 16)} Copy the signature</button><button class="btn ghost sm" data-act="toast" data-m="Standard template download starts">Use the standard template</button></div></article></div></section>
   <section class="rv ba" id="ba-backgrounds">${secH('Virtual background collection', { chip: '4', sub: 'Meeting backgrounds for Teams and Zoom.' })}<div class="grid g4">${bg.map((b) => `<article class="card lift vbg"><div class="vb-im ${b[0]}"><span>HCC</span></div><div class="vb-b"><strong>${b[1]}</strong><span class="muted">Teams and Zoom · 1920 x 1080</span><button class="btn dark sm" data-act="toast" data-m="${b[1]} background download starts">${ic('download', 16)} Download</button></div></article>`).join('')}</div></section>
@@ -1990,7 +1983,7 @@ const ROUTES = { home: pageHome, ourHccb: pageOur, about: pageAbout, who: pageWh
 
 
 function fabHtmlBase() {
-  const items = [['hr', 'HR Helpdesk', 'chat', 'b-red'], ['it', 'IT Support / Ticket', 'monitor', 'b-blue'], ['leave', 'Leave & attendance', 'calendar', 'b-yellow'], ['pay', 'Payslips', 'card', 'b-green'], ['events', 'Events', 'star', 'b-orange']];
+  const items = [['hr', 'HR Helpdesk · Coming soon', 'chat', 'b-red'], ['it', 'IT Support · Coming soon', 'monitor', 'b-blue'], ['leave', 'Attendance (Beeforce)', 'calendar', 'b-yellow'], ['pay', 'Payroll (Dayforce)', 'card', 'b-green'], ['events', 'Events', 'star', 'b-orange']];
   return `<div class="fab" id="fab"><div class="fab-list" role="menu" aria-label="Shortcuts">${items.map((x) => `<button role="menuitem" data-act="sc" data-k="${x[0]}"><span class="b ${x[3]}">${ic(x[2], 20)}</span>${x[1]}</button>`).join('')}</div><button class="fab-main" id="fab-btn" data-act="fab" aria-haspopup="true" aria-expanded="false" aria-label="Shortcuts: HR Helpdesk, IT Support, Leave and attendance, Payslips, Events">${ic('grid', 26)}</button></div><button class="fbtab" data-act="fbtab">${ic('chat', 16)}<span>Give feedback</span></button>`;
 }
 
@@ -2126,7 +2119,7 @@ NAVX.push({ id: 'kit', t: 'Toolkit', route: 'toolkit', d: 'Everything from your 
 function sideGroups() {
   const g = []; const icn = { our: 'building', lead: 'users', func: 'grid', brand: 'image', kit: 'briefcase' };
   NAVX.filter((n) => n.items).forEach((n) => g.push({ id: 'n' + n.id, lbl: n.t, icon: icn[n.id] || 'grid', col: 'b-soft', mob: true, items: n.items.map((x) => ({ t: x.t, icon: x.icon, go: x.go })) }));
-  DEPTS.forEach((d) => g.push({ id: d.id, lbl: d.lbl, icon: d.icon, col: d.col, items: d.items.map((x) => ({ t: x.t, icon: x.icon, go: x.go, ext: x.ext, xo: x.xo, m: x.m || (x.t + (x.ext ? ' opens in a new tab' : ' opens here')) })) }));
+  DEPTS.forEach((d) => g.push({ id: d.id, lbl: d.lbl, icon: d.icon, col: d.col, items: d.items.map((x) => ({ t: x.t, icon: x.icon, go: x.go, ext: x.ext, xo: x.xo, href: x.href, soon: x.soon, m: x.m || (x.t + (x.ext ? ' opens in a new tab' : ' opens here')) })) }));
   return g;
 }
 function hdrSolid() {
@@ -2792,7 +2785,7 @@ ACT.pcard = (el) => { _pcardAct(el); ['psrch-res', 'osrch-res'].forEach((id) => 
    ===================================================================== */
 
 /* ---------- the banner, home version (old homepage layout) ---------- */
-const HERO_VIDEOS = ['https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/C9856.mp4', 'https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/C9752.mp4'];
+const HERO_VIDEOS = ['https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/home/Home%20page.mp4', 'https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/C9752.mp4'];
 /* the banner carousel: the two top highlights (the videos live in Top highlights below) */
 function v4Hero() {
   const h = new Date().getHours(); const g = h < 12 ? t('greetM') : h < 17 ? t('greetA') : t('greetE');

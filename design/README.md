@@ -32,6 +32,23 @@ The importer prints a warning if it finds the sample name somewhere it could not
 Old version folders (`public/eko/v109/`) can be deleted once the new one is live. Re-running the
 importer never touches `bridge.js`, the React files or the backend.
 
+## HCC content on top of the design
+
+Everything HCC supplied lives in `design/` and is re-applied on every import:
+
+| File | What it holds |
+|---|---|
+| `design/overrides.py` | All content changes: Top Five headlines, banner video, ERG videos, Conveyor awards, menu links from *External_Links_Intranet.xlsx* (others say "Coming soon"), Brand Assets files, Toolkit icons, and two design fixes (Top Five deck, smooth scrolling) |
+| `design/content/articles.json` | Full text of the news stories and awards shown in the "Read more" popups |
+| `design/content/` | Images, Brand Assets files (`brand/`), Toolkit icons (`icons/`) |
+| `design/build_articles.py` | Rebuilds `articles.json` from the Word files (`python3 design/build_articles.py /folder/with/docx`) |
+
+To add a "Visit website" button to a story, put the link in the `ARTICLES` list in
+`build_articles.py`, re-run it, then run the importer.
+
+After any change in `design/`, run the importer **and** `npm run build`: Next.js only serves
+files that were in `public/` when it was built.
+
 ## What talks to the backend
 
 | Design action | API call |

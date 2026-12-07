@@ -122,20 +122,32 @@ def apply_overrides(out: Path) -> None:
         if content_dst.exists():
             shutil.rmtree(content_dst)
         shutil.copytree(content_src, content_dst)
+    scripts = sorted((out / "js").iterdir())
     for name, fname, pattern, repl, expected in getattr(overrides, "JS", []):
-        path = out / "js"
-        matches = [f for f in path.iterdir() if f.name.endswith(fname)]
-        if not matches:
+        targets = scripts if fname == "*" else [f for f in scripts if f.name.endswith(fname)]
+        if not targets:
             print(f"WARNING: override '{name}': no script named *{fname}")
             continue
-        f = matches[0]
-        text = f.read_text(encoding="utf-8")
-        new, n = re.subn(pattern, repl, text, flags=re.S)
-        if n != expected:
-            print(f"WARNING: override '{name}' matched {n} time(s), expected {expected}")
-            if n == 0:
+        total, changed = 0, {}
+        for f in targets:
+            text = f.read_text(encoding="utf-8")
+            if pattern.startswith("LIT:"):
+                lit = pattern[4:]
+                n = text.count(lit)
+                if n:
+                    rep = repl(None) if callable(repl) else repl
+                    text = text.replace(lit, rep)
+            else:
+                text, n = re.subn(pattern, repl, text, flags=re.S)
+            if n:
+                total += n
+                changed[f] = text
+        if total != expected:
+            print(f"WARNING: override '{name}' matched {total} time(s), expected {expected}")
+            if total == 0:
                 continue
-        f.write_text(new, encoding="utf-8")
+        for f, text in changed.items():
+            f.write_text(text, encoding="utf-8")
     css = getattr(overrides, "CSS", "")
     if css:
         with open(out / "app.css", "a", encoding="utf-8") as fh:

@@ -31,7 +31,7 @@
       const n = Q('.nhf-n', life); if (n) n.classList.add('v79-hide');
     }
     T(Q('.nhk7 h2.nh-h2'), 'Everything you will need');
-    T(Q('.f-conv h2'), 'On the Conveyor'); T(Q('.f-conv .fsub'), 'Birthdays, work anniversaries and more...');
+    T(Q('.f-conv h2'), 'On the Conveyor'); T(Q('.f-conv .fsub'), 'Awards and recognition from across HCC');
     T(Q('.f-eng h2'), 'Refresh corner'); T(Q('.f-eng .fsub'), 'Your go-to fun zone');
     T(Q('.f-brands h2'), 'On the Shelves & Screens'); T(Q('.f-brands .eyb'), 'Our Brands in the Market');
     const ih = Q('.f-india [data-in71-h]') || Q('.f-india h2'); if (ih && ih.textContent.trim() !== 'Across the Map') ih.innerHTML = 'Across <span class="in-hl">the Map</span>';

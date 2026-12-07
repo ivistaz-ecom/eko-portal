@@ -8275,6 +8275,72 @@ html body .lt93-hero{padding:clamp(20px,3vw,48px) 0 clamp(8px,1vw,16px)!importan
    ScrollTrigger wrong start/end points (Top Five deck started/ended in the wrong place).
    Buttons that scroll on purpose still pass behavior:'smooth' themselves. */
 html{scroll-behavior:auto!important}
-html body .v85-ec-im>video.eko-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;display:block;background:#EFE7E1}
 .hv47-d[hidden]{display:none!important}
 .nhn-card img[src^="/eko/content/top-news-"]{object-fit:cover;object-position:center top}
+.nhn-card[data-eko-read]{cursor:pointer}
+
+/* ERG: just the film and a play button */
+html body .v85-erg .v85-ec-b,html body .v85-erg .v85-ec-ic{display:none!important}
+html body .v85-erg .v85-ec{padding-bottom:0!important}
+html body .v85-ec-im>video.eko-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;display:block;background:#1d1a17}
+html body .v85-ec-im[data-eko-video]{cursor:pointer}
+.eko-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:grid;place-items:center;background:#F50002;color:#fff;box-shadow:0 14px 34px -10px rgba(245,0,2,.7),0 0 0 8px rgba(255,255,255,.28);transition:transform .25s ease;z-index:2}
+.eko-play svg{width:30px;height:30px;fill:currentColor;margin-left:4px}
+.v85-ec-im[data-eko-video]:hover .eko-play,.v85-ec-im[data-eko-video]:focus-visible .eko-play{transform:scale(1.08)}
+.v85-ec-im[data-eko-video]:focus-visible{outline:3px solid #193ABE;outline-offset:4px}
+
+/* Conveyor: "Read more" on award cards */
+.f-conv .sp .eko-rm{display:inline-flex;margin-left:6px;padding:4px 12px;border-radius:999px;border:0;background:#F50002;color:#fff;font:700 .78rem/1.4 var(--font-b,inherit);cursor:pointer;white-space:nowrap;vertical-align:middle}
+.f-conv .sp .eko-rm:hover{background:#c8000a}
+
+/* Menu: links not live yet */
+.eko-soon{margin-left:auto;padding:2px 8px;border-radius:999px;background:#FFF1E6;color:#B04A00;font:700 .66rem/1.5 var(--font-b,inherit);letter-spacing:.02em;white-space:nowrap}
+
+/* Brand Assets: download rows */
+.eko-dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+#ba-guide .row{flex-wrap:wrap;gap:10px}
+.eko-dl .btn:not(.dark),#ba-guide .row a.btn:not(.dark){border:1.5px solid currentColor}
+
+/* Toolkit: HCC file-type icons */
+.ft.ft-pdf,.doc[data-ty="pdf"]{background:url(/eko/content/icons/pdf.svg) center/contain no-repeat!important;color:transparent!important;font-size:0!important;min-width:44px;width:44px;height:44px;padding:0!important;border-radius:0!important;box-shadow:none!important}
+.doc[data-ty="pdf"] b{opacity:0}
+.ft.ft-pptx,.doc[data-ty="pptx"]{background:url(/eko/content/icons/pptx.svg) center/contain no-repeat!important;color:transparent!important;font-size:0!important;min-width:44px;width:44px;height:44px;padding:0!important;border-radius:0!important;box-shadow:none!important}
+.doc[data-ty="pptx"] b{opacity:0}
+.ft.ft-xlsx,.doc[data-ty="xlsx"]{background:url(/eko/content/icons/xlsx.svg) center/contain no-repeat!important;color:transparent!important;font-size:0!important;min-width:44px;width:44px;height:44px;padding:0!important;border-radius:0!important;box-shadow:none!important}
+.doc[data-ty="xlsx"] b{opacity:0}
+.ft.ft-zip,.doc[data-ty="zip"]{background:url(/eko/content/icons/zip.svg) center/contain no-repeat!important;color:transparent!important;font-size:0!important;min-width:44px;width:44px;height:44px;padding:0!important;border-radius:0!important;box-shadow:none!important}
+.doc[data-ty="zip"] b{opacity:0}
+.ft.ft-guide,.doc[data-ty="guide"]{background:url(/eko/content/icons/guide.svg) center/contain no-repeat!important;color:transparent!important;font-size:0!important;min-width:44px;width:44px;height:44px;padding:0!important;border-radius:0!important;box-shadow:none!important}
+.doc[data-ty="guide"] b{opacity:0}
+
+/* Read more / video popup */
+.eko-pop{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;background:rgba(18,12,8,.62);backdrop-filter:blur(6px);animation:ekoFade .2s ease}
+.eko-pop-card{position:relative;width:min(860px,100%);max-height:min(88vh,980px);display:flex;flex-direction:column;background:#fff;color:#16120F;border-radius:26px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.55);animation:ekoUp .28s cubic-bezier(.2,.8,.2,1)}
+.eko-pop-scroll{overflow:auto;overscroll-behavior:contain;padding:0 0 8px}
+.eko-pop-hero{display:block;width:100%;height:min(460px,52vh);object-fit:contain;background:radial-gradient(70% 90% at 50% 40%,#FFF3E6,#F6E3D0)}
+.eko-pop-head{padding:26px 36px 6px}
+.eko-pop-k{display:inline-block;font:700 .78rem/1 var(--font-b,inherit);letter-spacing:.14em;text-transform:uppercase;color:#F50002;margin-bottom:12px}
+.eko-pop h2{margin:0;font:800 clamp(1.5rem,3.2vw,2.15rem)/1.15 var(--font-d,inherit);letter-spacing:-.01em}
+.eko-pop-sub{margin:10px 0 0;font-size:1.06rem;color:#5B5B63}
+.eko-pop-body{padding:10px 36px 20px;font-size:1.02rem;line-height:1.68;color:#2a2622}
+.eko-pop-body p{margin:0 0 1em}
+.eko-pop-body img{display:block;width:auto;max-width:100%;height:auto;max-height:70vh;margin:18px auto;border-radius:16px}
+.eko-pop-body blockquote{margin:0;padding:0}
+.eko-pop-body ol,.eko-pop-body ul{padding-left:1.3em;margin:0 0 1em}
+.eko-pop-body li{margin:0 0 .6em}
+.eko-pop-body a{color:#C8000A}
+.eko-pop-foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding:14px 22px;border-top:1px solid #EFE7E1;background:#FFFBF7}
+.eko-pop-btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;border:1.5px solid #E4DCD5;background:#fff;color:#16120F;font:700 .95rem var(--font-b,inherit);text-decoration:none;cursor:pointer}
+.eko-pop-btn.pri{background:#F50002;border-color:#F50002;color:#fff}
+.eko-pop-btn.pri:hover{background:#c8000a}
+.eko-pop-x{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);box-shadow:0 6px 18px -6px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer;color:#16120F}
+.eko-pop-x svg{width:20px;height:20px}
+.eko-pop .eko-pop-btn:focus-visible,.eko-pop-x:focus-visible{outline:3px solid #193ABE;outline-offset:2px}
+.eko-pop.vid .eko-pop-card{width:min(1100px,100%);background:#000}
+.eko-pop.vid video{display:block;width:100%;max-height:80vh;background:#000}
+.eko-pop.vid .eko-pop-cap{padding:12px 20px;color:#fff;font:700 1rem var(--font-b,inherit)}
+.eko-pop-load{padding:60px;text-align:center;color:#5B5B63}
+@keyframes ekoFade{from{opacity:0}}
+@keyframes ekoUp{from{opacity:0;transform:translateY(24px) scale(.98)}}
+@media (max-width:640px){.eko-pop{padding:0;place-items:end center}.eko-pop-card{border-radius:22px 22px 0 0;max-height:94vh}.eko-pop-head{padding:22px 20px 4px}.eko-pop-body{padding:8px 20px 18px}}
+@media (prefers-reduced-motion:reduce){.eko-pop,.eko-pop-card{animation:none}}

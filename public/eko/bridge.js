@@ -8,6 +8,8 @@
  *  - The first-visit popup saves details, photo and language to the user's profile.
  *  - A language picked in the header is saved too.
  *  - Coming back from Microsoft plays the design's fizzy welcome.
+ *  - HCC content: menu links open the third-party sites, "Coming soon" items say so, and
+ *    "Read more" / video buttons open popups (content in public/eko/content).
  */
 (function () {
   'use strict';
@@ -99,19 +101,121 @@
     if (id && id === S.lang) saveLanguage(id); // only languages that switched (have interface text)
   });
 
-  /* ---------- videos added by HCC (design/overrides.py): play only while on screen ---------- */
-  if ('IntersectionObserver' in window) {
-    var vio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        var v = en.target;
-        if (en.isIntersecting && S.motion !== false) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        else v.pause();
-      });
-    }, { threshold: 0.35 });
-    var watch = function () { document.querySelectorAll('video[data-eko-autoplay]:not([data-eko-seen])').forEach(function (v) { v.setAttribute('data-eko-seen', ''); vio.observe(v); }); };
-    watch();
-    var wt; new MutationObserver(function () { clearTimeout(wt); wt = setTimeout(watch, 400); }).observe(document.body, { childList: true, subtree: true });
+  /* ---------- menu: third-party links (design/overrides.py) and "Coming soon" ---------- */
+  function openExt(url) { var w = window.open(url, '_blank', 'noopener'); if (w) w.opener = null; }
+  function soonToast(t) { if (typeof toast === 'function') toast((t ? t + ' is ' : '') + 'coming soon'); }
+  if (ACT.sideGo) {
+    var baseSide = ACT.sideGo;
+    ACT.sideGo = function (el) {
+      var g = (typeof SIDE !== 'undefined' ? SIDE : []).find(function (x) { return x.id === el.dataset.g; });
+      var x = g && g.items[+el.dataset.i];
+      if (x && x.href) { if (typeof sideClose === 'function') sideClose(); openExt(x.href); return; }
+      if (x && x.soon && !x.go) { if (typeof sideClose === 'function') sideClose(); soonToast(x.t); return; }
+      return baseSide.apply(this, arguments);
+    };
   }
+  if (ACT.deptGo) {
+    var baseDept = ACT.deptGo;
+    ACT.deptGo = function (el) {
+      var g = DEPTS.find(function (x) { return x.id === el.dataset.g; }); var x = g && g.items[+el.dataset.i];
+      if (x && x.href) { openExt(x.href); return; }
+      if (x && x.soon && !x.go) { soonToast(x.t); return; }
+      return baseDept.apply(this, arguments);
+    };
+  }
+  if (ACT.qlGo) {
+    var baseQl = ACT.qlGo;
+    ACT.qlGo = function (el) { var q = QL_ALL[el.dataset.k]; if (q && q.href) { S.qlMega = false; if (typeof renderHeader === 'function') renderHeader(); openExt(q.href); return; } return baseQl.apply(this, arguments); };
+  }
+  var SHORTCUTS = { leave: 'https://app.beeforce.in/landing-page', pay: 'https://ess.dayforce.com/ACS' };
+  if (ACT.sc) {
+    var baseSc = ACT.sc;
+    ACT.sc = function (el) {
+      var k = el.dataset.k;
+      if (SHORTCUTS[k]) { document.body.classList.remove('fab-open'); openExt(SHORTCUTS[k]); return; }
+      if (k === 'hr' || k === 'it') { document.body.classList.remove('fab-open'); soonToast(k === 'hr' ? 'HR Helpdesk' : 'IT Support'); return; }
+      return baseSc.apply(this, arguments);
+    };
+  }
+
+  /* ---------- popups: "Read more" stories and videos ---------- */
+  var ICX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var ARTS = null, lastFocus = null, pop = null;
+  function esc2(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function articles() {
+    if (!ARTS) ARTS = fetch('/eko/content/articles.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { ARTS = null; return {}; });
+    return ARTS;
+  }
+  function closePop() {
+    if (!pop) return;
+    var v = pop.querySelector('video'); if (v) v.pause();
+    pop.remove(); pop = null;
+    document.documentElement.style.overflow = '';
+    document.removeEventListener('keydown', popKeys, true);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function popKeys(e) {
+    if (!pop) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closePop(); return; }
+    if (e.key === 'Tab') { // keep focus inside the popup
+      var f = pop.querySelectorAll('button, a[href], video[controls], [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
+  function openPop(cls, label, inner) {
+    closePop();
+    lastFocus = document.activeElement;
+    pop = document.createElement('div');
+    pop.className = 'eko-pop ' + cls;
+    pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true'); pop.setAttribute('aria-label', label);
+    pop.innerHTML = '<div class="eko-pop-card"><button class="eko-pop-x" type="button" aria-label="Close">' + ICX + '</button>' + inner + '</div>';
+    pop.addEventListener('click', function (e) { if (e.target === pop || e.target.closest('[data-eko-close]') || e.target.closest('.eko-pop-x')) closePop(); });
+    document.body.appendChild(pop);
+    document.documentElement.style.overflow = 'hidden';
+    document.addEventListener('keydown', popKeys, true);
+    setTimeout(function () { var x = pop && pop.querySelector('.eko-pop-x'); if (x) x.focus(); }, 30);
+    return pop;
+  }
+  function showArticle(id) {
+    openPop('art', 'Story', '<div class="eko-pop-load">Loading…</div>');
+    articles().then(function (all) {
+      var a = all && all[id];
+      if (!pop) return;
+      if (!a) { pop.querySelector('.eko-pop-card').insertAdjacentHTML('beforeend', ''); pop.querySelector('.eko-pop-load').textContent = 'This story isn’t available right now.'; return; }
+      pop.setAttribute('aria-label', a.title);
+      var card = pop.querySelector('.eko-pop-card');
+      card.innerHTML = '<button class="eko-pop-x" type="button" aria-label="Close">' + ICX + '</button>' +
+        '<div class="eko-pop-scroll">' + (a.image ? '<img class="eko-pop-hero" src="' + esc2(a.image) + '" alt="">' : '') +
+        '<div class="eko-pop-head">' + (a.kicker ? '<span class="eko-pop-k">' + esc2(a.kicker) + '</span>' : '') + '<h2 id="eko-pop-t">' + esc2(a.title) + '</h2>' +
+        (a.sub ? '<p class="eko-pop-sub">' + esc2(a.sub) + '</p>' : '') + '</div>' +
+        '<div class="eko-pop-body">' + a.html + '</div></div>' +
+        '<div class="eko-pop-foot">' + (a.ref ? '<a class="eko-pop-btn pri" href="' + esc2(a.ref) + '" target="_blank" rel="noopener">Visit website <span aria-hidden="true">↗</span></a>' : '') +
+        '<button class="eko-pop-btn" type="button" data-eko-close>Close</button></div>';
+      card.querySelectorAll('.eko-pop-body a[href^="http"]').forEach(function (l) { l.target = '_blank'; l.rel = 'noopener'; });
+      var x = card.querySelector('.eko-pop-x'); if (x) x.focus();
+    });
+  }
+  function showVideo(url, title) {
+    var p = openPop('vid', title || 'Video', '<video src="' + esc2(url) + '" controls autoplay playsinline></video>' + (title ? '<div class="eko-pop-cap">' + esc2(title) + '</div>' : ''));
+    var v = p.querySelector('video'); var pr = v.play(); if (pr && pr.catch) pr.catch(function () { /* user can press play */ });
+  }
+  function trigger(e) {
+    var r = e.target.closest && e.target.closest('[data-eko-read], [data-eko-video]');
+    if (!r) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); e.stopPropagation();
+    if (r.dataset.ekoRead) showArticle(r.dataset.ekoRead); else showVideo(r.dataset.ekoVideo, r.dataset.ekoTitle);
+  }
+  // capture phase, so the design's own click handlers (deck, belts) don't also react
+  document.addEventListener('click', trigger, true);
+  document.addEventListener('keydown', function (e) { if (e.target.matches && e.target.matches('[data-eko-read][role="button"], [data-eko-video][role="button"]')) trigger(e); }, true);
+  // duplicated (hidden) copies on the moving conveyor shouldn't be tab stops
+  var hideDupes = function () { document.querySelectorAll('[aria-hidden="true"] [data-eko-read]').forEach(function (b) { b.tabIndex = -1; }); };
+  var ht; new MutationObserver(function () { clearTimeout(ht); ht = setTimeout(hideDupes, 400); }).observe(document.body, { childList: true, subtree: true });
+  hideDupes();
 
   /* ---------- welcome back from Microsoft ---------- */
   if (ME.welcome && typeof fizzTransition === 'function' && S.motion !== false &&
