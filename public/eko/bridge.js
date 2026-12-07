@@ -212,8 +212,62 @@
   // capture phase, so the design's own click handlers (deck, belts) don't also react
   document.addEventListener('click', trigger, true);
   document.addEventListener('keydown', function (e) { if (e.target.matches && e.target.matches('[data-eko-read][role="button"], [data-eko-video][role="button"]')) trigger(e); }, true);
+  /* ---------- Employee Resource Groups: "Join the group" sends a request to the moderator ---------- */
+  var ERG_REQ = {}; // group id -> pending | approved | declined
+  function ergLabel(st) { return st === 'approved' ? 'Member' : st === 'declined' ? 'Request declined' : 'Request sent'; }
+  function ergPaint() {
+    document.querySelectorAll('.v85-ec [data-act="join"][data-id]').forEach(function (b) {
+      var st = ERG_REQ[b.dataset.id];
+      if (!st || b.dataset.ekoSt === st) return;
+      b.dataset.ekoSt = st; b.textContent = ergLabel(st);
+      b.classList.remove('bt-k'); b.classList.add('bt-o'); b.setAttribute('aria-pressed', 'true');
+    });
+  }
+  fetch('/api/erg/requests/mine', { credentials: 'same-origin', cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { (j && j.requests || []).forEach(function (x) { ERG_REQ[x.groupId] = x.status; }); ergPaint(); })
+    .catch(function () { /* backend without the ERG module yet */ });
+  if (ACT.join) {
+    var baseJoin = ACT.join;
+    ACT.join = function (el) {
+      var card = el && el.closest && el.closest('.v85-ec');
+      if (!card) return baseJoin.apply(this, arguments); // other "join" buttons (e.g. brand ambassador) unchanged
+      var id = el.dataset.id, h = card.querySelector('h3'), name = h ? h.textContent.trim() : 'this group';
+      var about = (card.querySelector('.v85-ec-b p') || {}).textContent || '';
+      if (ERG_REQ[id]) { toast(ERG_REQ[id] === 'approved' ? 'You’re already a member of ' + name : 'Your request to join ' + name + ' is with the moderator'); return; }
+      var p = openPop('form', 'Request to join ' + name,
+        '<form class="eko-form" novalidate><div class="eko-pop-scroll"><div class="eko-pop-head"><span class="eko-pop-k">Employee Resource Group</span><h2>Join ' + esc2(name) + '</h2>' +
+        (about ? '<p class="eko-pop-sub">' + esc2(about) + '</p>' : '') + '</div><div class="eko-pop-body">' +
+        '<p class="eko-note">Every group has a moderator who approves new members. You’ll hear back by email.</p>' +
+        '<dl class="eko-who"><div><dt>Name</dt><dd>' + esc2(ME.name) + '</dd></div><div><dt>Email</dt><dd>' + esc2(ME.email) + '</dd></div>' +
+        (ME.department ? '<div><dt>Department</dt><dd>' + esc2(ME.department) + '</dd></div>' : '') + '</dl>' +
+        '<label class="eko-lbl" for="eko-msg">Why would you like to join? <span>(optional)</span></label>' +
+        '<textarea id="eko-msg" maxlength="500" rows="4" placeholder="A line about what you’d like to get from, or bring to, the group"></textarea>' +
+        '<p class="eko-err" role="alert" hidden></p></div></div>' +
+        '<div class="eko-pop-foot"><button type="button" class="eko-pop-btn" data-eko-close>Cancel</button><button type="submit" class="eko-pop-btn pri">Send request</button></div></form>');
+      var form = p.querySelector('form');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = form.querySelector('[type=submit]'), err = form.querySelector('.eko-err');
+        btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
+        api('/api/erg/requests', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ groupId: id, groupName: name, message: form.querySelector('textarea').value.trim() }) })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (j) {
+            ERG_REQ[id] = (j && j.status) || 'pending'; ergPaint();
+            form.innerHTML = '<div class="eko-pop-scroll"><div class="eko-pop-head eko-done"><span class="eko-tick" aria-hidden="true">✓</span><h2>Request sent</h2>' +
+              '<p class="eko-pop-sub">The ' + esc2(name) + ' moderator will review it. You’ll get an email once you’re in.</p></div></div>' +
+              '<div class="eko-pop-foot"><button type="button" class="eko-pop-btn pri" data-eko-close>Done</button></div>';
+            var d = form.querySelector('[data-eko-close]'); if (d) d.focus();
+          })
+          .catch(function () { btn.disabled = false; btn.textContent = 'Send request'; err.textContent = 'We couldn’t send your request. Please try again in a minute.'; err.hidden = false; });
+      });
+      setTimeout(function () { var t = form.querySelector('textarea'); if (t) t.focus(); }, 60);
+    };
+  }
+
   // duplicated (hidden) copies on the moving conveyor shouldn't be tab stops
-  var hideDupes = function () { document.querySelectorAll('[aria-hidden="true"] [data-eko-read]').forEach(function (b) { b.tabIndex = -1; }); };
+  var hideDupes = function () { document.querySelectorAll('[aria-hidden="true"] [data-eko-read]').forEach(function (b) { b.tabIndex = -1; }); ergPaint(); };
   var ht; new MutationObserver(function () { clearTimeout(ht); ht = setTimeout(hideDupes, 400); }).observe(document.body, { childList: true, subtree: true });
   hideDupes();
 

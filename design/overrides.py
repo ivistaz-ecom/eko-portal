@@ -120,6 +120,30 @@ QL_JS = """const QL_ALL = {
 # Shortcut button (bottom left): same destinations; bridge.js opens them
 SHORTCUT_URLS = {"leave": L["beeforce"], "pay": L["dayforce"]}
 
+TOOLKIT_PLAYER = (
+    '<article class="up eko-kv" id="tk-videos"><span class="kk">${ic(\'play\', 15)} Induction videos</span>'
+    '<div class="nh eko-k7"><div class="nhk7-pl">'
+    '<div class="nhk7-strip" role="tablist" aria-label="Induction videos">'
+    '<button class="nav" data-act="kitVid" data-v="${(v - 1 + KIT_VIDEOS.length) % KIT_VIDEOS.length}" aria-label="Previous video"><svg class="nh-ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>'
+    '<div class="trk">${KIT_VIDEOS.map((x, i) => `<button role="tab" data-act="kitVid" data-v="${i}" data-fk="kv${i}" aria-selected="${i === v}"><img src="${IMG[x.img]}" alt="" style="object-position:${x.pos || \'center 25%\'}"><span><small>0${i + 1} · ${x.d}</small>${esc(x.t)}</span><i class="pb" style="--w:${i <= v ? 100 : 0}%"></i></button>`).join(\'\')}</div>'
+    '<button class="nav" data-act="kitVid" data-v="${(v + 1) % KIT_VIDEOS.length}" aria-label="Next video"><svg class="nh-ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>'
+    '<button class="nhk7-scr" data-act="modal" data-type="video" aria-label="Play: ${esc(fv.t)}"><img src="${IMG[fv.img]}" alt="${esc(fv.alt)}" style="object-position:${fv.pos || \'center 25%\'}">'
+    '<span class="nhk7-now">Now playing · 0${v + 1} / 0${KIT_VIDEOS.length}</span>'
+    '<span class="nhk7-play"><svg class="nh-ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span>'
+    '<span class="nhk7-cap"><b>${esc(fv.t)}</b>${fv.d} · From your induction call</span></button>'
+    '</div></div></article>')
+
+BRAND_FILMS = [  # (video, label, title)
+    (CDN + "MYSURU%202026%20Finale.mp4", "HCC film", "Mysuru 2026 Finale"),
+    (CDN + "Project%20SHINE.mp4", "HCC film", "Project SHINE"),
+    (CDN + "Velankanni.mp4", "HCC film", "Velankanni"),
+]
+BRAND_FILMS_JS = "".join(
+    f'<button class="bc4 bcv eko-bv" data-eko-video="{u}" data-eko-title="{t}" draggable="false" aria-label="Play {l}: {t}">'
+    f'<video class="im" src="{u}#t=1" muted playsinline preload="metadata" aria-hidden="true"></video>'
+    f'<span class="bcv-pl" aria-hidden="true"><svg class="nh-ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span>'
+    f'<span class="bc-l"><span>{l}</span><strong>{t}</strong></span></button>' for u, l, t in BRAND_FILMS)
+
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>'
 
 JS = [
@@ -148,13 +172,7 @@ JS = [
     ("banner video dots", "27-app.js", r'<div class="hv47-d" role="group"',
      "<div class=\"hv47-d\"${HERO_VIDS.length > 1 ? '' : ' hidden'} role=\"group\"", 1),
 
-    # --- Home › Employee Resource Groups: video thumbnail + play button, plays in a popup ----
-    ("ERG video 1", "40-v85.js", r"(\{ id: 'e1', t: 'Book Club', )", r"\1vid: '" + CDN + "MYSURU%202026%20Finale.mp4', ", 1),
-    ("ERG video 2", "40-v85.js", r"(\{ id: 'e2', t: 'Inclusion and Accessibility', )", r"\1vid: '" + CDN + "Project%20SHINE.mp4', ", 1),
-    ("ERG video 3", "40-v85.js", r"(\{ id: 'e3', t: 'Green Team', )", r"\1vid: '" + CDN + "Velankanni.mp4', ", 1),
-    ("ERG card media", "40-v85.js", r'LIT:<div class="v85-ec-im">${im(e.img, e.alt)}',
-     '<div class="v85-ec-im"${e.vid ? ` role="button" tabindex="0" data-eko-video="${e.vid}" data-eko-title="${esc(e.t)}" aria-label="Play video: ${esc(e.t)}"` : \'\'}>'
-     '${e.vid ? `<video class="im eko-vid" src="${e.vid}#t=1" muted playsinline preload="metadata" aria-hidden="true"></video><span class="eko-play" aria-hidden="true">' + PLAY_SVG + '</span>` : im(e.img, e.alt)}', 1),
+    # --- Home › Employee Resource Groups: as designed; "Join the group" opens a request popup (bridge.js)
 
     # --- Home › On the Conveyor: awards ----------------------------------------------------
     ("conveyor awards (row 1)", "25-app.js", "LIT:${row(SHOUTS)}", lambda m: "${row(" + AWARDS_JS + ")}", 1),
@@ -172,6 +190,15 @@ JS = [
     ("shortcut labels", "25-app.js",
      "LIT:[['hr', 'HR Helpdesk', 'chat', 'b-red'], ['it', 'IT Support / Ticket', 'monitor', 'b-blue'], ['leave', 'Leave & attendance', 'calendar', 'b-yellow'], ['pay', 'Payslips', 'card', 'b-green']",
      "[['hr', 'HR Helpdesk · Coming soon', 'chat', 'b-red'], ['it', 'IT Support · Coming soon', 'monitor', 'b-blue'], ['leave', 'Attendance (Beeforce)', 'calendar', 'b-yellow'], ['pay', 'Payroll (Dayforce)', 'card', 'b-green']", 1),
+
+    # --- Toolkit page: induction videos as a player with a chapter strip (like the Home fold) ---
+    ("toolkit player", "25-app.js",
+     r'<article class="kv up" id="tk-videos">.*?</article>',
+     lambda m: TOOLKIT_PLAYER, 1),
+
+    # --- Home › Our Brands in the Market: HCC films first, then the brand films -----------
+    ("brand films", "27-app.js", "LIT:<div class=\"sl-track\">${BVIDS.map((v) => `<button class=\"bc4 bcv\" data-nh-yt=",
+     lambda m: '<div class="sl-track">' + BRAND_FILMS_JS + '${BVIDS.map((v) => `<button class="bc4 bcv" data-nh-yt=', 1),
 
     # --- Toolkit: file-type icons supplied by HCC -------------------------------------------
     ("toolkit file icons (home)", "27-app.js", 'LIT:<span class="doc" style="--c:${col[f.ty.toUpperCase()] || \'#343434\'}">',
@@ -203,15 +230,17 @@ html{scroll-behavior:auto!important}
 .nhn-card img[src^="/eko/content/top-news-"]{object-fit:cover;object-position:center top}
 .nhn-card[data-eko-read]{cursor:pointer}
 
-/* ERG: just the film and a play button */
-html body .v85-erg .v85-ec-b,html body .v85-erg .v85-ec-ic{display:none!important}
-html body .v85-erg .v85-ec{padding-bottom:0!important}
-html body .v85-ec-im>video.eko-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;display:block;background:#1d1a17}
-html body .v85-ec-im[data-eko-video]{cursor:pointer}
-.eko-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:grid;place-items:center;background:#F50002;color:#fff;box-shadow:0 14px 34px -10px rgba(245,0,2,.7),0 0 0 8px rgba(255,255,255,.28);transition:transform .25s ease;z-index:2}
-.eko-play svg{width:30px;height:30px;fill:currentColor;margin-left:4px}
-.v85-ec-im[data-eko-video]:hover .eko-play,.v85-ec-im[data-eko-video]:focus-visible .eko-play{transform:scale(1.08)}
-.v85-ec-im[data-eko-video]:focus-visible{outline:3px solid #193ABE;outline-offset:4px}
+/* Toolkit page: player with a chapter strip */
+.kit4:has(.eko-kv){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.kit4 .eko-kv{grid-column:1 / -1;min-width:0}
+.kit4 .eko-kv>.kk{margin-bottom:14px}
+.eko-k7{background:none!important;padding:0!important;min-height:0!important}
+.eko-k7 .nhk7-scr{width:100%;aspect-ratio:16 / 9;max-height:620px}
+@media (max-width:900px){.kit4:has(.eko-kv){grid-template-columns:1fr!important}}
+
+/* Brands: HCC films use a video frame as the thumbnail */
+.bc4.eko-bv{position:relative;overflow:hidden;background:#1d1a17}
+.bc4.eko-bv>video.im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 
 /* Conveyor: "Read more" on award cards */
 .f-conv .sp .eko-rm{display:inline-flex;margin-left:6px;padding:4px 12px;border-radius:999px;border:0;background:#F50002;color:#fff;font:700 .78rem/1.4 var(--font-b,inherit);cursor:pointer;white-space:nowrap;vertical-align:middle}
@@ -258,6 +287,20 @@ html body .v85-ec-im[data-eko-video]{cursor:pointer}
 .eko-pop.vid video{display:block;width:100%;max-height:80vh;background:#000}
 .eko-pop.vid .eko-pop-cap{padding:12px 20px;color:#fff;font:700 1rem var(--font-b,inherit)}
 .eko-pop-load{padding:60px;text-align:center;color:#5B5B63}
+.eko-pop.form .eko-pop-card{width:min(600px,100%)}
+.eko-form{display:flex;flex-direction:column;min-height:0;flex:1}
+.eko-note{margin:0 0 16px;padding:12px 14px;border-radius:14px;background:#FFF5EC;color:#6B3A12;font-size:.95rem}
+.eko-who{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 18px;margin:0 0 18px}
+.eko-who dt{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#7A726B}
+.eko-who dd{margin:2px 0 0;font-weight:700;word-break:break-word}
+.eko-lbl{display:block;font-weight:700;margin-bottom:8px}
+.eko-lbl span{font-weight:500;color:#7A726B}
+.eko-form textarea{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1.5px solid #E4DCD5;font:inherit;font-size:1rem;resize:vertical;min-height:96px}
+.eko-form textarea:focus{outline:none;border-color:#FD6310;box-shadow:0 0 0 4px rgba(253,99,16,.15)}
+.eko-err{margin:12px 0 0;color:#C8000A;font-weight:600}
+.eko-pop-btn:disabled{opacity:.7;cursor:progress}
+.eko-done{text-align:center;padding:40px 36px 20px}
+.eko-tick{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#39B549;color:#fff;font-size:30px;font-weight:800;margin-bottom:14px}
 @keyframes ekoFade{from{opacity:0}}
 @keyframes ekoUp{from{opacity:0;transform:translateY(24px) scale(.98)}}
 @media (max-width:640px){.eko-pop{padding:0;place-items:end center}.eko-pop-card{border-radius:22px 22px 0 0;max-height:94vh}.eko-pop-head{padding:22px 20px 4px}.eko-pop-body{padding:8px 20px 18px}}
