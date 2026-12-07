@@ -1,0 +1,11 @@
+/* Small additions to the design's sign-in card for the live Microsoft sign-in. */
+html body #login.login { display: flex; }
+.login .lg47 .fz-alert{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;padding:12px 14px;border-radius:14px;background:#FFF5F4;border:1.5px solid rgba(227,0,15,.25);font-size:14px;line-height:1.45;color:#3a0b0b;text-align:left}
+.login .lg47 .fz-alert.ok{background:#F3FBF4;border-color:rgba(57,181,73,.35);color:#123d18}
+.login .lg47 .fz-alert svg{flex:none;margin-top:1px}
+.login .lg47 .fz-field input[aria-invalid="true"]{border-color:#e3000f;box-shadow:0 0 0 4px rgba(227,0,15,.12)}
+.login .lg47 .fz-err{margin:-6px 4px 12px;color:#c8000a;font-size:13.5px;font-weight:500;text-align:left}
+.login .lg47 .fz-ms{display:block;margin-top:14px;font-size:12.5px;line-height:1.5;color:#6b6b6b;text-align:center}
+.login .lg47 .fz-ms .sq{display:inline-grid;grid-template-columns:7px 7px;gap:1.5px;vertical-align:-2px;margin-right:7px}
+.login .lg47 .fz-ms .sq i{width:7px;height:7px;display:block}
+.login .lg47 .fz-sso:disabled,.login .lg47 .fz-btn:disabled{opacity:.7;cursor:progress}

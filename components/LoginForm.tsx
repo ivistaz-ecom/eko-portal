@@ -1,6 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
-import { FizzArt, buttonBubble, useFizz } from './FizzBubbles';
+import { useEffect, useRef, useState } from 'react';
 import { humanDuration } from '@/lib/duration';
 
 type Props = {
@@ -11,8 +10,7 @@ type Props = {
   signedOut: boolean;
   next?: string;
   logoUrl: string;
-  passwordResetUrl: string;
-  helpdeskUrl: string;
+  photoUrl: string;
 };
 
 function messageFor(code: string | undefined, domain: string, idle: number): string | null {
@@ -41,17 +39,45 @@ const Alert = ({ ok, children }: { ok?: boolean; children: React.ReactNode }) =>
   </div>
 );
 
+const BAR = ['#F50002', '#E48040', '#F49900', '#D7B959', '#FD6310', '#6BCE7F', '#6AC6CD', '#000000', '#FFB655', '#343434'];
+
+/**
+ * The approved sign-in card (Home_v109, "lg47"). Both buttons go to Microsoft 365, where the
+ * password and Microsoft Authenticator check happen. eKO never sees the password, so the
+ * design's password box is left out.
+ */
 export default function LoginForm(p: Props) {
   const domain = p.allowedDomains[0] ?? '';
   const [email, setEmail] = useState('');
   const [remember, setRemember] = useState(false);
   const [fieldErr, setFieldErr] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [hint, setHint] = useState(false);
+  const [busy, setBusy] = useState<'' | 'sso' | 'email'>('');
   const emailRef = useRef<HTMLInputElement>(null);
-  const btnRef = useFizz(16, buttonBubble);
+  const fizzRef = useRef<HTMLDivElement>(null);
 
   const banner = p.backendDown ? messageFor('server', domain, p.idleTimeoutMinutes) : messageFor(p.error, domain, p.idleTimeoutMinutes);
+
+  // Rising bubbles over the photo, as in the design (made after mount so server and browser HTML match).
+  useEffect(() => {
+    const fz = fizzRef.current;
+    if (!fz) return;
+    const R = (a: number, b: number) => a + Math.random() * (b - a);
+    const made: HTMLElement[] = [];
+    for (let i = 0; i < 12; i++) {
+      const sz = R(6, 14), dur = R(7, 13), el = document.createElement('i');
+      el.style.cssText = `left:${R(6, 96)}%;width:${sz}px;height:${sz}px;--dx:${R(-24, 24)}px;animation-duration:${dur}s;animation-delay:${-R(0, dur)}s`;
+      fz.appendChild(el);
+      made.push(el);
+    }
+    return () => made.forEach((el) => el.remove());
+  }, []);
+
+  function go(withEmail?: string) {
+    const q = new URLSearchParams({ remember: String(remember) });
+    if (withEmail) q.set('email', withEmail);
+    if (p.next) q.set('next', p.next);
+    window.location.assign(`/api/auth/login?${q.toString()}`);
+  }
 
   function validate(v: string): string | null {
     const value = v.trim().toLowerCase();
@@ -69,40 +95,38 @@ export default function LoginForm(p: Props) {
     const err = validate(email);
     setFieldErr(err);
     if (err) { emailRef.current?.focus(); return; }
-    setBusy(true);
-    const r = btnRef.current?.getBoundingClientRect();
-    const x = r ? r.left + r.width / 2 : window.innerWidth * 0.3;
-    const y = r ? r.top + r.height / 2 : window.innerHeight * 0.72;
-    sessionStorage.setItem('eko-zoom-from', `${Math.round(x)},${Math.round(y)}`);
-    const q = new URLSearchParams({ email: email.trim().toLowerCase(), remember: String(remember) });
-    if (p.next) q.set('next', p.next);
-    window.location.assign(`/api/auth/login?${q.toString()}`);
+    setBusy('email');
+    go(email.trim().toLowerCase());
   }
 
   return (
-    <main className="fz" aria-label="Sign in to eKO">
-      <section className="fz-form">
-        {p.logoUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="fz-logo" src={p.logoUrl} alt="HCCB" onError={(e) => { (e.target as HTMLImageElement).style.visibility = 'hidden'; }} />
-        ) : null}
-        <h1>Welcome Back</h1>
-        <p className="fz-sub">Sign in with your official Microsoft 365 account</p>
+    <main className="lg47" aria-label="Sign in to eKO">
+      <section className="lg47-form">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="fz-logo" src={p.logoUrl} alt="HCC" />
+        <h1>Welcome</h1>
+        <p className="fz-sub">Sign in to your account</p>
 
         {p.signedOut && !banner ? <Alert ok>You’ve signed out of eKO.</Alert> : null}
         {banner ? <Alert>{banner}</Alert> : null}
 
-        <form onSubmit={onSubmit} noValidate>
+        <button type="button" className="fz-sso" disabled={!!busy || p.backendDown} onClick={() => { setBusy('sso'); go(); }}>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+          <span>{busy === 'sso' ? 'Opening Microsoft…' : 'Continue with HCC SSO'}</span>
+        </button>
+        <p className="fz-or"><span>or</span></p>
+
+        <form id="lform" onSubmit={onSubmit} noValidate>
           <div className="fz-field">
             <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
             <input
               ref={emailRef}
               type="email"
               inputMode="email"
-              placeholder={domain ? `name@${domain}` : 'Email address'}
+              placeholder="Email address"
+              title={domain ? `Your official @${domain} email` : undefined}
               aria-label="Official email address"
               autoComplete="username"
-              autoFocus
               required
               value={email}
               aria-invalid={fieldErr ? 'true' : 'false'}
@@ -112,40 +136,25 @@ export default function LoginForm(p: Props) {
           </div>
           {fieldErr ? <p className="fz-err" id="email-err">{fieldErr}</p> : null}
 
-          <div className="fz-note">
-            <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /><circle cx="12" cy="15.5" r="1.2" /></svg>
-            <span>Your password and Microsoft Authenticator check happen on Microsoft’s secure sign-in page.</span>
-          </div>
-
-          <button className="fz-btn" type="submit" disabled={busy || p.backendDown} ref={btnRef as React.RefObject<HTMLButtonElement>}>
+          <button className="fz-btn" type="submit" id="msbtn" disabled={!!busy || p.backendDown}>
             <div className="gloss" />
-            <span>{busy ? 'Popping in…' : 'Pop In →'}</span>
+            <span id="mstxt">{busy === 'email' ? 'Popping in…' : 'Pop In →'}</span>
           </button>
-
-          <div className="fz-ms" aria-hidden="true">
-            <span className="sq"><i style={{ background: '#F25022' }} /><i style={{ background: '#7FBA00' }} /><i style={{ background: '#00A4EF' }} /><i style={{ background: '#FFB900' }} /></span>
-            Secured by Microsoft Entra ID
-          </div>
-
           <div className="fz-row">
             <label><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Remember me</label>
-            <a href={p.passwordResetUrl} target="_blank" rel="noopener noreferrer">Forgot password?</a>
           </div>
-        </form>
-
-        <p className="fz-foot">
-          New here?{' '}
-          <button type="button" onClick={() => { setHint(true); emailRef.current?.focus(); }}>Uncap an account</button>
-        </p>
-        {hint ? (
-          <p className="fz-hint" role="status">
-            No sign-up needed. Sign in with your official {domain ? `@${domain} ` : ''}email and your eKO profile is created
-            automatically. Can’t sign in?{' '}
-            {p.helpdeskUrl ? <a href={p.helpdeskUrl}>Contact the IT service desk</a> : 'Contact the IT service desk.'}
+          <p className="fz-ms">
+            <span className="sq" aria-hidden="true"><i style={{ background: '#F25022' }} /><i style={{ background: '#7FBA00' }} /><i style={{ background: '#00A4EF' }} /><i style={{ background: '#FFB900' }} /></span>
+            Password and Authenticator are checked by Microsoft
           </p>
-        ) : null}
+        </form>
       </section>
-      <FizzArt />
+      <section className="lg47-art" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <div className="lg47-ph"><img className="lg47-img" alt="" src={p.photoUrl} /></div>
+        <div className="fizz lg48-fz" id="fizz" ref={fizzRef} />
+        <span className="lg47-bar">{BAR.map((c) => <i key={c} style={{ background: c }} />)}</span>
+      </section>
     </main>
   );
 }

@@ -1,0 +1,1 @@
+window.CC_CAP="/eko/img/dad48c8b1d.webp";

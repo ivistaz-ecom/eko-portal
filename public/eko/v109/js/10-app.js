@@ -1,0 +1,1 @@
+window.LEAD_CUT="/eko/img/3121f9cc58.webp";

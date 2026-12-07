@@ -1,0 +1,1 @@
+window.BTL52_FULL="/eko/img/0d70824f78.webp";

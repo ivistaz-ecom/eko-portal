@@ -18,15 +18,10 @@ export function middleware(req: NextRequest) {
     if (pathname !== '/' && pathname !== '/home') url.searchParams.set('next', pathname + search);
     return NextResponse.redirect(url);
   }
-
-  const requestHeaders = new Headers(req.headers);
-  if (pathname === '/home' && req.nextUrl.searchParams.get('welcome') === '1') {
-    requestHeaders.set('x-eko-welcome', '1');
-  }
-  return NextResponse.next({ request: { headers: requestHeaders } });
+  return NextResponse.next();
 }
 
 export const config = {
   // Skip API proxy, Next internals and static files.
-  matcher: ['/((?!api/|_next/|images/|favicon.ico|robots.txt).*)'],
+  matcher: ['/((?!api/|_next/|eko/|images/|favicon.ico|robots.txt).*)'],
 };

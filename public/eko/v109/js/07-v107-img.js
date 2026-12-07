@@ -1,0 +1,1 @@
+window.V107_IMG={truck:"/eko/img/b5eee0aa1f.webp"};

@@ -1,0 +1,1 @@
+window.LEAD_IMG="/eko/img/635c2691f6.webp";

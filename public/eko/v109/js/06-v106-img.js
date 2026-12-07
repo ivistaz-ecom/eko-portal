@@ -1,0 +1,1 @@
+window.V106_IMG={plant:"/eko/img/ea76312ea4.webp"};

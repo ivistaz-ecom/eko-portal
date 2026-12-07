@@ -1,0 +1,1 @@
+window.GATE_ART="/eko/img/ce47a73793.webp";

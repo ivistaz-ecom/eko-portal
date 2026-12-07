@@ -6,15 +6,14 @@
     "dev": "next dev --turbopack -p 3000",
     "build": "next build",
     "start": "next start -p 3000",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "import-design": "python3 design/import_design.py"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
     "next": "15.5.28",
     "react": "19.2.9",
     "react-dom": "19.2.9",
-    "server-only": "^0.0.1",
-    "tailwindcss": "^4.3.3"
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@types/node": "22.15.3",

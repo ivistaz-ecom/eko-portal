@@ -1,0 +1,1 @@
+window.HERO72={"1": "/eko/img/9a82342238.webp", "3": "/eko/img/aebb761528.webp", "4": "/eko/img/469623d7d6.webp", "5": "/eko/img/6a5d501159.webp"};

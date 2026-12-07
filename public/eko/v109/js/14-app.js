@@ -1,0 +1,1 @@
+window.BTL52_CAP="/eko/img/ccc0831aa0.webp";

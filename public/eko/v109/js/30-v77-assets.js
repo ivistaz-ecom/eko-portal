@@ -1,0 +1,2 @@
+window.EKO_V76={truck:"",login:"/eko/img/ee7de0bbe5.webp"};
+window.EKO_V77={"m1997": "/eko/img/f4753aab29.webp", "m2000": "/eko/img/1a93cbb876.webp", "m2014": "/eko/img/aa4be4ca2f.webp", "m2016": "/eko/img/dcaa645e3b.webp", "m2018": "/eko/img/5d89724331.webp", "m2022": "/eko/img/51bf4a500b.webp", "m2023": "/eko/img/718eb0dec2.webp", "m2025": "/eko/img/3ed3472106.webp", "gc": "/eko/img/5777eb5f20.webp", "cco": "/eko/img/d940dac232.webp", "chro": "/eko/img/1cfdd6b9af.webp", "team": "/eko/img/a3e69345fc.webp", "ceo": "/eko/img/c2ce80019f.webp"};
