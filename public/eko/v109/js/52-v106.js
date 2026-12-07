@@ -113,8 +113,8 @@
     const root = Q('.nhn-deck'); if (!root) return;
     if (!small()) {
       root.classList.remove('nhn107'); const c = Q('.nhn106-ctl', root); if (c) c.remove();
-      QA('.nhn-card', root).forEach((x) => { ['transform', 'opacity', 'z-index', 'pointer-events', 'position', 'left', 'top', 'width', 'height', 'margin', 'translate', 'rotate', 'scale'].forEach((p) => x.style.removeProperty(p)); x._f107 = 0; x.removeAttribute('aria-hidden'); x.removeAttribute('tabindex'); });
-      root.style.removeProperty('--n'); return;
+      QA('.nhn-card', root).forEach((x) => { if (!x._f107) return; ['transform', 'opacity', 'z-index', 'pointer-events', 'position', 'left', 'top', 'width', 'height', 'margin', 'translate', 'rotate', 'scale'].forEach((p) => x.style.removeProperty(p)); x._f107 = 0; x.removeAttribute('aria-hidden'); x.removeAttribute('tabindex'); });
+      return;
     }
     const n = QA('.nhn-card', root).length; if (!n) return;
     root.classList.add('nhn107'); root.style.setProperty('--n', n);

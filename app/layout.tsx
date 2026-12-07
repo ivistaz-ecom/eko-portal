@@ -14,6 +14,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // The design sets classes on <html> and <body> (theme, sign-in, header state) from the browser.
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
+        {/* Like the design file (opened from disk), send no referrer: hccb.in blocks images hot-linked from other sites */}
+        <meta name="referrer" content="no-referrer" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* Same Google Fonts as the approved design */}

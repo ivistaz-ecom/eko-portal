@@ -99,6 +99,20 @@
     if (id && id === S.lang) saveLanguage(id); // only languages that switched (have interface text)
   });
 
+  /* ---------- videos added by HCC (design/overrides.py): play only while on screen ---------- */
+  if ('IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting && S.motion !== false) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.35 });
+    var watch = function () { document.querySelectorAll('video[data-eko-autoplay]:not([data-eko-seen])').forEach(function (v) { v.setAttribute('data-eko-seen', ''); vio.observe(v); }); };
+    watch();
+    var wt; new MutationObserver(function () { clearTimeout(wt); wt = setTimeout(watch, 400); }).observe(document.body, { childList: true, subtree: true });
+  }
+
   /* ---------- welcome back from Microsoft ---------- */
   if (ME.welcome && typeof fizzTransition === 'function' && S.motion !== false &&
       !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {

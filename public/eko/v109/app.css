@@ -8267,3 +8267,14 @@ html body #ftr .fx-s>h4{display:none!important}
 html body .lt93-hero .lt93-in{visibility:hidden!important}
 /* ---------- v96: Leadership team banner, tighter top and bottom padding ---------- */
 html body .lt93-hero{padding:clamp(20px,3vw,48px) 0 clamp(8px,1vw,16px)!important}
+
+
+/* ---- content overrides (design/overrides.py) ---- */
+/* Scroll animations: in the design file every image is embedded, so the page never re-measures
+   while you scroll. Here images arrive as you scroll; re-measuring during a *smooth* scroll gives
+   ScrollTrigger wrong start/end points (Top Five deck started/ended in the wrong place).
+   Buttons that scroll on purpose still pass behavior:'smooth' themselves. */
+html{scroll-behavior:auto!important}
+html body .v85-ec-im>video.eko-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;display:block;background:#EFE7E1}
+.hv47-d[hidden]{display:none!important}
+.nhn-card img[src^="/eko/content/top-news-"]{object-fit:cover;object-position:center top}

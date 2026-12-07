@@ -49,6 +49,36 @@ function loadInOrder(urls: string[]) {
   });
 }
 
+type ST = { refresh: () => void };
+const refreshScroll = () => { const st = (window as unknown as { ScrollTrigger?: ST }).ScrollTrigger; if (st) st.refresh(); };
+
+/**
+ * In the design file every image is embedded, so the page is fully laid out before its
+ * scroll animations (Top Five deck, pinned sections) measure where they start and end.
+ * Here images arrive over the network, so wait for them, then fire the "load" event the
+ * design listens for and re-measure. Late images (lazy sections, route changes) re-measure too.
+ */
+function settleLayout() {
+  const pending = [...document.images].filter((im) => !im.complete);
+  const imagesDone = Promise.all(pending.map((im) => new Promise((r) => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); })));
+  const fontsDone = document.fonts ? document.fonts.ready : Promise.resolve();
+  const pageDone = document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => window.addEventListener('load', r, { once: true }));
+  const cap = new Promise((r) => setTimeout(r, 8000)); // never hold animations back longer than this
+  Promise.race([Promise.all([imagesDone, fontsDone, pageDone]), cap]).then(() => {
+    window.dispatchEvent(new Event('load'));
+    requestAnimationFrame(refreshScroll);
+  });
+
+  let t: ReturnType<typeof setTimeout> | undefined;
+  const later = (e: Event) => {
+    if ((e.target as HTMLElement)?.tagName !== 'IMG') return;
+    clearTimeout(t);
+    t = setTimeout(refreshScroll, 250);
+  };
+  document.addEventListener('load', later, true);
+  window.addEventListener('hashchange', () => { clearTimeout(t); t = setTimeout(refreshScroll, 900); });
+}
+
 /**
  * Runs the approved eKO design (all pages, hash routes like #/about) for the signed-in
  * employee. Sign-in stays with Microsoft: the design's own sign-in screen is never shown,
@@ -80,10 +110,7 @@ export default function EkoApp({ me, css, scripts, body }: Props) {
 
     if (!location.hash || location.hash.startsWith('#/login')) history.replaceState(null, '', '#/home');
 
-    loadInOrder([...scripts, '/eko/bridge.js']).then(() => {
-      // Some design scripts finish their layout on window "load", which has already fired.
-      window.dispatchEvent(new Event('load'));
-    });
+    loadInOrder([...scripts, '/eko/bridge.js']).then(settleLayout);
   }, [me, scripts]);
 
   return (

@@ -36,9 +36,9 @@
 
   /* ---------- 5. Employee Resource Groups: a fold of its own ---------- */
   const ERG85 = [
-    { id: 'e1', t: 'Book Club', img: 'team', alt: 'Colleagues chatting and laughing', icon: 'book', d: 'Pick a title, share a take, meet fellow readers.', next: 'Next meetup, 15 October, 5:30 PM', c: '#F49900' },
-    { id: 'e2', t: 'Inclusion and Accessibility', img: 'diverse', alt: 'Disabilities are diverse campaign', icon: 'hand', d: 'Conversations and actions for a workplace that works for everyone.', next: 'Campaign month, October', c: '#00A19A' },
-    { id: 'e3', t: 'Green Team', img: 'sustain', alt: 'Colleagues planting saplings', icon: 'leaf', d: 'Plantation drives, plant clean ups and small habits that add up.', next: 'Next drive, 5 November', c: '#2F9E52' }
+    { id: 'e1', t: 'Book Club', vid: 'https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/home/MYSURU%202026%20Finale.mp4', img: 'team', alt: 'Colleagues chatting and laughing', icon: 'book', d: 'Pick a title, share a take, meet fellow readers.', next: 'Next meetup, 15 October, 5:30 PM', c: '#F49900' },
+    { id: 'e2', t: 'Inclusion and Accessibility', vid: 'https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/home/Project%20SHINE.mp4', img: 'diverse', alt: 'Disabilities are diverse campaign', icon: 'hand', d: 'Conversations and actions for a workplace that works for everyone.', next: 'Campaign month, October', c: '#00A19A' },
+    { id: 'e3', t: 'Green Team', vid: 'https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/home/Velankanni.mp4', img: 'sustain', alt: 'Colleagues planting saplings', icon: 'leaf', d: 'Plantation drives, plant clean ups and small habits that add up.', next: 'Next drive, 5 November', c: '#2F9E52' }
   ];
   function erg85() {
     const lifeW = Q('.nh-life') && Q('.nh-life').closest('[class*="mixk-"]'); if (!lifeW) return;
@@ -46,7 +46,7 @@
     const joined = (typeof S !== 'undefined' && S.joined) || {};
     const html = `<div class="v85-erg-w"><section class="v85-erg" aria-labelledby="v85-erg-h"><div class="fw">
       <div class="v85-head"><span class="v85-eyb">Want to join a new community?</span><h2 id="v85-erg-h">Employee Resource Groups</h2><p>Join communities and connect with people across HCC</p><p class="v85-note">Every group has its own page and a Viva Engage community. Join on request, and a moderator approves.</p></div>
-      <div class="v85-erg-g">${ERG85.map((e) => { const j = !!joined[e.id]; return `<article class="v85-ec" style="--c:${e.c}"><div class="v85-ec-im">${im(e.img, e.alt)}<span class="v85-ec-ic" aria-hidden="true">${ic(e.icon, 22)}</span></div><div class="v85-ec-b"><h3>${e.t}</h3><p>${e.d}</p><p class="v85-ec-nx">${ic('calendar', 15)} ${e.next}</p><button class="bt sm ${j ? 'bt-o' : 'bt-k'}" data-act="join" data-id="${e.id}" aria-pressed="${j}">${j ? 'Joined ' + ic('check', 16) : 'Join the group'}</button></div></article>`; }).join('')}</div>
+      <div class="v85-erg-g">${ERG85.map((e) => { const j = !!joined[e.id]; return `<article class="v85-ec" style="--c:${e.c}"><div class="v85-ec-im">${e.vid ? `<video class="im eko-vid" src="${e.vid}" poster="${IMG[e.img]}" muted loop playsinline preload="none" data-eko-autoplay aria-label="${esc(e.t)} video"></video>` : im(e.img, e.alt)}<span class="v85-ec-ic" aria-hidden="true">${ic(e.icon, 22)}</span></div><div class="v85-ec-b"><h3>${e.t}</h3><p>${e.d}</p><p class="v85-ec-nx">${ic('calendar', 15)} ${e.next}</p><button class="bt sm ${j ? 'bt-o' : 'bt-k'}" data-act="join" data-id="${e.id}" aria-pressed="${j}">${j ? 'Joined ' + ic('check', 16) : 'Join the group'}</button></div></article>`; }).join('')}</div>
       <a class="v85-lnk" href="#/community">All groups ${ic('arrow', 16)}</a>
     </div></section></div>`;
     lifeW.insertAdjacentHTML('beforebegin', html);

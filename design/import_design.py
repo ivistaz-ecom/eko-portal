@@ -111,6 +111,37 @@ def personalise(js: str) -> str:
     return "".join(parts)
 
 
+def apply_overrides(out: Path) -> None:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import overrides  # type: ignore
+    except ImportError:
+        return
+    content_src, content_dst = Path(__file__).resolve().parent / "content", PUBLIC / "eko" / "content"
+    if content_src.is_dir():
+        if content_dst.exists():
+            shutil.rmtree(content_dst)
+        shutil.copytree(content_src, content_dst)
+    for name, fname, pattern, repl, expected in getattr(overrides, "JS", []):
+        path = out / "js"
+        matches = [f for f in path.iterdir() if f.name.endswith(fname)]
+        if not matches:
+            print(f"WARNING: override '{name}': no script named *{fname}")
+            continue
+        f = matches[0]
+        text = f.read_text(encoding="utf-8")
+        new, n = re.subn(pattern, repl, text, flags=re.S)
+        if n != expected:
+            print(f"WARNING: override '{name}' matched {n} time(s), expected {expected}")
+            if n == 0:
+                continue
+        f.write_text(new, encoding="utf-8")
+    css = getattr(overrides, "CSS", "")
+    if css:
+        with open(out / "app.css", "a", encoding="utf-8") as fh:
+            fh.write("\n" + css)
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         sys.exit("usage: import_design.py Home_vNNN.html")
@@ -148,6 +179,9 @@ def main() -> None:
         js = personalise(externalise(body))
         (out / "js" / fname).write_text(js, encoding="utf-8")
         scripts.append(f"/eko/{version}/js/{fname}")
+
+    # 2b) HCC content overrides (design/overrides.py) and their files (design/content/)
+    apply_overrides(out)
 
     # 3) Static body markup (SVG gradient/filter defs) without scripts and styles
     body = html[html.index("<body"):]
