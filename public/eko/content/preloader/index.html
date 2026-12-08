@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eKO — Where HCC learns, connects and celebrates</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'eKO Poppins';src:url(poppins-700.woff2) format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:'eKO Poppins';src:url(poppins-400.woff2) format('woff2');font-weight:400;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#F3EFE5}
+body{font-family:'eKO Poppins',system-ui,sans-serif;color:#000}
+
+/* the illustration fills the screen; its size and offset are shared with the copy so the text keeps its place on the picture */
+#bg{position:fixed;left:0;top:0;transform-origin:0 0;will-change:transform;opacity:0}
+#bg::after{content:'';position:absolute;left:0;right:0;top:0;height:90px;background:linear-gradient(#F3EFE5,rgba(243,239,229,0))}
+#bg img{display:block;width:1672px;height:941px;max-width:none;user-select:none;-webkit-user-drag:none}
+
+.copy{position:fixed;z-index:2;left:0;top:0;font-size:var(--fs,100px)}
+.copy h1{font-weight:700;color:#D20000;font-size:1em;line-height:1;letter-spacing:-.012em;white-space:nowrap;
+  clip-path:inset(-10% 100% -20% -2%);transform:translateY(.12em)}
+/* words and smile: 70px, centred under "Where HCC" (scaled down only on screens where 70px would outgrow the headline) */
+.rot{position:relative;height:1.32em;margin-top:.08em;font-size:min(70px,calc(var(--fs,100px) * .9));clip-path:inset(0 -100vw)}
+.rot span{position:absolute;left:0;right:0;top:0;text-align:center;line-height:1.32;font-weight:400;letter-spacing:-.005em;white-space:nowrap;opacity:0;transform:translateY(100%)}
+.smile{position:relative;width:4.5em;height:calc(4.5em*162/478);margin:.55em auto 0;font-size:min(70px,calc(var(--fs,100px) * .9))}
+.smile svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.smile .arc{clip-path:inset(-5% 100% -5% 0)}
+.smile .end{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);opacity:0}
+
+@media (prefers-reduced-motion:reduce){ .copy h1{clip-path:none;transform:none} }
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"><img alt="" src="trucks.webp"></div>
+
+<div class="copy" id="copy">
+  <h1 aria-label="Where HCC learns, connects and celebrates.">Where HCC</h1>
+  <div class="rot" aria-hidden="true"><span>Learns.</span><span>Connects.</span><span>Celebrates</span></div>
+  <div class="smile" aria-hidden="true">
+    <svg class="arc" viewBox="0 0 478 162"><path fill="#D20000" d="M227.8,148.7 C226.7,148.6 223.3,148.5 220.2,148.4 C216.7,148.3 213.7,148.1 212.7,147.9 C211.7,147.7 209.2,147.3 207.1,147.1 C200.2,146.4 198.4,146.2 197.6,145.8 C197.2,145.6 195.9,145.3 194.6,145.1 C193.4,144.9 191.6,144.6 190.6,144.5 C189.7,144.4 188.1,144.0 187.0,143.6 C186.0,143.3 184.2,142.9 183.1,142.6 C182.0,142.4 180.4,142.0 179.6,141.7 C178.7,141.5 177.7,141.2 177.3,141.2 C176.9,141.2 175.2,140.8 173.5,140.2 C171.8,139.7 169.6,139.1 168.5,138.9 C167.5,138.6 166.1,138.2 165.5,137.9 C164.9,137.6 163.4,137.1 162.3,136.8 C161.1,136.5 159.7,136.0 159.2,135.7 C158.6,135.5 157.6,135.1 156.9,135.0 C156.2,134.8 155.0,134.4 154.2,134.0 C153.5,133.6 152.1,133.1 151.2,132.9 C150.3,132.7 149.1,132.2 148.4,131.8 C147.7,131.5 146.7,131.1 146.1,130.9 C145.4,130.7 144.5,130.3 144.0,129.9 C143.5,129.6 141.7,128.7 140.0,128.0 C138.3,127.3 135.2,125.9 133.1,124.9 C131.1,123.9 129.2,123.0 129.1,123.0 C128.9,123.0 128.3,122.6 127.6,122.2 C126.9,121.7 125.8,121.1 125.2,120.9 C124.5,120.7 123.7,120.2 123.3,119.9 C122.9,119.6 122.1,119.0 121.4,118.7 C120.7,118.3 119.3,117.6 118.4,117.0 C117.4,116.4 116.3,115.8 115.9,115.5 C115.5,115.3 114.6,114.6 113.8,114.0 C113.0,113.5 111.7,112.6 110.9,112.1 C109.0,110.9 103.8,107.2 102.2,106.0 C101.6,105.5 100.7,104.8 100.1,104.4 C98.4,103.3 95.1,100.7 92.7,98.6 C91.4,97.5 88.9,95.5 87.2,94.1 C81.9,89.8 73.0,81.1 69.5,76.8 C68.9,76.0 67.8,74.7 67.1,74.0 C66.4,73.2 65.2,71.8 64.4,70.8 C63.5,69.8 62.5,68.5 62.1,68.0 C61.7,67.5 61.0,66.6 60.6,66.0 C60.1,65.4 59.6,64.7 59.4,64.5 C59.2,64.4 58.0,62.6 56.7,60.7 C55.5,58.7 54.0,56.6 53.5,55.9 C52.5,54.6 50.9,52.1 49.2,49.0 C48.6,47.8 47.7,46.1 47.1,45.2 C45.4,42.4 44.0,39.9 43.2,38.2 C42.7,37.4 42.0,36.2 41.7,35.7 C41.3,35.2 41.0,34.4 40.9,33.9 C40.8,33.5 40.5,32.6 40.2,32.0 C39.1,29.5 40.8,27.0 43.2,27.6 C44.0,27.8 47.1,31.1 50.7,35.6 C51.2,36.3 52.5,37.6 53.4,38.5 C54.3,39.4 55.5,40.6 56.1,41.2 C57.6,42.8 72.3,57.5 74.7,59.8 C75.8,60.8 77.4,62.2 78.2,62.7 C79.0,63.2 80.0,64.1 80.4,64.5 C81.1,65.3 83.6,67.3 85.8,68.9 C86.4,69.3 87.9,70.4 89.1,71.4 C92.4,73.9 94.0,75.1 95.0,75.6 C95.5,75.9 96.1,76.3 96.4,76.5 C96.7,76.8 97.9,77.5 99.1,78.3 C100.4,79.0 101.8,80.0 102.4,80.5 C103.0,81.0 104.2,81.8 105.1,82.4 C106.0,82.9 107.4,83.8 108.2,84.3 C111.1,86.1 112.7,87.0 115.5,88.4 C117.1,89.2 118.5,89.9 118.8,90.1 C119.0,90.3 119.9,90.8 120.8,91.3 C121.6,91.8 123.0,92.6 123.9,93.1 C124.7,93.6 126.0,94.2 126.7,94.5 C127.5,94.8 128.6,95.3 129.2,95.6 C129.9,95.9 131.1,96.4 131.9,96.8 C132.7,97.1 133.8,97.6 134.4,98.0 C134.9,98.4 135.7,98.8 136.0,98.9 C136.3,99.0 137.4,99.4 138.2,99.9 C139.1,100.4 140.3,100.8 140.9,101.0 C141.5,101.1 142.6,101.5 143.3,101.9 C144.0,102.3 145.5,102.9 146.5,103.2 C147.5,103.5 148.7,104.0 149.1,104.2 C149.5,104.4 150.7,104.8 151.9,105.1 C153.1,105.5 154.6,106.0 155.1,106.3 C155.7,106.6 157.0,107.1 158.1,107.4 C159.3,107.7 160.5,108.1 160.9,108.3 C161.3,108.5 162.1,108.8 162.6,108.9 C163.2,109.0 163.8,109.2 164.1,109.3 C164.3,109.4 165.1,109.6 165.7,109.7 C166.3,109.9 167.4,110.2 168.1,110.5 C168.8,110.7 170.2,111.1 171.1,111.3 C172.1,111.4 173.5,111.8 174.3,112.2 C175.1,112.5 176.7,112.9 177.9,113.0 C181.0,113.3 182.7,113.7 186.1,114.7 C187.8,115.1 189.7,115.6 190.5,115.8 C191.3,115.9 192.4,116.2 193.0,116.4 C194.1,116.7 196.2,117.0 202.2,117.5 C204.2,117.7 205.8,118.0 206.6,118.3 C208.0,118.9 210.3,119.0 222.5,119.5 C226.3,119.6 230.9,119.9 232.9,120.0 C235.2,120.2 237.2,120.2 238.8,120.0 C240.1,119.9 244.1,119.8 247.6,119.8 C256.5,119.7 267.5,119.0 269.2,118.4 C270.3,118.0 274.4,117.5 279.5,117.0 C280.8,116.9 282.3,116.6 282.9,116.4 C283.4,116.2 284.6,116.0 285.5,115.9 C286.4,115.8 287.7,115.6 288.4,115.4 C289.1,115.2 290.2,115.0 290.9,114.9 C291.6,114.8 292.5,114.5 292.9,114.3 C293.9,113.8 297.4,113.0 298.8,113.0 C299.5,113.0 300.7,112.7 301.9,112.2 C303.0,111.8 304.7,111.3 305.8,111.1 C306.9,110.9 308.1,110.6 308.5,110.4 C308.9,110.2 310.3,109.7 311.7,109.4 C313.9,108.8 315.3,108.3 317.9,107.1 C318.7,106.8 321.2,106.0 324.4,105.2 C325.5,104.9 326.6,104.5 327.0,104.3 C327.6,103.9 331.5,102.4 335.0,101.3 C337.7,100.3 339.1,99.8 340.6,98.8 C341.3,98.4 342.7,97.7 343.7,97.3 C344.8,96.8 346.6,96.0 347.8,95.4 C348.9,94.8 350.5,94.0 351.2,93.7 C351.9,93.3 352.5,93.0 352.7,93.0 C352.8,93.0 353.7,92.5 354.8,91.8 C356.9,90.6 359.1,89.4 360.0,89.1 C360.3,89.0 361.8,88.2 363.1,87.4 C367.2,84.8 368.3,84.2 370.2,83.1 C372.7,81.8 377.7,78.6 378.4,77.9 C378.8,77.6 379.4,77.2 379.9,76.9 C380.3,76.6 381.5,75.7 382.5,75.0 C383.6,74.2 385.2,73.0 386.3,72.2 C389.1,70.2 393.0,67.3 394.2,66.1 C394.8,65.6 396.5,64.2 397.9,63.0 C405.6,56.6 408.4,54.1 417.6,44.5 C422.0,40.0 425.4,36.1 427.9,32.8 C428.5,32.0 429.8,30.5 430.8,29.4 C432.5,27.6 432.7,27.5 433.7,27.5 C435.6,27.5 436.8,28.6 436.8,30.4 C436.8,31.1 432.7,39.4 430.6,43.2 C429.8,44.5 429.2,45.6 429.2,45.6 C429.2,45.7 428.8,46.5 428.3,47.3 C427.7,48.2 427.2,49.2 427.0,49.5 C426.3,50.9 425.1,52.6 424.6,53.2 C424.3,53.6 423.3,55.2 422.4,56.8 C421.4,58.3 420.3,60.0 419.9,60.5 C419.1,61.3 418.6,62.0 415.8,66.0 C415.1,66.9 413.5,69.0 412.1,70.6 C410.8,72.2 409.0,74.3 408.2,75.3 C406.7,77.3 406.4,77.7 396.4,87.5 C392.4,91.4 388.6,95.1 387.9,95.6 C387.2,96.0 386.3,96.8 386.0,97.1 C385.2,98.0 380.9,101.3 378.4,103.0 C377.3,103.7 375.9,104.8 375.2,105.4 C374.6,106.0 372.4,107.5 370.4,108.9 C368.3,110.2 366.5,111.4 366.3,111.6 C365.7,112.1 358.3,116.8 358.1,116.8 C358.0,116.8 357.2,117.2 356.3,117.7 C352.7,119.8 352.1,120.2 350.5,121.0 C349.6,121.6 348.1,122.3 347.2,122.8 C346.4,123.2 345.3,123.8 345.0,124.0 C344.7,124.2 344.0,124.6 343.5,124.7 C342.5,125.1 341.0,125.8 336.9,127.7 C335.3,128.4 334.0,129.0 333.9,129.0 C333.8,129.0 333.0,129.4 332.0,130.0 C330.4,130.9 323.6,133.8 322.1,134.1 C321.7,134.2 320.5,134.6 319.5,135.1 C318.5,135.5 316.9,136.0 316.1,136.2 C314.5,136.5 312.7,137.0 311.0,137.7 C309.8,138.2 307.7,138.9 304.2,139.8 C303.1,140.1 301.6,140.5 301.0,140.7 C300.4,140.8 299.6,141.0 299.1,141.0 C298.7,141.0 297.9,141.2 297.3,141.5 C296.2,142.0 292.8,142.9 291.0,143.1 C290.4,143.2 289.1,143.5 288.2,143.7 C285.5,144.5 283.2,145.0 281.3,145.1 C280.3,145.2 278.9,145.5 278.1,145.8 C277.4,146.0 276.4,146.3 275.9,146.3 C275.5,146.3 274.1,146.4 272.9,146.6 C271.6,146.8 269.6,147.0 268.4,147.0 C267.0,147.0 265.3,147.2 264.1,147.5 C260.8,148.3 251.7,148.8 240.0,148.9 C234.3,148.9 228.8,148.9 227.8,148.7Z"/></svg>
+    <svg viewBox="0 0 478 162">
+      <path class="end h" fill="#D20000" d="M10.3,47.7 C9.0,46.3 9.1,42.1 10.4,38.9 C10.7,38.2 11.0,37.2 11.0,36.9 C11.0,35.5 13.3,30.2 14.9,28.0 C19.4,21.8 23.5,17.9 28.0,15.3 C28.6,15.0 29.6,14.4 30.2,14.0 C30.9,13.6 31.7,13.2 32.0,13.1 C32.3,13.0 33.4,12.6 34.2,12.2 C35.1,11.9 36.8,11.3 38.0,11.1 C39.2,10.9 40.6,10.5 41.2,10.2 C42.7,9.7 50.5,9.4 54.5,9.7 C59.5,10.2 66.7,12.6 68.0,14.2 C68.6,14.9 68.7,16.2 68.1,17.2 C67.5,18.4 66.2,18.8 61.4,19.0 C58.9,19.1 56.6,19.4 55.9,19.6 C55.2,19.8 53.8,20.0 52.9,20.1 C50.6,20.3 47.1,21.2 46.1,21.8 C45.7,22.0 44.3,22.5 43.0,22.8 C39.7,23.5 34.0,26.5 30.6,29.3 C25.7,33.4 23.0,35.9 21.2,38.4 C20.7,39.0 19.7,40.3 18.9,41.3 C18.1,42.3 17.0,43.7 16.6,44.5 C16.1,45.2 15.3,46.3 14.7,47.0 C13.7,48.2 13.7,48.2 12.3,48.2 C11.1,48.2 10.7,48.1 10.3,47.7Z"/><path class="end h" fill="#D20000" d="M462.0,47.3 C460.8,45.9 459.7,44.6 459.0,43.3 C458.6,42.8 457.7,41.7 457.1,40.9 C456.4,40.2 455.5,39.1 455.1,38.5 C454.7,37.9 453.7,36.9 452.9,36.3 C452.2,35.7 451.3,34.8 451.1,34.3 C450.3,32.9 444.3,27.8 442.2,26.9 C441.6,26.7 440.6,26.1 439.9,25.6 C439.3,25.2 438.3,24.7 437.8,24.5 C437.3,24.3 436.4,24.0 435.9,23.7 C435.4,23.4 434.1,23.0 433.1,22.8 C432.1,22.5 430.8,22.1 430.3,21.8 C429.2,21.2 425.4,20.4 422.8,20.1 C421.9,20.0 420.8,19.8 420.2,19.6 C419.5,19.3 417.8,19.1 414.8,19.0 C411.0,18.9 410.2,18.8 409.4,18.3 C407.9,17.6 407.3,16.2 407.9,14.6 C408.2,13.5 414.0,11.0 416.2,11.0 C416.7,11.0 417.7,10.8 418.5,10.5 C421.6,9.4 432.8,9.2 435.2,10.3 C435.9,10.6 437.1,10.9 438.0,11.0 C440.0,11.3 441.1,11.6 441.9,12.1 C442.3,12.4 443.2,12.8 443.9,13.0 C444.7,13.3 445.6,13.7 445.9,14.0 C446.3,14.2 447.4,14.8 448.3,15.3 C450.3,16.3 453.4,18.9 457.2,23.1 C461.0,27.2 464.1,32.2 465.1,36.0 C465.5,37.3 466.0,39.2 466.3,40.1 C466.8,42.2 466.9,45.6 466.4,46.9 C466.0,47.9 465.4,48.2 463.9,48.2 C462.9,48.2 462.7,48.1 462.0,47.3Z"/>
+      <path class="end l" fill="#D20000" d="M71.8,98.3 C70.4,97.6 59.4,86.3 57.0,83.0 C56.0,81.6 54.5,79.5 53.6,78.5 C52.8,77.5 51.8,76.2 51.4,75.6 C51.0,75.1 50.3,74.2 49.8,73.6 C49.4,73.1 49.0,72.5 49.0,72.4 C49.0,72.2 48.2,71.0 46.2,68.3 C44.9,66.6 42.9,63.7 42.4,62.7 C42.1,62.3 41.5,61.2 40.9,60.4 C40.0,58.9 39.7,58.2 37.6,54.0 C37.0,52.7 35.9,50.6 35.2,49.4 C33.3,46.0 33.0,45.4 33.0,44.9 C33.0,44.7 32.5,43.5 32.0,42.4 C31.0,40.4 30.9,40.2 31.0,38.6 C31.2,36.0 32.8,35.0 34.9,36.3 C35.7,36.8 37.0,38.9 37.0,39.7 C37.0,40.1 39.0,44.6 39.6,45.6 C39.7,45.9 40.3,47.0 40.9,48.1 C44.2,54.6 44.0,54.2 47.5,59.2 C48.2,60.2 48.9,61.4 49.1,61.9 C50.5,65.2 57.5,75.3 62.1,80.5 C64.3,83.0 67.8,86.7 72.0,91.0 C74.6,93.7 75.0,94.3 75.0,95.9 C75.0,98.1 73.7,99.1 71.8,98.3Z"/><path class="end l" fill="#D20000" d="M401.7,98.0 C401.3,97.7 401.1,97.3 401.0,95.9 L400.9,94.3 L405.4,89.7 C407.9,87.2 410.2,84.7 410.6,84.1 C411.0,83.6 412.4,82.1 413.6,80.7 C414.9,79.4 416.8,77.1 417.9,75.5 C419.1,73.9 420.5,71.9 421.2,71.1 C422.5,69.4 424.1,67.0 424.8,65.7 C425.1,65.2 425.5,64.5 425.9,64.0 C428.9,59.8 432.3,54.2 433.2,51.9 C434.1,49.8 435.3,47.3 436.1,46.3 C436.4,45.8 437.0,44.8 437.3,44.0 C437.6,43.3 438.0,42.3 438.3,42.0 C438.5,41.6 438.9,40.8 439.0,40.1 C439.8,36.3 442.6,34.5 444.4,36.5 C445.3,37.6 445.1,41.4 444.0,42.9 C443.7,43.2 443.1,44.5 442.6,45.7 C440.9,49.8 435.9,59.3 433.9,62.1 C433.6,62.5 432.7,64.0 432.0,65.4 C431.3,66.8 430.3,68.3 429.9,68.8 C429.4,69.3 428.9,70.0 428.7,70.3 C428.6,70.6 427.9,71.5 427.2,72.4 C426.4,73.2 425.1,75.0 424.2,76.4 C423.2,77.8 421.8,79.7 421.0,80.5 C420.2,81.4 419.1,82.9 418.5,83.8 C417.9,84.6 416.8,86.0 416.1,86.8 C415.4,87.5 413.8,89.2 412.6,90.5 C410.3,93.1 406.5,96.7 404.9,97.8 C403.8,98.6 402.6,98.7 401.7,98.0Z"/>
+    </svg>
+  </div>
+</div>
+
+<script>
+(() => {
+  const IW = 1672, IH = 941;
+  /* where the copy sits on the picture (fractions of the image), taken from the reference layout */
+  const WIDE = { x: .456, y: .118, fs: .0605 };
+  const bg = document.getElementById('bg'), copy = document.getElementById('copy');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let zoom = 1;
+
+  function layout() {
+    const W = innerWidth, H = innerHeight;
+    const portrait = W / H < 1.15;
+    /* on tall screens the picture fills the lower part and the paper-coloured sky continues above it, so the copy has room */
+    const sc = (portrait ? Math.max(W / IW, (H * .74) / IH) : Math.max(W / IW, H / IH)) * zoom;
+    /* landscape: centre the picture. portrait: keep the bottle and the people in view */
+    const fx = portrait ? .36 : .5, fy = portrait ? 1 : .5;
+    const ox = (W - IW * sc) * fx, oy = (H - IH * sc) * fy;
+    bg.style.transform = `translate(${ox}px,${oy}px) scale(${sc})`;
+    if (!portrait) {
+      const s0 = Math.max(W / IW, H / IH);
+      const fs = Math.min(WIDE.fs * IW * s0, W * .075);
+      copy.style.setProperty('--fs', fs + 'px');
+      copy.style.left = Math.min((W - IW * s0) / 2 + WIDE.x * IW * s0, W - fs * 5.6) + 'px';
+      copy.style.top = Math.max((H - IH * s0) / 2 + WIDE.y * IH * s0, fs * .45) + 'px';
+    } else {
+      const tw = copy.querySelector('h1').scrollWidth / (parseFloat(getComputedStyle(copy).fontSize) || 1);   /* "Where HCC" width in em */
+      const fs = Math.min((W - 48) / (tw || 5.7), 104);
+      copy.style.setProperty('--fs', fs + 'px');
+      copy.style.left = Math.max(24, (W - fs * (tw || 5.7)) / 2) + 'px';
+      copy.style.top = Math.max(32, H * .075) + 'px';
+    }
+  }
+  addEventListener('resize', layout);
+
+  const h1 = copy.querySelector('h1'), words = [...copy.querySelectorAll('.rot span')];
+  const arc = copy.querySelector('.smile .arc'), hooks = [...copy.querySelectorAll('.smile .end.h')], lines = [...copy.querySelectorAll('.smile .end.l')];
+  const OUT = 'cubic-bezier(.2,.8,.2,1)';
+  const A = (el, kf, o) => el.animate(kf, Object.assign({ fill: 'forwards' }, o));
+
+  function smileIn() {
+    A(arc, [{ clipPath: 'inset(-5% 100% -5% 0)' }, { clipPath: 'inset(-5% 0% -5% 0)' }], { duration: 620, easing: 'cubic-bezier(.55,.05,.3,1)' });
+    hooks.forEach((h, i) => A(h, [{ opacity: 0, transform: 'scale(0) rotate(' + (i ? 30 : -30) + 'deg)' }, { opacity: 1, transform: 'scale(1.18) rotate(0)', offset: .7 }, { opacity: 1, transform: 'scale(1)' }], { duration: 420, delay: i ? 560 : 120, easing: 'ease-out' }));
+    lines.forEach((l, i) => A(l, [{ opacity: 0, transform: 'scale(.2)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 360, delay: i ? 620 : 200, easing: OUT }));
+  }
+  function smileOut() {
+    [arc, ...hooks, ...lines].forEach((e) => e.getAnimations().forEach((a) => a.cancel()));
+    const g = copy.querySelector('.smile');
+    g.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(.3em) scale(.96)' }], { duration: 360, easing: 'ease-in' });
+  }
+
+  function wordIn(i) { A(words[i], [{ opacity: 0, transform: 'translateY(100%)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 620, easing: OUT }); }
+  function wordOut(i) { A(words[i], [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-100%)' }], { duration: 420, easing: 'cubic-bezier(.5,0,.8,.2)' }); }
+
+  function start() {
+    layout();
+    if (reduce) {
+      bg.style.opacity = 1; h1.style.clipPath = 'none';
+      let i = 0; words[0].style.opacity = 1; words[0].style.transform = 'none';
+      setInterval(() => { words[i].style.opacity = 0; i = (i + 1) % 3; words[i].style.transform = 'none'; words[i].style.opacity = 1;
+        const sm = copy.querySelector('.smile'); sm.style.opacity = i === 2 ? 1 : 0;
+        if (i === 2) { arc.style.clipPath = 'none'; [...hooks, ...lines].forEach((e) => { e.style.opacity = 1; e.style.transform = 'none'; }); } }, 3000);
+      return;
+    }
+    /* picture settles in */
+    const t0 = performance.now();
+    bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, fill: 'forwards', easing: 'ease-out' });
+    (function z(now) { const p = Math.min(1, (now - t0) / 2200); zoom = 1 + .06 * Math.pow(1 - p, 3); layout(); if (p < 1) requestAnimationFrame(z); })(t0);
+    /* "Where HCC" arrives and stays */
+    A(h1, [{ clipPath: 'inset(-10% 100% -20% -2%)', transform: 'translateY(.12em)' }, { clipPath: 'inset(-10% -2% -20% -2%)', transform: 'none' }], { duration: 900, delay: 500, easing: 'cubic-bezier(.6,0,.2,1)' });
+    /* then the words rotate: Learns. → Connects. → Celebrates (with the smile) → again */
+    const HOLD = [2200, 2200, 3200];
+    let i = 0;
+    const step = () => {
+      wordIn(i);
+      if (i === 2) { setTimeout(smileIn, 380); setTimeout(() => { try { parent.postMessage({ eko: 'preloader:done' }, location.origin); } catch (e) {} }, 2200); }
+      setTimeout(() => { wordOut(i); if (i === 2) smileOut(); i = (i + 1) % 3; setTimeout(step, 260); }, HOLD[i]);
+    };
+    setTimeout(step, 1250);
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+})();
+</script>
+</body>
+</html>

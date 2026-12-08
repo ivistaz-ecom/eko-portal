@@ -17,6 +17,10 @@ const nextConfig = {
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'Referrer-Policy', value: 'no-referrer' },
       ],
+    }, {
+      // The welcome animation runs in a frame on our own pages (see public/eko/bridge.js).
+      source: '/eko/content/preloader/:path*',
+      headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
     }];
   },
 };

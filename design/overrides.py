@@ -133,16 +133,16 @@ TOOLKIT_PLAYER = (
     '<span class="nhk7-cap"><b>${esc(fv.t)}</b>${fv.d} · From your induction call</span></button>'
     '</div></div></article>')
 
-BRAND_FILMS = [  # (video, label, title)
-    (CDN + "MYSURU%202026%20Finale.mp4", "HCC film", "Mysuru 2026 Finale"),
-    (CDN + "Project%20SHINE.mp4", "HCC film", "Project SHINE"),
-    (CDN + "Velankanni.mp4", "HCC film", "Velankanni"),
+BRAND_FILMS = [  # (video, label, title, thumbnail in design/content/films)
+    (CDN + "MYSURU%202026%20Finale.mp4", "HCC film", "Mysuru 2026 Finale", "mysuru-2026-finale"),
+    (CDN + "Project%20SHINE.mp4", "HCC film", "Project SHINE", "project-shine"),
+    (CDN + "Velankanni.mp4", "HCC film", "Velankanni", "velankanni"),
 ]
 BRAND_FILMS_JS = "".join(
     f'<button class="bc4 bcv eko-bv" data-eko-video="{u}" data-eko-title="{t}" draggable="false" aria-label="Play {l}: {t}">'
-    f'<video class="im" src="{u}#t=1" muted playsinline preload="metadata" aria-hidden="true"></video>'
+    f'<img class="im" src="/eko/content/films/{th}.webp" alt="" draggable="false">'
     f'<span class="bcv-pl" aria-hidden="true"><svg class="nh-ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span>'
-    f'<span class="bc-l"><span>{l}</span><strong>{t}</strong></span></button>' for u, l, t in BRAND_FILMS)
+    f'<span class="bc-l"><span>{l}</span><strong>{t}</strong></span></button>' for u, l, t, th in BRAND_FILMS)
 
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>'
 
@@ -279,6 +279,21 @@ NEWS_HTML = ('<section class="rv tk-sec" id="tk-newsletters">${secH(\'Newsletter
     + "".join(f'<a class="eko-nl-c" href="{u}" target="_blank" rel="noopener"><span class="eko-nl-im"><img src="/eko/content/newsletters/{f}.webp" alt="" loading="lazy"></span><span class="eko-nl-b"><small>{k}</small><strong>{t}</strong><span class="eko-nl-go">Read on Google Drive {_ARW}</span></span></a>' for k, t, f, u in NEWSLETTERS)
     + '</div></section>')
 
+# Who we are: values stories (videos on the HCC CDN; each opens in the video popup)
+VALUE_STORIES = [("Avinash", "HCCB_Avinash_Leaders%20Story.mp4", "Leader’s story"), ("Bratin", "HCCB_Bratin_Story_v1.mp4", ""), ("Girish", "HCCB_Girish_Story.mp4", ""),
+    ("Harsh", "HCCB_Harsh_Story_v1.mp4", ""), ("Hemant", "HCCB_Hemant_Story_v1.mp4", ""), ("Himanshu", "HCCB_Himanshu_Story_v1.mp4", ""),
+    ("Pooja", "HCCB_Pooja_Story_v1.mp4", ""), ("Ritesh", "HCCB_Ritesh_Story_v1.mp4", ""), ("Shalini", "HCCB_Shalini_Story_v1.mp4", ""),
+    ("Sunaina", "HCCB_Sunaina_Story_v1.mp4", ""), ("Vinay", "HCCB_Vinay_Story_v1.mp4", ""), ("Yogi", "HCCB_Yogi_Story_v1.mp4", "")]
+_VS = "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/values/"
+_PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
+_CHEV = lambda d: f'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{"M15 6l-6 6 6 6" if d < 0 else "M9 6l6 6-6 6"}"/></svg>'
+WHO_STORIES = ('<section class="eko-vs"><div class="ab76-in"><div class="eko-vs-h"><div><span class="ab76-eyb">Values in action</span><h2>Our people, our values</h2>'
+    '<p>Twelve colleagues on what Own, Grow and Win look like in their work.</p></div>'
+    f'<div class="eko-vs-nav"><button type="button" data-eko-scroll="-1" aria-label="Previous stories">{_CHEV(-1)}</button><button type="button" data-eko-scroll="1" aria-label="More stories">{_CHEV(1)}</button></div></div>'
+    '<div class="eko-vs-row" data-eko-row>'
+    + "".join(f'<button type="button" class="eko-vs-c" data-eko-video="{_VS}{f}" data-eko-title="{n}’s story"><span class="eko-vs-im"><video src="{_VS}{f}#t=2" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video><span class="eko-vs-play">{_PLAY}</span></span><span class="eko-vs-n"><strong>{n}</strong><small>{k or "Values story"}</small></span></button>' for n, f, k in VALUE_STORIES)
+    + '</div></div></section>')
+
 JS = [
     # Banners: one script owns the photo (no flicker) + HCC banners for Who we are and Organisation structure
     ("banners: HCC images, v86 owns the photo", "41-v86.js", "LIT:  function banner86() {", lambda m: BANNERS_JS, 1),
@@ -303,8 +318,8 @@ JS = [
     # Who we are: values, behaviours and the two intro sections from the values deck
     ("values and behaviours", "41-v86.js", r"const VALS = \[\n.*?\n  \];\n  function valDetail\(i\) \{.*?\n  \}", lambda m: VALUES_JS, 1),
     ("values intro sections", "41-v86.js", "LIT:`<p class=\"v85-vsub\">Choose a value to see the behaviours that bring it to life.</p>${valsHtml()}`);",
-     "`<p class=\"v85-vsub\">Choose a value to see the behaviours that bring it to life.</p>${valsHtml()}`).replace('<section class=\"wh76-val v85-vals\">', WHO_EXTRA_HTML + '<section class=\"wh76-val v85-vals\">');", 1),
-    ("values intro html", "41-v86.js", "LIT:  const baseWho = ROUTES.who;", lambda m: "  const WHO_EXTRA_HTML = " + _json.dumps(WHO_EXTRA) + ";\n  const baseWho = ROUTES.who;", 1),
+     "`<p class=\"v85-vsub\">Choose a value to see the behaviours that bring it to life.</p>${valsHtml()}`).replace('<section class=\"wh76-val v85-vals\">', WHO_EXTRA_HTML + '<section class=\"wh76-val v85-vals\">').replace('<section class=\"wh76-cta\">', WHO_STORIES_HTML + '<section class=\"wh76-cta\">');", 1),
+    ("values intro html", "41-v86.js", "LIT:  const baseWho = ROUTES.who;", lambda m: "  const WHO_EXTRA_HTML = " + _json.dumps(WHO_EXTRA) + ";\n  const WHO_STORIES_HTML = " + _json.dumps(WHO_STORIES) + ";\n  const baseWho = ROUTES.who;", 1),
     # Clean URLs (see SLUGS above)
     ("router: read the path", "25-app.js", "LIT:function parseHash() {\n  const h = location.hash.replace(/^#\\/?/, '');", lambda m: ROUTER_JS, 1),
     ("router: go() pushes a clean URL", "25-app.js", "LIT:function go(to) { location.hash = '#' + to; }",
@@ -369,8 +384,8 @@ JS = [
      lambda m: TOOLKIT_PLAYER, 1),
 
     # --- Home › Our Brands in the Market: HCC films first, then the brand films -----------
-    ("brand films", "27-app.js", "LIT:<div class=\"sl-track\">${BVIDS.map((v) => `<button class=\"bc4 bcv\" data-nh-yt=",
-     lambda m: '<div class="sl-track">' + BRAND_FILMS_JS + '${BVIDS.map((v) => `<button class="bc4 bcv" data-nh-yt=', 1),
+    ("brand films: only the three HCC films", "27-app.js", r'<div class="sl-track">\$\{BVIDS\.map\(\(v\) => `<button class="bc4 bcv" data-nh-yt=.*?`\)\.join\(\'\'\)\}',
+     lambda m: '<div class="sl-track">' + BRAND_FILMS_JS, 1),
 
     # --- Toolkit: file-type icons supplied by HCC -------------------------------------------
     ("toolkit file icons (home)", "27-app.js", 'LIT:<span class="doc" style="--c:${col[f.ty.toUpperCase()] || \'#343434\'}">',
@@ -531,6 +546,38 @@ html body .eko-nl-b{display:flex;flex-direction:column;gap:6px;padding:16px 18px
 html body .eko-nl-b small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F50002}
 html body .eko-nl-b strong{font-size:16px;line-height:1.35;font-weight:600}
 html body .eko-nl-go{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+
+
+/* Preloader: eKO trucks animation */
+.eko-pre{position:fixed;inset:0;z-index:2147483000;background:#F3EFE5;overflow:hidden;will-change:transform}
+.eko-pre iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#F3EFE5}
+.eko-pre-skip{position:absolute;right:clamp(16px,3vw,36px);bottom:clamp(18px,4vh,40px);z-index:2;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:1px solid rgba(210,0,0,.35);background:rgba(255,255,255,.82);backdrop-filter:blur(6px);color:#D20000;font:600 15px/1 inherit;cursor:pointer;transition:background .2s}
+.eko-pre-skip:hover,.eko-pre-skip:focus-visible{background:#fff;outline:2px solid #D20000;outline-offset:2px}
+.eko-pre-bar{position:absolute;left:0;right:0;top:0;height:4px;z-index:2;background:rgba(210,0,0,.12)}
+.eko-pre-bar span{display:block;height:100%;background:#D20000;transform-origin:0 50%}
+
+
+/* Who we are: values stories */
+html body .eko-vs{padding:clamp(48px,6vw,96px) 0;background:#16120F;color:#fff}
+html body .eko-vs-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px}
+html body .eko-vs .ab76-eyb{color:#F49900!important}
+html body .eko-vs h2{font-size:clamp(30px,3.2vw,48px)!important;line-height:1.1!important;margin:10px 0 8px!important;color:#fff!important}
+html body .eko-vs-h p{margin:0!important;color:rgba(255,255,255,.75)!important;font-size:17px!important}
+html body .eko-vs-nav{display:flex;gap:10px;flex:none}
+html body .eko-vs-nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+html body .eko-vs-nav button:hover{background:rgba(255,255,255,.12)}
+html body .eko-vs-row{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(240px,24vw,340px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+html body .eko-vs-row::-webkit-scrollbar{display:none}
+html body .eko-vs-c{scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;padding:0;border:0;background:none;color:#fff;text-align:left;cursor:pointer}
+html body .eko-vs-im{position:relative;display:block;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#2a2420}
+html body .eko-vs-im video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;pointer-events:none}
+html body .eko-vs-c:hover .eko-vs-im video{transform:scale(1.05)}
+html body .eko-vs-im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.55))}
+html body .eko-vs-play{position:absolute;left:14px;bottom:14px;z-index:1;width:48px;height:48px;border-radius:50%;background:#F50002;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(245,0,2,.25);transition:transform .25s}
+html body .eko-vs-c:hover .eko-vs-play,html body .eko-vs-c:focus-visible .eko-vs-play{transform:scale(1.1)}
+html body .eko-vs-n strong{display:block;font-size:19px;font-weight:600}
+html body .eko-vs-n small{color:rgba(255,255,255,.65);font-size:14px}
+@media (max-width:700px){html body .eko-vs-nav{display:none}html body .eko-vs-row{grid-auto-columns:78%}}
 
 /* Toolkit players (Home + Toolkit page): the v109 black card, with the picture fading into it */
 html body .nh .nhk7-scr{background:#16120F}

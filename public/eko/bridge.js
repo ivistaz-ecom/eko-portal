@@ -332,6 +332,44 @@
   var ht; new MutationObserver(function () { clearTimeout(ht); ht = setTimeout(hideDupes, 400); }).observe(document.body, { childList: true, subtree: true });
   hideDupes();
 
+  /* ---------- preloader: the eKO trucks animation (design/content/preloader) ---------- */
+  // Replaces the design's fizz screen everywhere it is used. The animation runs in its own frame
+  // so its full-screen styles never touch the portal. It plays to "Celebrates" and the smile,
+  // then lifts away; Skip (or Esc) ends it straight away.
+  window.fizzTransition = fizzTransition = function (x, y, mid, done) {
+    var ov = document.createElement('div');
+    ov.className = 'eko-pre'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Welcome to eKO');
+    ov.innerHTML = '<iframe src="/eko/content/preloader/index.html" title="eKO: where HCC learns, connects and celebrates" tabindex="-1"></iframe>' +
+      '<div class="eko-pre-bar" aria-hidden="true"><span></span></div>' +
+      '<button class="eko-pre-skip" type="button">Skip <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>';
+    document.body.appendChild(ov);
+    var prevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
+    var HOLD = 9600, ended = false, tm, safety;
+    ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out', fill: 'forwards' });
+    ov.querySelector('.eko-pre-bar span').animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: HOLD, fill: 'both' });
+    setTimeout(function () { try { mid && mid(); } catch (e) { /* ignore */ } }, 400);
+    function onMsg(e) { if (e.origin === location.origin && e.data && e.data.eko === 'preloader:done') end(); }
+    function onKey(e) { if (e.key === 'Escape') end(); }
+    function end() {
+      if (ended) return; ended = true; clearTimeout(tm); clearTimeout(safety);
+      removeEventListener('message', onMsg); removeEventListener('keydown', onKey);
+      var a = ov.animate([{ transform: 'translateY(0)', borderRadius: '0 0 0 0 / 0 0 0 0' }, { transform: 'translateY(-112%)', borderRadius: '0 0 50% 50% / 0 0 180px 180px' }], { duration: 820, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
+      a.onfinish = function () { ov.remove(); document.documentElement.style.overflow = prevOverflow; try { done && done(); } catch (e) { /* ignore */ } };
+    }
+    addEventListener('message', onMsg); addEventListener('keydown', onKey);
+    ov.querySelector('.eko-pre-skip').addEventListener('click', end);
+    ov.querySelector('.eko-pre-skip').focus({ preventScroll: true });
+    tm = setTimeout(end, HOLD + 400);          // the frame normally ends it when the smile is up
+    safety = setTimeout(function () { if (!ov.querySelector('iframe').contentDocument) end(); }, 6000);
+  };
+
+  /* ---------- scroll rows with ‹ › buttons (values stories) ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-eko-scroll]'); if (!b) return;
+    var sec = b.closest('section'), row = sec && sec.querySelector('[data-eko-row]'); if (!row) return;
+    row.scrollBy({ left: (+b.dataset.ekoScroll) * row.clientWidth * 0.85, behavior: 'smooth' });
+  });
+
   /* ---------- welcome back from Microsoft ---------- */
   if (ME.welcome && typeof fizzTransition === 'function' && S.motion !== false &&
       !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {

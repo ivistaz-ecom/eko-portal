@@ -50,6 +50,8 @@ Everything HCC supplied lives in `design/` and is re-applied on every import:
 | `design/content/articles.json` | Full text of the news stories and awards shown in the "Read more" popups |
 | `design/content/` | Images, Brand Assets files (`brand/`), Toolkit icons (`icons/`) |
 | `design/build_articles.py` | Rebuilds `articles.json` from the Word files (`python3 design/build_articles.py /folder/with/docx`) |
+| `design/content/preloader/` | The welcome animation (eKO trucks), shown after sign-in in a frame. `next.config.mjs` allows framing for this folder only |
+| `design/content/films/` | Thumbnails for the three HCC films in On the Shelves & Screens (`BRAND_FILMS`) |
 | `design/content/banners/` | Page banners HCC supplied (`BANNERS` in `overrides.py` says which page uses which) |
 | `design/content/newsletters/` | Newsletter thumbnails; the links are `NEWSLETTERS` in `overrides.py` (Toolkit > Newsletters) |
 | `design/content/values/` | Photos from the Vision, Values & Behaviours deck (Who we are page) |
