@@ -16,6 +16,31 @@
   if (typeof ACT === 'undefined' || typeof S === 'undefined') { console.error('[eKO] design scripts did not load'); return; }
   var ME = window.EKO_ME || {};
 
+  /* Functions (and its three group pages) are off the menu, the search index, and the URL. */
+  var FN_OFF = { functions: 1, isc: 1, commercial: 1, enabling: 1 };
+  function fnPath(h) { return String(h || '').replace(/^#/, '').replace(/^\//, '').split('?')[0]; }
+  if (typeof NAVX !== 'undefined') {
+    for (var ni = NAVX.length - 1; ni >= 0; ni--) if (NAVX[ni].id === 'func' || FN_OFF[NAVX[ni].route]) NAVX.splice(ni, 1);
+  }
+  if (typeof PAGES !== 'undefined') {
+    for (var pi = PAGES.length - 1; pi >= 0; pi--) if (FN_OFF[fnPath(PAGES[pi].go)]) PAGES.splice(pi, 1);
+  }
+  if (typeof ROUTES !== 'undefined') Object.keys(FN_OFF).forEach(function (k) { delete ROUTES[k]; });
+  if (typeof window.go === 'function') {
+    var baseGo = window.go;
+    window.go = function (to) { if (FN_OFF[fnPath(to)]) to = '/home'; return baseGo(to); };
+  }
+  window.addEventListener('hashchange', function (e) {
+    if (FN_OFF[fnPath(location.hash.slice(1))]) { e.stopImmediatePropagation(); location.replace('#/home'); }
+  }, true);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || !FN_OFF[fnPath(a.getAttribute('href'))]) return;
+    e.preventDefault(); e.stopPropagation(); location.replace('#/home');
+  }, true);
+  if (FN_OFF[fnPath(location.hash.slice(1))]) location.replace('#/home');
+  else { if (typeof renderHeader === 'function') renderHeader(); if (typeof renderRail === 'function') renderRail(); }
+
   function api(url, opts) {
     return fetch(url, Object.assign({ credentials: 'same-origin', cache: 'no-store' }, opts || {})).then(function (r) {
       if (r.status === 401) location.assign('/login?error=session_expired');
