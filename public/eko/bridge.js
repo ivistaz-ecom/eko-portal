@@ -233,7 +233,7 @@
       var card = el && el.closest && el.closest('.v85-ec');
       if (!card) return baseJoin.apply(this, arguments); // other "join" buttons (e.g. brand ambassador) unchanged
       var id = el.dataset.id, h = card.querySelector('h3'), name = h ? h.textContent.trim() : 'this group';
-      var about = (card.querySelector('.v85-ec-b p') || {}).textContent || '';
+      var about = (card.querySelector('.v85-ec-b p:not(.v85-ec-tg)') || card.querySelector('.v85-ec-b p') || {}).textContent || '';
       if (ERG_REQ[id]) { toast(ERG_REQ[id] === 'approved' ? 'You’re already a member of ' + name : 'Your request to join ' + name + ' is with the moderator'); return; }
       var p = openPop('form', 'Request to join ' + name,
         '<form class="eko-form" novalidate><div class="eko-pop-scroll"><div class="eko-pop-head"><span class="eko-pop-k">Employee Resource Group</span><h2>Join ' + esc2(name) + '</h2>' +
