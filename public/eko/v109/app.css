@@ -8284,7 +8284,15 @@ html{scroll-behavior:auto!important}
 .kit4 .eko-kv{grid-column:1 / -1;min-width:0}
 .kit4 .eko-kv>.kk{margin-bottom:14px}
 .eko-k7{background:none!important;padding:0!important;min-height:0!important}
-.eko-k7 .nhk7-scr{width:100%;aspect-ratio:16 / 9;max-height:620px}
+.eko-k7 .nhk7-scr{width:100%}
+/* Toolkit players (Home + Toolkit page): the v109 black card, with the picture fading into it */
+html body .nh .nhk7-scr{background:#16120F}
+html body .nh .nhk7-scr img{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%)}
+@media (min-width:701px){
+  html body .nh .nhk7-scr{grid-template-rows:auto auto}
+  html body .nh .nhk7-cap{grid-area:2 / 1!important;position:relative!important;z-index:1;margin-top:-72px;padding:0 28px 28px 112px;min-height:64px;display:flex;flex-direction:column;justify-content:center}
+  html body .nh .nhk7-play{grid-area:2 / 1!important;position:relative!important;left:auto!important;top:auto!important;translate:none!important;z-index:2;align-self:center;justify-self:start;margin:-72px 0 28px 26px!important;width:60px;height:60px}
+}
 @media (max-width:900px){.kit4:has(.eko-kv){grid-template-columns:1fr!important}}
 
 /* Brands: HCC films use a video frame as the thumbnail */
