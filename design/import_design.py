@@ -217,6 +217,20 @@ def main() -> None:
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     (PUBLIC / "eko" / "current.json").write_text(json.dumps({"version": version}), encoding="utf-8")
 
+    # 4) Remove images/fonts left over from earlier imports that nothing uses any more
+    used = alljs + (out / "app.css").read_text(encoding="utf-8") + manifest["body"]
+    bridge = PUBLIC / "eko" / "bridge.js"
+    if bridge.exists():
+        used += bridge.read_text(encoding="utf-8")
+    pruned = 0
+    for d in (IMG_DIR, FONT_DIR):
+        for f in d.iterdir():
+            if f.is_file() and re.fullmatch(r"[0-9a-f]{10}\.\w+", f.name) and f.name not in used:
+                f.unlink()
+                pruned += 1
+    if pruned:
+        print(f"removed {pruned} unused image/font file(s) from earlier imports")
+
     left = [s for s in scripts if s.startswith(f"/eko/{version}/") and re.search(r"\bAlex\b", LONG_TOKEN.sub("", (PUBLIC / s.lstrip("/")).read_text(encoding="utf-8")))]
     print(f"{src.name} -> public/eko/{version}: {len(styles)} style blocks, {len(scripts)} scripts, {len(written)} files referenced")
     if left:

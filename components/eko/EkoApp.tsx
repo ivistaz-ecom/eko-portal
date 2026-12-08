@@ -80,7 +80,7 @@ function settleLayout() {
 }
 
 /**
- * Runs the approved eKO design (all pages, hash routes like #/about) for the signed-in
+ * Runs the approved eKO design (all pages, clean URLs like /about-us) for the signed-in
  * employee. Sign-in stays with Microsoft: the design's own sign-in screen is never shown,
  * and sign-out / language choices go to the eKO API (see public/eko/bridge.js).
  */
@@ -108,7 +108,7 @@ export default function EkoApp({ me, css, scripts, body }: Props) {
       localStorage.setItem(key, JSON.stringify(prefs));
     } catch { /* private mode: the design falls back to defaults */ }
 
-    if (!location.hash || location.hash.startsWith('#/login')) history.replaceState(null, '', '#/home');
+    if (location.hash.startsWith('#/login')) history.replaceState(null, '', '/home');
 
     loadInOrder([...scripts, '/eko/bridge.js']).then(settleLayout);
   }, [me, scripts]);

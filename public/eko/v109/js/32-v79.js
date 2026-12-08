@@ -50,7 +50,7 @@
     const a = e.target.closest && e.target.closest('[data-v79-csr]'); if (!a) return; e.preventDefault();
     try { document.body.classList.remove('side-open'); } catch (x) { /* ignore */ }
     const scrollTo = () => { const t = Q('.f-eng .csr-l, .f-eng .csr, .f-eng'); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 110, behavior: 'smooth' }); };
-    if (S.route !== 'home') { location.hash = '#/home'; setTimeout(scrollTo, 900); } else scrollTo();
+    if (S.route !== 'home') { go('/home'); setTimeout(scrollTo, 900); } else scrollTo();
   });
 
   /* transition window: the line under the eKO cap */

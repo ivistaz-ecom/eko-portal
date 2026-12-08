@@ -143,7 +143,7 @@
   const CAL = { y: TODAY.getFullYear(), m: TODAY.getMonth(), sel: iso(TODAY), off: {} };
   function calendar() {
     return `<section class="nh-sec nh-cal" id="nh-cal" aria-label="${t('cal')}"><div class="nh-in">
-      ${head('Your calendar · Upcoming holidays and events', 'Your calendar', lnk('#/calendar', 'Open the calendar'))}
+      ${head('Your calendar · Upcoming holidays and events', 'Your calendar', lnk('#/holidays', window.EKO_HOL && EKO_HOL.office ? esc(EKO_HOL.office) + ' holidays' : 'Holiday list') + lnk('#/calendar', 'Open the calendar'), window.EKO_HOL && EKO_HOL.office ? 'Holidays shown for ' + esc(EKO_HOL.office) + ', your office.' : '')}
       <div class="nhc" data-nh-cal></div></div></section>`;
   }
   function calRender() {

@@ -36,9 +36,9 @@
 
   /* ---------- 5. Employee Resource Groups: a fold of its own ---------- */
   const ERG85 = [
-    { id: 'e1', t: 'Book Club', img: '/eko/img/Book_Club.webp', alt: 'Three colleagues sitting together with books', icon: 'book', tag: 'Read, Relax, Connect', d: 'Love a good story? Join us to catch up with other book lovers to swap book recommendations and talk about what we\u2019re reading. All genres\u2014and all reading speeds\u2014are welcome.', c: '#F49900' },
-    { id: 'e2', t: 'Runners Club', img: '/eko/img/Runners_Club.webp', alt: 'Three runners stretching before a run', icon: 'hand', tag: 'Every Pace Welcome', d: 'Lace up with HCC teammates for group runs, register for local races, and exchange fitness tips. Whether you\u2019re training for a marathon or just starting out, come get moving with like-minded people.', c: '#00A19A' },
-    { id: 'e3', t: 'Green Team', img: '/eko/img/Green_Team.webp', alt: 'Volunteers planting saplings outdoors', icon: 'leaf', tag: 'Go Green', d: 'Join our volunteer programs, share your suggestions, and team up for local environmental cleanups\u2014you\u2019ll create a meaningful impact right in your community.', c: '#2F9E52' }
+    { id: 'e1', t: 'Book Club', img: '/eko/content/img/Book_Club.webp', alt: 'Three colleagues sitting together with books', icon: 'book', tag: 'Read, Relax, Connect', d: 'Love a good story? Join us to catch up with other book lovers to swap book recommendations and talk about what we\u2019re reading. All genres\u2014and all reading speeds\u2014are welcome.', c: '#F49900' },
+    { id: 'e2', t: 'Runners Club', img: '/eko/content/img/Runners_Club.webp', alt: 'Three runners stretching before a run', icon: 'hand', tag: 'Every Pace Welcome', d: 'Lace up with HCC teammates for group runs, register for local races, and exchange fitness tips. Whether you\u2019re training for a marathon or just starting out, come get moving with like-minded people.', c: '#00A19A' },
+    { id: 'e3', t: 'Green Team', img: '/eko/content/img/Green_Team.webp', alt: 'Volunteers planting saplings outdoors', icon: 'leaf', tag: 'Go Green', d: 'Join our volunteer programs, share your suggestions, and team up for local environmental cleanups\u2014you\u2019ll create a meaningful impact right in your community.', c: '#2F9E52' }
   ];
   function erg85() {
     const lifeW = Q('.nh-life') && Q('.nh-life').closest('[class*="mixk-"]'); if (!lifeW) return;

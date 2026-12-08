@@ -65,22 +65,22 @@
 
   /* ---------- values and behaviours: pick a value, read its behaviours ---------- */
   const VALS = [
-    { k: 'Own', c: '#F50002', d: 'We take responsibility, act like owners and keep our promises.', bh: [['Act like owners', 'Fix the small thing on the line before it becomes a big thing.'], ['Be curious', 'Ask why twice, then try a better way.'], ['Empower people', 'Give your team the call, and back them when they make it.'], ['Win together', 'Share the credit across plants, sales and support teams.']] },
-    { k: 'Grow', c: '#FD6310', d: 'We keep learning and help our people, partners and communities grow with us.', bh: [] },
-    { k: 'Win', c: '#2F9E52', d: 'We win together, with superlative execution in every market.', bh: [] }
+    { k: 'Own', c: '#F50002', d: 'Act Like an Owner', img: '/eko/content/values/own.webp', bh: [['WOW our Consumers', ''], ['Ambition > Resources [A>R]', ''], ['Own the Short and the Long-term', '']] },
+    { k: 'Grow', c: '#F49900', d: 'Courage to Grow', img: '/eko/content/values/grow.webp', bh: [['Think Big, Act Fast', ''], ['Express Authentically', ''], ['Champion Change', '']] },
+    { k: 'Win', c: '#00A19A', d: 'Win Together', img: '/eko/content/values/win.webp', bh: [['Excel in Execution', ''], ['Develop and Care for Each Other', ''], ['Benefit Stakeholders and Society', '']] }
   ];
   function valDetail(i) {
     const v = VALS[i];
-    const list = v.bh.length ? `<ol class="v86-bl">${v.bh.map((b, j) => `<li><span class="v86-bn">0${j + 1}</span><div><h3>${b[0]}</h3><p><span>What it looks like</span>${b[1]}</p></div></li>`).join('')}</ol>`
-      : `<p class="v86-wait">The behaviours for ${v.k} will appear here once HCC shares them.</p>`;
-    return `<div class="v86-det" style="--c:${v.c}"><p class="v86-vd">${v.d}</p><span class="v86-bh">Behaviours</span>${list}</div>`;
+    const list = `<ol class="v86-bl eko-bl">${v.bh.map((b, j) => `<li><span class="v86-bn">${j + 1}</span><div><h3>${b[0]}</h3>${b[1] ? `<p>${b[1]}</p>` : ''}</div></li>`).join('')}</ol>`;
+    return `<div class="v86-det eko-vdet" style="--c:${v.c}"><figure class="eko-vimg"><img src="${v.img}" alt=""><figcaption><b>${v.k.toUpperCase()}</b><span>${v.d}</span></figcaption></figure><div><p class="v86-vd">${v.d}</p><span class="v86-bh">Behaviours</span>${list}</div></div>`;
   }
   function valsHtml() {
     return `<div class="v86-vals" data-v86-vals><div class="v86-pick" role="tablist" aria-label="Our values" aria-orientation="vertical">${VALS.map((v, i) => `<button role="tab" aria-selected="${i === 0}" data-v86-val="${i}" style="--c:${v.c}"><span>0${i + 1}</span><b>${v.k}<i>.</i></b></button>`).join('')}</div><div data-v86-det aria-live="polite">${valDetail(0)}</div></div>`;
   }
+  const WHO_EXTRA_HTML = "<section class=\"eko-why\"><div class=\"ab76-in eko-why-g\"><figure><img src=\"/eko/content/values/why.webp\" alt=\"A colleague standing beside a Sprite cooler in a store\"></figure><div><span class=\"ab76-eyb\">Why now</span><h2>Why we are updating our values now</h2><ol><li><b>01</b><div><h3>Higher ambition</h3><p>Our goal has moved beyond being just the best sales and distribution company.</p></div></li><li><b>02</b><div><h3>More eyes on us</h3><p>How we perform, decide &amp; behave will be seen by more people, and judged more closely, than ever before.</p></div></li><li><b>03</b><div><h3>A changing workforce</h3><p>Younger, more diverse teams expect clear values and leaders who model them.</p></div></li></ol></div></div></section><section class=\"eko-vvb\"><div class=\"ab76-in\"><span class=\"ab76-eyb\">Vision, values and behaviours</span><h2>Vision, values and behaviours serve different purposes</h2><div class=\"eko-vvb-g\"><article><div class=\"eko-vvb-t\" role=\"heading\" aria-level=\"3\">Vision</div><b>Where we are going</b><p>Our long-term destination. It does not change frequently.</p></article><article><div class=\"eko-vvb-t\" role=\"heading\" aria-level=\"3\">Values</div><b>What we stand for</b><p>The principles we hold to, including under pressure.</p></article><article><div class=\"eko-vvb-t\" role=\"heading\" aria-level=\"3\">Behaviours</div><b>How we act</b><p>Observable, day-to-day actions. What we are measured on.</p></article></div><div class=\"eko-vvb-line\"><span>Long-term, rarely changes</span><span>Lived every day</span></div></div></section>";
   const baseWho = ROUTES.who;
   ROUTES.who = function () {
-    return baseWho.apply(this, arguments).replace(/<p class="v85-vsub">[\s\S]*?<\/p><div class="v85-vwrap" data-v85-vals>[\s\S]*?<\/ul><\/div>/, `<p class="v85-vsub">Choose a value to see the behaviours that bring it to life.</p>${valsHtml()}`);
+    return baseWho.apply(this, arguments).replace(/<p class="v85-vsub">[\s\S]*?<\/p><div class="v85-vwrap" data-v85-vals>[\s\S]*?<\/ul><\/div>/, `<p class="v85-vsub">Choose a value to see the behaviours that bring it to life.</p>${valsHtml()}`).replace('<section class="wh76-val v85-vals">', WHO_EXTRA_HTML + '<section class="wh76-val v85-vals">');
   };
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-v86-val]'); if (!t) return;

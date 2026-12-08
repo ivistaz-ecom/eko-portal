@@ -146,7 +146,148 @@ BRAND_FILMS_JS = "".join(
 
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>'
 
+ERG_DATA = """    { id: 'e1', t: 'Book Club', img: '/eko/content/img/Book_Club.webp', alt: 'Three colleagues sitting together with books', icon: 'book', tag: 'Read, Relax, Connect', d: 'Love a good story? Join us to catch up with other book lovers to swap book recommendations and talk about what we\\u2019re reading. All genres\\u2014and all reading speeds\\u2014are welcome.', c: '#F49900' },
+    { id: 'e2', t: 'Runners Club', img: '/eko/content/img/Runners_Club.webp', alt: 'Three runners stretching before a run', icon: 'hand', tag: 'Every Pace Welcome', d: 'Lace up with HCC teammates for group runs, register for local races, and exchange fitness tips. Whether you\\u2019re training for a marathon or just starting out, come get moving with like-minded people.', c: '#00A19A' },
+    { id: 'e3', t: 'Green Team', img: '/eko/content/img/Green_Team.webp', alt: 'Volunteers planting saplings outdoors', icon: 'leaf', tag: 'Go Green', d: 'Join our volunteer programs, share your suggestions, and team up for local environmental cleanups\\u2014you\\u2019ll create a meaningful impact right in your community.', c: '#2F9E52' }"""
+
+
+# ---------------------------------------------------------------------------
+# Clean URLs: /about-us instead of /home#/about. The design's own route names stay
+# internal; EKO_SLUG maps them to the slugs people see. Old #/ links still work.
+SLUGS = {
+    "home": "home", "about": "about-us", "who": "who-we-are", "what": "what-we-do",
+    "ourHccb": "our-hcc", "leadership": "our-leadership", "leadOrg": "organisation-structure",
+    "leadTeam": "leadership-team", "leadMsg": "leader-messages", "toolkit": "toolkit",
+    "kitMsg": "welcome-message", "acronyms": "acronyms", "assets": "brand-assets",
+    "news": "news", "local": "local-news", "calendar": "calendar", "community": "community",
+    "life": "life-at-hcc", "say": "have-your-say", "games": "quizzes", "hr": "hr-services",
+    "svc": "services", "locations": "presence-in-india", "search": "search",
+    "functions": "functions", "isc": "integrated-supply-chain", "commercial": "commercial",
+    "enabling": "enabling-functions", "holidays": "holidays",
+}
+import json as _json
+ROUTER_JS = """const EKO_SLUG = %s; window.EKO_SLUG = EKO_SLUG;
+const EKO_ROUTE = {}; Object.keys(EKO_SLUG).forEach((k) => { EKO_ROUTE[EKO_SLUG[k]] = k; }); window.EKO_ROUTE = EKO_ROUTE;
+function ekoUrl(to) {
+  const s = String(to || '').replace(/^#/, '').replace(/^\\/+/, ''); const i = s.indexOf('?');
+  const p = i < 0 ? s : s.slice(0, i); const q = i < 0 ? '' : s.slice(i);
+  return '/' + (EKO_SLUG[p] || EKO_SLUG[EKO_ROUTE[p]] || p || 'home') + q;
+}
+window.ekoUrl = ekoUrl;
+function parseHash() {
+  let h;
+  if (location.hash.indexOf('#/') === 0) h = location.hash.slice(2);
+  else { const seg = location.pathname.replace(/^\\/+|\\/+$/g, ''); h = (EKO_ROUTE[seg] || seg) + location.search; }""" % _json.dumps(SLUGS)
+
+# ---------------------------------------------------------------------------
+# Who we are: Vision, Values & Behaviours (from Values_PPT.pdf)
+VALUES_JS = r"""const VALS = [
+    { k: 'Own', c: '#F50002', d: 'Act Like an Owner', img: '/eko/content/values/own.webp', bh: [['WOW our Consumers', ''], ['Ambition > Resources [A>R]', ''], ['Own the Short and the Long-term', '']] },
+    { k: 'Grow', c: '#F49900', d: 'Courage to Grow', img: '/eko/content/values/grow.webp', bh: [['Think Big, Act Fast', ''], ['Express Authentically', ''], ['Champion Change', '']] },
+    { k: 'Win', c: '#00A19A', d: 'Win Together', img: '/eko/content/values/win.webp', bh: [['Excel in Execution', ''], ['Develop and Care for Each Other', ''], ['Benefit Stakeholders and Society', '']] }
+  ];
+  function valDetail(i) {
+    const v = VALS[i];
+    const list = `<ol class="v86-bl eko-bl">${v.bh.map((b, j) => `<li><span class="v86-bn">${j + 1}</span><div><h3>${b[0]}</h3>${b[1] ? `<p>${b[1]}</p>` : ''}</div></li>`).join('')}</ol>`;
+    return `<div class="v86-det eko-vdet" style="--c:${v.c}"><figure class="eko-vimg"><img src="${v.img}" alt=""><figcaption><b>${v.k.toUpperCase()}</b><span>${v.d}</span></figcaption></figure><div><p class="v86-vd">${v.d}</p><span class="v86-bh">Behaviours</span>${list}</div></div>`;
+  }"""
+WHO_EXTRA = """<section class="eko-why"><div class="ab76-in eko-why-g"><figure><img src="/eko/content/values/why.webp" alt="A colleague standing beside a Sprite cooler in a store"></figure><div><span class="ab76-eyb">Why now</span><h2>Why we are updating our values now</h2><ol><li><b>01</b><div><h3>Higher ambition</h3><p>Our goal has moved beyond being just the best sales and distribution company.</p></div></li><li><b>02</b><div><h3>More eyes on us</h3><p>How we perform, decide &amp; behave will be seen by more people, and judged more closely, than ever before.</p></div></li><li><b>03</b><div><h3>A changing workforce</h3><p>Younger, more diverse teams expect clear values and leaders who model them.</p></div></li></ol></div></div></section><section class="eko-vvb"><div class="ab76-in"><span class="ab76-eyb">Vision, values and behaviours</span><h2>Vision, values and behaviours serve different purposes</h2><div class="eko-vvb-g"><article><div class="eko-vvb-t" role="heading" aria-level="3">Vision</div><b>Where we are going</b><p>Our long-term destination. It does not change frequently.</p></article><article><div class="eko-vvb-t" role="heading" aria-level="3">Values</div><b>What we stand for</b><p>The principles we hold to, including under pressure.</p></article><article><div class="eko-vvb-t" role="heading" aria-level="3">Behaviours</div><b>How we act</b><p>Observable, day-to-day actions. What we are measured on.</p></article></div><div class="eko-vvb-line"><span>Long-term, rarely changes</span><span>Lived every day</span></div></div></section>"""
+
+# ---------------------------------------------------------------------------
+# Toolkit + Brand Assets downloads. Button label (as the design names it) -> file in
+# design/content/downloads/. Files marked "from HCC" are not generated: add them there.
+DOWNLOAD_FILES = {
+    # Brand Assets, generated by design/build_downloads.py
+    "powerpoint template": "HCC-PowerPoint-Template.pptx",
+    "corporate powerpoint template": "HCC-PowerPoint-Template.pptx",
+    "word document header": "HCC-Word-Document-Header.docx",
+    "letterhead": "HCC-Letterhead.docx",
+    "standard template": "HCC-Email-Signature-Template.docx",
+    "colour bar background": "HCC-Virtual-Background-Colour-Bar.jpg",
+    "charcoal background": "HCC-Virtual-Background-Charcoal.jpg",
+    "sunrise background": "HCC-Virtual-Background-Sunrise.jpg",
+    "clean white background": "HCC-Virtual-Background-Clean-White.jpg",
+    "colour bar banner": "HCC-LinkedIn-Banner-Colour-Bar.jpg",
+    "refresh the nation banner": "HCC-LinkedIn-Banner-Refresh-the-Nation.jpg",
+    "our people banner": "HCC-LinkedIn-Banner-Our-People.jpg",
+    # from HCC (fonts are licensed; documents are owned by HR)
+    "tccc unity headline regular": "TCCC-Unity-Headline-Regular.otf",
+    "tccc unity headline bold": "TCCC-Unity-Headline-Bold.otf",
+    "tccc unity text regular": "TCCC-Unity-Text-Regular.otf",
+    "tccc unity text bold": "TCCC-Unity-Text-Bold.otf",
+    "font family": "TCCC-Unity-Font-Family.zip",
+    "employee handbook 2026": "HCC-Employee-Handbook-2026.pdf",
+    "code of conduct": "HCC-Code-of-Conduct.pdf",
+    "leave and attendance policy": "HCC-Leave-and-Attendance-Policy.pdf",
+    "posh policy": "HCC-POSH-Policy.pdf",
+    "it and data security guidelines": "HCC-IT-and-Data-Security-Guidelines.pdf",
+    "induction checklist": "HCC-Induction-Checklist.xlsx",
+    "induction deck": "HCC-Induction-Deck.pptx",
+}
+_dl_dir = Path(__file__).resolve().parent / "content" / "downloads"
+if _dl_dir.is_dir():
+    (_dl_dir / "index.json").write_text(_json.dumps({
+        "map": DOWNLOAD_FILES,
+        "files": sorted(p.name for p in _dl_dir.iterdir() if p.is_file() and p.name != "index.json"),
+    }, indent=1), encoding="utf-8")
+
+# ---------------------------------------------------------------------------
+# Weekly brand quiz: 3 questions a week, rotating through this bank every Monday.
+# Source: The Coca-Cola Company brands FAQ, https://www.coca-colacompany.com/about-us/faq/brands
+QUIZ_BANK = [
+    ("Coca-Cola Zero got a new name, look and recipe in the U.S. What is it called now?", ["Coca-Cola Zero Sugar", "Diet Coke", "Coca-Cola Light"], 0, "Coca-Cola Zero became Coca-Cola Zero Sugar: the taste of Coke with zero sugar and zero calories."),
+    ("When did Coca-Cola Zero Sugar reach U.S. shelves nationwide?", ["August 2017", "March 2012", "January 2021"], 0, "It reached U.S. shelves nationwide in August 2017."),
+    ("Which of these is The Coca-Cola Company's sparkling mineral water brand?", ["Topo Chico", "Fresca", "Fuze Tea"], 0, "Topo Chico Sparkling Mineral Water, plus the flavored Topo Chico Sabores line."),
+    ("How much added sugar is there in Topo Chico Sabores?", ["None", "A teaspoon per can", "The same as a regular soda"], 0, "Topo Chico Sabores has no added sugars."),
+    ("Which flavor pairing is part of Topo Chico Sabores?", ["Lime with Mint Extract", "Mango with Chili", "Apple with Cinnamon"], 0, "The pairings are Lime with Mint, Blueberry with Hibiscus and Tangerine with Ginger."),
+    ("What makes club soda different from sparkling water?", ["Added mineral salts", "Added sugar", "It has no bubbles"], 0, "Club soda is sparkling water with mineral salts, which give it a slightly salty or tangy taste."),
+    ("Are sparkling water and carbonated water the same thing?", ["Yes, only the source of the bubbles differs", "No, carbonated water is sweetened", "No, sparkling water is always flavored"], 0, "They are the same; the only difference is whether the carbonation is natural or added."),
+    ("Which brand born in India is one of the company's billion-dollar sparkling soft drinks?", ["Thums Up", "Limca", "Kinley"], 0, "Thums Up sits alongside Coca-Cola, Sprite and Fanta among the billion-dollar sparkling brands."),
+    ("Which mango drink is a billion-dollar brand for The Coca-Cola Company?", ["Maaza", "Rimzim", "Kinley"], 0, "Maaza is in the juice, value-added dairy and plant-based group of billion-dollar brands."),
+    ("Which of these is a no-calorie option?", ["Sprite Zero", "Fanta Orange", "Maaza"], 0, "Sprite Zero is one of the low and no-calorie options, with Diet Coke and Coca-Cola Zero Sugar."),
+    ("fairlife is a billion-dollar brand in which group?", ["Juice, dairy and plant-based", "Sparkling soft drinks", "Water and sports drinks"], 0, "fairlife is in the juice, value-added dairy and plant-based group."),
+    ("Which of these is a coffee brand in the billion-dollar portfolio?", ["Costa", "Fresca", "Aquarius"], 0, "Costa (and Georgia) are the coffee brands; Aquarius is a sports drink and Fresca a soft drink."),
+    ("Which still waters does the company suggest trying?", ["Dasani, smartwater and vitaminwater", "Thums Up, Sprite and Fanta", "Costa, Georgia and Gold Peak"], 0, "Dasani, smartwater and vitaminwater are its still waters and water beverages."),
+    ("Besides sodas, what else does The Coca-Cola Company make?", ["Water, dairy, juices, teas and coffees", "Only colas", "Only bottled water"], 0, "It calls itself a total beverage company: still and sparkling drinks, water, dairy, juices, sports and plant-based drinks, teas and coffees."),
+    ("Powerade belongs to which billion-dollar group?", ["Water, sports, coffee and tea", "Sparkling soft drinks", "Juice and dairy"], 0, "Powerade sits with BODYARMOR, Dasani and Costa in the water, sports, coffee and tea group."),
+]
+QUIZ_JS = "const QUIZ_BANK = " + _json.dumps([{"q": q, "opts": o, "ans": a, "why": w} for q, o, a, w in QUIZ_BANK]) + """;
+const QUIZ_WEEK = Math.floor((Date.now() / 864e5 + 3) / 7); window.EKO_QUIZ_WEEK = QUIZ_WEEK;  // changes every Monday
+const QUIZ = (() => { const n = QUIZ_BANK.length, sets = Math.floor(n / 3), k = (QUIZ_WEEK % sets) * 3; return QUIZ_BANK.slice(k, k + 3).map((x, j) => { const r = (QUIZ_WEEK + j + k) % x.opts.length; const opts = x.opts.slice(r).concat(x.opts.slice(0, r)); return { q: x.q, opts, ans: (x.ans - r + opts.length) % opts.length, why: x.why }; }); })();"""
+
 JS = [
+    ("home dates: holiday list link", "25-app.js", "LIT:${fhead('Your Calendar · Upcoming holidays and events', 'Your <span style=\"color:var(--yellow)\">Calendar.</span>', { light: 1 })}",
+     "${fhead('Your Calendar · Upcoming holidays and events', 'Your <span style=\"color:var(--yellow)\">Calendar.</span>', { light: 1, sub: window.EKO_HOL && EKO_HOL.office ? 'Holidays shown for ' + esc(EKO_HOL.office) + ', your office.' : '', right: `<a class=\"lnk\" href=\"#/holidays\">${window.EKO_HOL && EKO_HOL.office ? esc(EKO_HOL.office) + ' holidays' : 'Holiday list'} ${ic('arrow', 16)}</a>` })}", 1),
+    # Holidays for the employee's office (bridge.js loads them into the calendar)
+    ("home calendar: holiday list link", "27-app.js", "LIT:head('Your calendar · Upcoming holidays and events', 'Your calendar', lnk('#/calendar', 'Open the calendar'))",
+     "head('Your calendar · Upcoming holidays and events', 'Your calendar', lnk('#/holidays', window.EKO_HOL && EKO_HOL.office ? esc(EKO_HOL.office) + ' holidays' : 'Holiday list') + lnk('#/calendar', 'Open the calendar'), window.EKO_HOL && EKO_HOL.office ? 'Holidays shown for ' + esc(EKO_HOL.office) + ', your office.' : '')", 1),
+    ("page title: holidays", "25-app.js", "LIT:local: 'Local news' };", "local: 'Local news', holidays: 'Holidays' };", 1),
+    # Weekly brand quiz (QUIZ_BANK above)
+    ("weekly brand quiz", "25-app.js", r"const QUIZ = \[\n.*?\n\];", lambda m: QUIZ_JS, 1),
+    ("weekly quiz label", "25-app.js", "LIT:Quick quiz · 3 questions</span>", "This week’s brand quiz · new every Monday</span>", 1),
+    # No copy buttons: swatches, the signature and every file button download instead
+    ("swatch hint", "25-app.js", "LIT:Tap a colour to copy its code. ", "Tap a colour to download it as an image. ", 1),
+    ("signature intro", "25-app.js", "LIT:Fill in your details and copy a signature that follows the brand rules.", "Fill in your details and download a signature that follows the brand rules.", 1),
+    ("signature button", "25-app.js", "LIT:${ic('link', 16)} Copy the signature", "${ic('download', 16)} Download the signature", 1),
+    # Who we are: values, behaviours and the two intro sections from the values deck
+    ("values and behaviours", "41-v86.js", r"const VALS = \[\n.*?\n  \];\n  function valDetail\(i\) \{.*?\n  \}", lambda m: VALUES_JS, 1),
+    ("values intro sections", "41-v86.js", "LIT:`<p class=\"v85-vsub\">Choose a value to see the behaviours that bring it to life.</p>${valsHtml()}`);",
+     "`<p class=\"v85-vsub\">Choose a value to see the behaviours that bring it to life.</p>${valsHtml()}`).replace('<section class=\"wh76-val v85-vals\">', WHO_EXTRA_HTML + '<section class=\"wh76-val v85-vals\">');", 1),
+    ("values intro html", "41-v86.js", "LIT:  const baseWho = ROUTES.who;", lambda m: "  const WHO_EXTRA_HTML = " + _json.dumps(WHO_EXTRA) + ";\n  const baseWho = ROUTES.who;", 1),
+    # Clean URLs (see SLUGS above)
+    ("router: read the path", "25-app.js", "LIT:function parseHash() {\n  const h = location.hash.replace(/^#\\/?/, '');", lambda m: ROUTER_JS, 1),
+    ("router: go() pushes a clean URL", "25-app.js", "LIT:function go(to) { location.hash = '#' + to; }",
+     "function go(to) { const u = ekoUrl(to); if (location.pathname + location.search !== u) history.pushState(null, '', u); dispatchEvent(new HashChangeEvent('hashchange')); }\naddEventListener('popstate', () => dispatchEvent(new HashChangeEvent('hashchange')));", 1),
+    ("router: signed-out goes to the real sign-in", "25-app.js", "LIT:if (p !== 'login' && !signedIn()) { location.replace('#/login');", "if (p !== 'login' && !signedIn()) { location.replace('/login');", 1),
+    ("router: render key uses the query string", "25-app.js", "LIT:const key = S.route + '|' + (location.hash.split('?')[1] || '');", "const key = S.route + '|' + location.search.slice(1);", 1),
+    ("router: first load", "25-app.js", "LIT:if (!signedIn()) location.replace('#/login'); else if (!location.hash || location.hash === '#/login') location.replace('#/home');",
+     "if (location.hash.indexOf('#/') === 0) history.replaceState(null, '', /^#\\/?login/.test(location.hash) ? '/home' : ekoUrl(location.hash.slice(1))); else if (location.pathname === '/') history.replaceState(null, '', '/home');", 1),
+    ("router: news link from home", "32-v79.js", "LIT:location.hash = '#/home';", "go('/home');", 1),
+    # ERG cards: Book Club / Runners Club / Green Team with their own photos and a tagline
+    ("erg groups", "40-v85.js", r"    \{ id: 'e1', t: 'Book Club'.*?c: '#2F9E52' \}", lambda m: ERG_DATA, 1),
+    ("erg card image", "40-v85.js", "LIT:<div class=\"v85-ec-im\">${im(e.img, e.alt)}", '<div class="v85-ec-im"><img class="im" src="${e.img}" alt="${H(e.alt)}">', 1),
+    ("erg card text", "40-v85.js", "LIT:<h3>${e.t}</h3><p>${e.d}</p><p class=\"v85-ec-nx\">${ic('calendar', 15)} ${e.next}</p>", '<h3>${H(e.t)}</h3><p class="v85-ec-tg">${H(e.tag)}</p><p>${H(e.d)}</p>', 1),
+    ("who banner photo", "39-v85-assets.js", r'"who": "/eko/img/[0-9a-f]+\.webp"', '"who": "/eko/content/img/about-team.webp"', 1),
     # --- every page: the old banner film is replaced by Home page.mp4 ------------------------
     ("old banner film", "*", r"https://ivista-digital-bucket\.blr1\.cdn\.digitaloceanspaces\.com/HCCB/C9856\.mp4", HOME_VIDEO, 2),
 
@@ -235,7 +376,91 @@ html{scroll-behavior:auto!important}
 .kit4 .eko-kv{grid-column:1 / -1;min-width:0}
 .kit4 .eko-kv>.kk{margin-bottom:14px}
 .eko-k7{background:none!important;padding:0!important;min-height:0!important}
+.v85-ec-b .v85-ec-tg{font:700 15px/1.35 var(--fb)!important;color:#16120F!important}
 .eko-k7 .nhk7-scr{width:100%}
+
+/* Who we are: values deck content */
+html body .eko-why{background:transparent;padding:clamp(40px,5vw,80px) 0}
+html body .eko-why-g{background:#0d0b0a;color:#fff;border-radius:28px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);align-items:center}
+html body .eko-why figure{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5;max-height:600px}
+html body .eko-why figure img{width:100%;height:100%;object-fit:cover;object-position:30% 20%}
+html body .eko-why .ab76-eyb{color:#F49900!important}
+html body .eko-why h2{font-size:clamp(30px,3.2vw,48px)!important;line-height:1.1!important;margin:10px 0 22px!important;color:#fff!important}
+html body .eko-why ol{list-style:none;margin:0;padding:0}
+html body .eko-why li{display:grid;grid-template-columns:48px 1fr;gap:10px;padding:22px 0;border-top:1px solid rgba(255,255,255,.16)}
+html body .eko-why li:first-child{border-top:0}
+html body .eko-why li>b{color:#F49900;font-size:18px;font-weight:700;line-height:1.5}
+html body .eko-why h3{font-size:clamp(21px,1.9vw,27px)!important;line-height:1.2!important;margin:0 0 6px!important;color:#fff!important;font-weight:600!important}
+html body .eko-why p{margin:0!important;color:rgba(255,255,255,.8)!important;font-size:17px!important;line-height:1.55!important}
+html body .eko-vvb{padding:clamp(40px,6vw,96px) 0;background:#fff}
+html body .eko-vvb h2{font-size:clamp(28px,3vw,44px)!important;line-height:1.12!important;margin:10px 0 clamp(28px,4vw,56px)!important;max-width:22ch}
+html body .eko-vvb-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+html body .eko-vvb-g .eko-vvb-t{display:block;font-size:clamp(34px,3.9vw,56px)!important;line-height:1!important;font-weight:700!important;margin:0 0 18px!important;color:#16120F!important;letter-spacing:-.02em}
+html body .eko-vvb-g b{display:block;color:#F50002;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+html body .eko-vvb-g p{margin:0!important;color:#4a4542!important;font-size:18px!important;line-height:1.55!important}
+html body .eko-vvb-line{position:relative;display:flex;justify-content:space-between;margin-top:clamp(32px,4vw,56px);padding-top:22px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b6562}
+html body .eko-vvb-line::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#bdb8b4,#F50002)}
+html body .eko-vvb-line::after{content:"";position:absolute;right:0;top:-5px;width:12px;height:12px;border-radius:50%;background:#F50002}
+html body .eko-vvb-line span:last-child{color:#F50002}
+html body .eko-vdet{display:grid;grid-template-columns:minmax(200px,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);align-items:center}
+html body .eko-vimg{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:3/4}
+html body .eko-vimg img{width:100%;height:100%;object-fit:cover}
+html body .eko-vimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,color-mix(in srgb,var(--c) 88%,transparent))}
+html body .eko-vimg figcaption{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;color:#fff}
+html body .eko-vimg figcaption b{display:block;font-size:clamp(44px,4.4vw,64px);line-height:.9;font-weight:800;letter-spacing:-.02em}
+html body .eko-vimg figcaption span{font-size:16px;font-weight:700}
+html body .eko-vdet .v86-vd{font-size:clamp(26px,2.4vw,36px)!important;line-height:1.15!important;font-weight:600!important;color:var(--c)!important;margin:0 0 18px!important}
+html body .eko-bl li{align-items:center;padding:16px 0!important}
+html body .eko-bl h3{font-size:clamp(19px,1.7vw,24px)!important;line-height:1.3!important;font-weight:500!important;margin:0!important}
+html body .eko-bl .v86-bn{color:var(--c)!important;font-weight:700!important;font-size:20px!important}
+@media (max-width:900px){html body .eko-why-g,html body .eko-vdet{grid-template-columns:1fr}html body .eko-why figure{max-height:420px;aspect-ratio:auto}html body .eko-vvb-g{grid-template-columns:1fr}html body .eko-vimg{aspect-ratio:16/10}}
+
+
+/* Toolkit + Brand Assets: banner flows into the next section the same way as About us.
+   The section links row becomes the top of the white sheet that rises over the banner. */
+html body main.pg4>section.bn+nav.ba-nav{position:relative;top:auto!important;z-index:2;isolation:isolate;margin:-36px 0 0!important;padding:clamp(34px,3.4vw,52px) 0 14px!important;background:transparent!important;backdrop-filter:none;opacity:1!important;transform:none!important}
+html body main.pg4>section.bn+nav.ba-nav::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:#fff;border-radius:36px 36px 0 0;box-shadow:0 -18px 30px -24px rgba(0,0,0,.3);pointer-events:none}
+html body main.pg4>section.bn+nav.ba-nav .pill{opacity:1!important;transform:none!important}
+html body main.pg4>nav.ba-nav+section:not(.bn){margin-top:0!important;padding-top:clamp(18px,2vw,28px)!important}
+html body main.pg4>nav.ba-nav+section:not(.bn)::before{border-radius:0!important;box-shadow:none!important}
+@media (max-width:700px){html body main.pg4>section.bn+nav.ba-nav::before{border-radius:24px 24px 0 0}}
+
+
+/* No copy buttons on addresses */
+html body .ad-i [data-act="copyText"],html body [data-nh-copy]{display:none!important}
+
+
+/* Holidays page */
+html body .eko-hol-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-bottom:22px}
+html body .eko-hol-at{margin:0!important;flex:1 1 360px;font-size:17px!important;color:#4a4542!important}
+html body .eko-hol-at b{color:#16120F}
+html body .eko-hol-pick{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+html body .eko-hol-pick select{font:inherit;font-weight:500;padding:10px 38px 10px 14px;border-radius:999px;border:1px solid #d8d2cc;background:#fff;max-width:340px}
+html body .eko-hol-next{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:20px 24px;border-radius:20px;background:linear-gradient(96deg,#F50002,#FD6310);color:#fff;margin-bottom:28px}
+html body .eko-hol-next span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+html body .eko-hol-next strong{font-size:clamp(22px,2.2vw,30px);font-weight:700}
+html body .eko-hol-next small{font-size:16px;opacity:.95}
+html body .eko-hol-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px}
+html body .eko-hol-pick{max-width:100%}html body .eko-hol-pick select{min-width:0;width:100%}
+@media (max-width:700px){html body .eko-hol-pick{flex:1 1 100%}}
+html body .eko-hol-m{border:1px solid #ece6e0;border-radius:20px;padding:18px 18px 8px;background:#fff}
+html body .eko-hol-m h3{font-size:20px!important;margin:0 0 8px!important}
+html body .eko-hol-m h3 span{color:#8a8480;font-weight:500}
+html body .eko-hol-m ul{list-style:none;margin:0;padding:0}
+html body .eko-hol-m li{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #f1ece7}
+html body .eko-hol-m li:first-child{border-top:0}
+html body .eko-hol-m li.past{opacity:.5}
+html body .eko-hol-m li.next .eko-hol-d{background:#F50002;color:#fff}
+html body .eko-hol-d{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#FEF4E3;line-height:1}
+html body .eko-hol-d b{font-size:20px}
+html body .eko-hol-d small{font-size:11px;font-weight:600;text-transform:uppercase;margin-top:3px}
+html body .eko-hol-n strong{display:block;font-size:16px;font-weight:600}
+html body .eko-hol-n small{color:#8a8480;font-size:13px}
+html body .eko-hol-t{font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px}
+html body .eko-hol-t.t-FH{background:#FFF1E6;color:#C24A00}
+html body .eko-hol-t.t-NH{background:#E7F6F7;color:#00747A}
+html body .eko-hol-src{margin-top:20px!important;font-size:13px!important;color:#8a8480!important}
+
 /* Toolkit players (Home + Toolkit page): the v109 black card, with the picture fading into it */
 html body .nh .nhk7-scr{background:#16120F}
 html body .nh .nhk7-scr img{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%)}

@@ -16,29 +16,60 @@
   if (typeof ACT === 'undefined' || typeof S === 'undefined') { console.error('[eKO] design scripts did not load'); return; }
   var ME = window.EKO_ME || {};
 
+  /* ---------- clean URLs: /about-us, /who-we-are, /toolkit ... (no #) ---------- */
+  var SLUG = window.EKO_SLUG || {}, ROUTE = window.EKO_ROUTE || {};
+  function toUrl(h) { return typeof window.ekoUrl === 'function' ? window.ekoUrl(h) : String(h || '').replace(/^#/, ''); }
+  function routeOf(h) {
+    var s = String(h || '').replace(/^#/, '').replace(/^\/+/, '').split('?')[0].replace(/\/+$/, '');
+    return ROUTE[s] || s;
+  }
+  // Anything that still sets #/x (old bookmarks, design code) becomes /x before the router runs.
+  window.addEventListener('hashchange', function () {
+    if (location.hash.indexOf('#/') === 0) history.replaceState(null, '', /^#\/?login/.test(location.hash) ? '/home' : toUrl(location.hash.slice(1)));
+  }, true);
+  function isPortalPath(href) {
+    if (!href) return false;
+    if (href.indexOf('#/') === 0) return true;
+    if (href.charAt(0) !== '/' || href.indexOf('//') === 0) return false;
+    var r = routeOf(href);
+    return !!(r && (r === 'home' || (typeof ROUTES !== 'undefined' && ROUTES[r])));
+  }
+  // Show real slugs in links (hover, open in new tab) ...
+  function fixLinks(root) {
+    var as = (root || document).querySelectorAll('a[href^="#/"]');
+    for (var i = 0; i < as.length; i++) as[i].setAttribute('href', toUrl(as[i].getAttribute('href').slice(1)));
+  }
+  var flT = 0;
+  new MutationObserver(function () { clearTimeout(flT); flT = setTimeout(fixLinks, 30); }).observe(document.body, { childList: true, subtree: true });
+  fixLinks();
+  // ... and keep clicks inside the single-page portal (no full reload).
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    var href = a.getAttribute('href');
+    if (!isPortalPath(href)) return;
+    e.preventDefault();
+    go(href.charAt(0) === '#' ? href.slice(1) : href);
+  });
+
   /* Functions (and its three group pages) are off the menu, the search index, and the URL. */
   var FN_OFF = { functions: 1, isc: 1, commercial: 1, enabling: 1 };
-  function fnPath(h) { return String(h || '').replace(/^#/, '').replace(/^\//, '').split('?')[0]; }
   if (typeof NAVX !== 'undefined') {
     for (var ni = NAVX.length - 1; ni >= 0; ni--) if (NAVX[ni].id === 'func' || FN_OFF[NAVX[ni].route]) NAVX.splice(ni, 1);
   }
   if (typeof PAGES !== 'undefined') {
-    for (var pi = PAGES.length - 1; pi >= 0; pi--) if (FN_OFF[fnPath(PAGES[pi].go)]) PAGES.splice(pi, 1);
+    for (var pi = PAGES.length - 1; pi >= 0; pi--) if (FN_OFF[routeOf(PAGES[pi].go)]) PAGES.splice(pi, 1);
   }
   if (typeof ROUTES !== 'undefined') Object.keys(FN_OFF).forEach(function (k) { delete ROUTES[k]; });
   if (typeof window.go === 'function') {
     var baseGo = window.go;
-    window.go = function (to) { if (FN_OFF[fnPath(to)]) to = '/home'; return baseGo(to); };
+    window.go = function (to) { if (FN_OFF[routeOf(to)]) to = '/home'; return baseGo(to); };
   }
   window.addEventListener('hashchange', function (e) {
-    if (FN_OFF[fnPath(location.hash.slice(1))]) { e.stopImmediatePropagation(); location.replace('#/home'); }
+    if (FN_OFF[routeOf(location.pathname)]) { e.stopImmediatePropagation(); history.replaceState(null, '', '/home'); route(); }
   }, true);
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a || !FN_OFF[fnPath(a.getAttribute('href'))]) return;
-    e.preventDefault(); e.stopPropagation(); location.replace('#/home');
-  }, true);
-  if (FN_OFF[fnPath(location.hash.slice(1))]) location.replace('#/home');
+  if (FN_OFF[routeOf(location.pathname)]) { history.replaceState(null, '', '/home'); route(); }
   else { if (typeof renderHeader === 'function') renderHeader(); if (typeof renderRail === 'function') renderRail(); }
 
   function api(url, opts) {
@@ -68,9 +99,6 @@
 
   /* ---------- sign-in: Microsoft only ---------- */
   ACT.sso = ACT.signin = function () { location.assign('/login'); };
-  function noDemoLogin() { if (/^#\/?login/.test(location.hash)) location.replace('#/home'); }
-  addEventListener('hashchange', noDemoLogin);
-  noDemoLogin();
 
   /* ---------- sign out: end the real session ---------- */
   ACT.signout = function () {
@@ -316,5 +344,155 @@
       if (realOnb) { onbMaybe = realOnb; setTimeout(function () { onbMaybe(true); }, 400); }
     });
   }
-  if (ME.welcome) history.replaceState(null, '', location.pathname + (location.hash || '#/home'));
+  /* ---------- downloads: every file button downloads a real file (no copy buttons) ---------- */
+  var DLX = null;
+  fetch('/eko/content/downloads/index.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { DLX = j; }).catch(function () { /* buttons say the file is not ready */ });
+  function saveFile(href, name) {
+    var a = document.createElement('a'); a.href = href; a.download = name || ''; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 0);
+  }
+  function saveCanvas(cv, name) {
+    if (cv.toBlob) cv.toBlob(function (b) { var u = URL.createObjectURL(b); saveFile(u, name); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); }, 'image/png');
+    else saveFile(cv.toDataURL('image/png'), name);
+  }
+  function dlKey(m) { return String(m || '').replace(/\s+(download starts|is downloading)\s*\.?$/i, '').trim().toLowerCase(); }
+  function fontStack() { try { return getComputedStyle(document.body).fontFamily || 'Arial, sans-serif'; } catch (e) { return 'Arial, sans-serif'; } }
+  function slug(s) { return String(s).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function hexRgb(h) { h = h.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }).join(', '); }
+
+  function downloadSwatch(name, hex) {
+    var cv = document.createElement('canvas'); cv.width = 1200; cv.height = 900;
+    var c = cv.getContext('2d'), f = fontStack();
+    c.fillStyle = hex; c.fillRect(0, 0, 1200, 660);
+    c.fillStyle = '#FFFFFF'; c.fillRect(0, 660, 1200, 240);
+    c.fillStyle = '#16120F'; c.font = '700 56px ' + f; c.fillText(name, 60, 750);
+    c.fillStyle = '#4a4542'; c.font = '500 34px ' + f; c.fillText('HEX ' + hex.toUpperCase() + '     RGB ' + hexRgb(hex), 60, 815);
+    c.fillStyle = '#8a8480'; c.font = '500 22px ' + f; c.fillText('Hindustan Coca-Cola Beverages · Brand palette', 60, 862);
+    saveCanvas(cv, 'HCC-Colour-' + slug(name) + '-' + hex.replace('#', '').toUpperCase() + '.png');
+  }
+
+  function downloadSignature() {
+    var name = S.sigName || ME.name || '', role = S.sigRole || '', phone = S.sigPhone || '', mail = S.sigMail || ME.email || '';
+    var cv = document.createElement('canvas'); cv.width = 1400; cv.height = 360;
+    var c = cv.getContext('2d'), f = fontStack();
+    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, 1400, 360);
+    var draw = function (img) {
+      if (img) { var w = 300, h = Math.round(img.naturalHeight * w / img.naturalWidth); c.drawImage(img, 50, Math.round(180 - h / 2), w, h); }
+      var g = c.createLinearGradient(0, 40, 0, 320);
+      [['#F50002', 0], ['#FD6310', .34], ['#FFB655', .56], ['#6BCE7F', .84], ['#6AC6CD', 1]].forEach(function (s) { g.addColorStop(s[1], s[0]); });
+      c.fillStyle = g; c.fillRect(395, 50, 6, 260);
+      c.fillStyle = '#16120F'; c.font = '700 46px ' + f; c.fillText(name, 440, 112);
+      c.fillStyle = '#343434'; c.font = '500 30px ' + f; c.fillText(role, 440, 162);
+      c.fillStyle = '#F50002'; c.font = '700 28px ' + f; c.fillText('Hindustan Coca-Cola Beverages Pvt Ltd', 440, 222);
+      c.fillStyle = '#343434'; c.font = '500 28px ' + f; c.fillText([phone, mail].filter(Boolean).join('  ·  '), 440, 276);
+      saveCanvas(cv, 'HCC-Email-Signature-' + (slug(name) || 'Signature') + '.png');
+      if (typeof toast === 'function') toast('Signature downloaded. Add the image to your email signature settings.');
+    };
+    var img = new Image(); img.onload = function () { draw(img); }; img.onerror = function () { draw(null); };
+    img.src = typeof LOGO_BLACK !== 'undefined' ? LOGO_BLACK : '';
+  }
+  ACT.sigCopy = downloadSignature;
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-act="toast"][data-m], [data-act="copyText"][data-txt]');
+    if (!t) return;
+    if (t.dataset.act === 'copyText') {
+      var hex = t.dataset.txt || '';
+      if (!/^#[0-9a-f]{6}$/i.test(hex)) return;       // only colour swatches
+      e.preventDefault(); e.stopImmediatePropagation();
+      downloadSwatch((t.dataset.m || '').replace(/\s*#.*$/, '') || 'Colour', hex);
+      return;
+    }
+    var m = t.dataset.m;
+    if (!/download starts|is downloading/i.test(m)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var key = dlKey(m), file = DLX && DLX.map && DLX.map[key];
+    if (file && DLX.files.indexOf(file) >= 0) { saveFile('/eko/content/downloads/' + file, file); return; }
+    if (typeof toast === 'function') toast(String(m).replace(/\s+(download starts|is downloading)\s*\.?$/i, '') + ' will be available to download soon.');
+  }, true);
+
+  /* ---------- holidays for the employee's office (Azure "Office", e.g. "Bangalore - FH") ---------- */
+  var HOL = { office: null, holidays: [], offices: [], matched: false, year: new Date().getFullYear() };
+  window.EKO_HOL = HOL;
+  var HOL_KEY = 'eko_hol_office_' + (ME.id || 'me');
+  var HOL_ALIAS = { bengaluru: 'bangalore', 'head office': 'bangalore support center', 'bengaluru head office': 'bangalore support center', 'bangalore head office': 'bangalore support center', mysuru: 'mysore depot', mysore: 'mysore depot',
+    belagavi: 'belgaum', hubballi: 'hubli', kalaburagi: 'gulbarga depot', davanagere: 'devenegere', mangaluru: 'mangalore depot',
+    vadodara: 'baroda', visakhapatnam: 'vizag sales office', vizag: 'vizag sales office', thiruvananthapuram: 'trivandrum depot',
+    kochi: 'cochin sales office', cochin: 'cochin sales office', kozhikode: 'calicut depot', puducherry: 'pondicherry depot',
+    thanjavur: 'tanjore', tiruchirappalli: 'trichy depot', trichy: 'trichy depot', verna: 'goa plant', pirangut: 'pune plant', bhubaneswar: 'bhubaneshwar' };
+  function holNorm(v) { return String(v || '').trim().replace(/\s*-\s*(FH|NH)\s*$/i, '').replace(/[\s\-_,]+/g, ' ').trim().toLowerCase(); }
+  function holMatch(raw, offices) {
+    var by = {}; offices.forEach(function (o) { by[holNorm(o)] = o; });
+    var n = holNorm(raw); if (!n) return null; n = HOL_ALIAS[n] || n;
+    if (by[n]) return by[n];
+    var f = n.split(' ')[0]; f = HOL_ALIAS[f] || f; if (by[f]) return by[f];
+    var st = Object.keys(by).filter(function (k) { return k.indexOf(n + ' ') === 0 || k.indexOf(f + ' ') === 0; }).sort(function (a, b) { return a.length - b.length; });
+    return st.length ? by[st[0]] : null;
+  }
+  function holApply(j) {
+    HOL.office = j.office; HOL.holidays = j.holidays || []; HOL.offices = j.offices || HOL.offices; HOL.matched = !!j.office; HOL.year = j.year || HOL.year;
+    HOL.types = j.types || { FH: 'Festival holiday', NH: 'National holiday' };
+    if (typeof EVENTS !== 'undefined') {
+      for (var i = EVENTS.length - 1; i >= 0; i--) if (EVENTS[i].k === 'holiday') EVENTS.splice(i, 1);
+      HOL.holidays.forEach(function (h) { EVENTS.push({ d: h.date, t: h.name, k: 'holiday', time: 'All day', place: HOL.office + ' · ' + (HOL.types[h.type] || h.type), hol: h.type }); });
+      EVENTS.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+    }
+    if (typeof renderMain === 'function' && S.route && S.route !== 'login') { try { keep(renderMain); } catch (e) { renderMain(); } }
+  }
+  // Fallback when the API has no holiday endpoint yet: same data, matched in the browser.
+  function holLocal(pick) {
+    return fetch('/eko/content/holidays-2026.json').then(function (r) { return r.json(); }).then(function (d) {
+      var offices = Object.keys(d.offices);
+      var name = holMatch(pick || ME.workLocation || ME.city, offices);
+      return { year: d.year, office: name, types: d.types, holidays: name ? d.offices[name] : [], offices: offices };
+    });
+  }
+  function holLoad(pick) {
+    var q = pick ? '?office=' + encodeURIComponent(pick) : '';
+    return fetch('/api/holidays/me' + q, { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { if (r.status === 401) { location.assign('/login?error=session_expired'); throw 0; } if (!r.ok) throw new Error('no api'); return r.json(); })
+      .catch(function (e) { if (e === 0) throw e; return holLocal(pick); })
+      .then(holApply).catch(function () { /* keep the design's sample dates */ });
+  }
+  var holPick = null; try { holPick = localStorage.getItem(HOL_KEY); } catch (e) { /* ignore */ }
+  holLoad(holPick);
+
+  function holFmt(iso) { var d = parseISO(iso); return { d: d.getDate(), m: MON[d.getMonth()], dow: DOW[dowOf(d)] }; }
+  ROUTES.holidays = function () {
+    var today = iso(TODAY), list = HOL.holidays || [];
+    var next = list.filter(function (h) { return h.date >= today; })[0];
+    var months = {}; list.forEach(function (h) { var k = h.date.slice(0, 7); (months[k] = months[k] || []).push(h); });
+    var opts = (HOL.offices || []).map(function (o) { return '<option value="' + esc(o) + '"' + (o === HOL.office ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('');
+    var head = HOL.office
+      ? '<p class="eko-hol-at">Showing the ' + HOL.year + ' holidays for <b>' + esc(HOL.office) + '</b>' + (holPick ? ' (picked by you)' : ME.workLocation ? ', your office in Microsoft 365' : '') + '.</p>'
+      : '<p class="eko-hol-at">We couldn’t match your office' + (ME.workLocation ? ' (“' + esc(ME.workLocation) + '”)' : '') + ' to the holiday list. Pick your office below.</p>';
+    var body = HOL.office ? Object.keys(months).map(function (k) {
+      var y = +k.slice(0, 4), m = +k.slice(5, 7) - 1;
+      return '<div class="eko-hol-m"><h3>' + MON[m] + ' <span>' + y + '</span></h3><ul>' + months[k].map(function (h) {
+        var f = holFmt(h.date), past = h.date < today;
+        return '<li class="' + (past ? 'past' : '') + (next && h === next ? ' next' : '') + '"><span class="eko-hol-d"><b>' + f.d + '</b><small>' + f.dow + '</small></span><span class="eko-hol-n"><strong>' + esc(h.name) + '</strong><small>' + esc((HOL.types || {})[h.type] || h.type) + '</small></span><span class="eko-hol-t t-' + h.type + '">' + h.type + '</span></li>';
+      }).join('') + '</ul></div>';
+    }).join('') : '';
+    return crumbs('Holidays') + pageHero('team', 'Colleagues celebrating together', 'Your calendar', 'Holidays ' + HOL.year, HOL.office ? 'Festival and national holidays for ' + esc(HOL.office) + '.' : 'Festival and national holidays for your office.') +
+      '<section class="rv eko-hol"><div class="eko-hol-top">' + head +
+      '<label class="eko-hol-pick">Office <select data-eko-hol-office aria-label="Office">' + (HOL.office ? '' : '<option value="">Choose your office</option>') + opts + '</select></label>' +
+      (holPick ? '<button class="lnk" data-eko-hol-reset>Use my Microsoft 365 office</button>' : '') + '</div>' +
+      (next ? '<div class="eko-hol-next"><span>Next holiday</span><strong>' + esc(next.name) + '</strong><small>' + holFmt(next.date).dow + ', ' + holFmt(next.date).d + ' ' + holFmt(next.date).m + '</small></div>' : '') +
+      '<div class="eko-hol-g">' + body + '</div><p class="eko-hol-src">FH: festival holiday · NH: national holiday · Source: HCCB Holiday list – ' + HOL.year + '</p></section>';
+  };
+  document.addEventListener('change', function (e) {
+    var sel = e.target.closest && e.target.closest('[data-eko-hol-office]'); if (!sel || !sel.value) return;
+    holPick = sel.value; try { localStorage.setItem(HOL_KEY, holPick); } catch (er) { /* ignore */ }
+    holLoad(holPick);
+  });
+  document.addEventListener('click', function (e) {
+    if (!(e.target.closest && e.target.closest('[data-eko-hol-reset]'))) return;
+    holPick = null; try { localStorage.removeItem(HOL_KEY); } catch (er) { /* ignore */ }
+    holLoad(null);
+  });
+  if (typeof PAGES !== 'undefined') PAGES.push({ t: 'Holiday list', go: '/holidays', icon: 'calendar', col: 'b-red', d: 'Festival and national holidays for your office' });
+  if (S.route === 'holidays' || (typeof parseHash === 'function' && parseHash().p === 'holidays')) { try { route(); } catch (e) { /* ignore */ } }
+
+  if (ME.welcome) history.replaceState(null, '', location.pathname === '/' ? '/home' : location.pathname);
 })();
