@@ -189,7 +189,7 @@ VALUES_JS = r"""const VALS = [
   function valDetail(i) {
     const v = VALS[i];
     const bh = v.bh.map((b, j) => { const w = b[0].split(' '); return `<li style="--j:${j}"><b>${j + 1}</b><span><em>${w[0]}</em> ${w.slice(1).join(' ')}</span></li>`; }).join('');
-    return `<div class="eko-vstage" style="--c:${v.c}"><span class="eko-vnum" aria-hidden="true">${i + 1}</span><div class="eko-vhead"><span class="eko-vk">Value 0${i + 1}</span><div class="eko-vword" role="heading" aria-level="3">${v.k.toUpperCase()}</div><svg class="eko-smile" viewBox="0 0 320 70" aria-hidden="true"><path d="M14 12 Q160 96 306 12"/></svg><p class="eko-vtag">${v.d}</p></div><div class="eko-vbh"><span class="eko-vbh-k">Behaviours</span><ol>${bh}</ol></div></div>`;
+    return `<div class="eko-vstage" style="--c:${v.c}"><span class="eko-vnum" aria-hidden="true">${i + 1}</span><div class="eko-vhead"><div class="eko-vword" role="heading" aria-level="3">${v.k.toUpperCase()}</div><svg class="eko-smile" viewBox="0 0 320 70" aria-hidden="true"><path d="M14 12 Q160 96 306 12"/></svg><p class="eko-vtag">${v.d}</p></div><div class="eko-vbh"><span class="eko-vbh-k">Behaviours</span><ol>${bh}</ol></div></div>`;
   }"""
 WHO_EXTRA = """<section class="eko-why"><div class="ab76-in eko-why-g"><figure><img src="/eko/content/values/why.webp" alt="A colleague standing beside a Sprite cooler in a store"></figure><div><span class="ab76-eyb">Why now</span><h2>Why we are updating our values now</h2><ol><li><b>01</b><div><h3>Higher ambition</h3><p>Our goal has moved beyond being just the best sales and distribution company.</p></div></li><li><b>02</b><div><h3>More eyes on us</h3><p>How we perform, decide &amp; behave will be seen by more people, and judged more closely, than ever before.</p></div></li><li><b>03</b><div><h3>A changing workforce</h3><p>Younger, more diverse teams expect clear values and leaders who model them.</p></div></li></ol></div></div></section><section class="eko-vvb"><div class="ab76-in"><span class="ab76-eyb">Vision, values and behaviours</span><h2>Vision, values and behaviours serve different purposes</h2><div class="eko-vvb-g"><article><div class="eko-vvb-t" role="heading" aria-level="3">Vision</div><b>Where we are going</b><p>Our long-term destination. It does not change frequently.</p></article><article><div class="eko-vvb-t" role="heading" aria-level="3">Values</div><b>What we stand for</b><p>The principles we hold to, including under pressure.</p></article><article><div class="eko-vvb-t" role="heading" aria-level="3">Behaviours</div><b>How we act</b><p>Observable, day-to-day actions. What we are measured on.</p></article></div><div class="eko-vvb-line"><span>Long-term, rarely changes</span><span>Lived every day</span></div></div></section>"""
 
@@ -295,6 +295,12 @@ WHO_STORIES = ('<section class="eko-vs"><div class="ab76-in"><div class="eko-vs-
     + '</div></div></section>')
 
 JS = [
+    # CEO message of the month
+    ("CEO message", "*", "LIT:Sample message. The monthly note from the CEO appears here, in two or three lines, with a link to the full message and a short video.",
+     "Every bottle we ship starts with someone on this team. Let’s keep raising the bar, together.", 3),
+    # Who we are: Own / Grow / Win pin while scrolling (bridge.js drives the active tab and the parallax)
+    ("values: scroll wrapper open", "41-v86.js", 'LIT:<div class="v86-vals" data-v86-vals><div class="v86-pick"', '<div class="v86-vals eko-vscroll" data-v86-vals><div class="eko-vpin"><div class="v86-pick"', 1),
+    ("values: scroll wrapper close", "41-v86.js", "LIT:<div data-v86-det aria-live=\"polite\">${valDetail(0)}</div></div>`;", "<div data-v86-det aria-live=\"polite\">${valDetail(0)}</div><span class=\"eko-vprog\" aria-hidden=\"true\"><i></i></span></div></div>`;", 1),
     # Banners: one script owns the photo (no flicker) + HCC banners for Who we are and Organisation structure
     ("banners: HCC images, v86 owns the photo", "41-v86.js", "LIT:  function banner86() {", lambda m: BANNERS_JS, 1),
     ("banners: v85 leaves the photo to v86", "40-v85.js", "LIT:    const img = Q('main.pg4 > .bn .bn-r img');\n    let src = cfg[0] ? V[cfg[0]] : null;",
@@ -578,6 +584,33 @@ html body .eko-vs-c:hover .eko-vs-play,html body .eko-vs-c:focus-visible .eko-vs
 html body .eko-vs-n strong{display:block;font-size:19px;font-weight:600}
 html body .eko-vs-n small{color:rgba(255,255,255,.65);font-size:14px}
 @media (max-width:700px){html body .eko-vs-nav{display:none}html body .eko-vs-row{grid-auto-columns:78%}}
+
+
+/* Full-bleed sections (no box): the background runs edge to edge */
+html body .eko-why{background:#0d0b0a!important;box-shadow:0 0 0 100vmax #0d0b0a;clip-path:inset(0 -100vmax);padding:clamp(56px,7vw,110px) 0!important;margin:0}
+html body .eko-why-g{background:transparent!important;border-radius:0!important;padding:0!important}
+html body .eko-vs{background:#fff!important;color:#16120F!important;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+html body .eko-vs .ab76-eyb{color:inherit!important}
+html body .eko-vs h2{color:#16120F!important}
+html body .eko-vs-h p{color:#6b6562!important}
+html body .eko-vs-nav button{border-color:#d8d2cc;color:#16120F}
+html body .eko-vs-nav button:hover{background:#f3efe8}
+html body .eko-vs-c{color:#16120F}
+html body .eko-vs-im{background:#ece6e0}
+html body .eko-vs-n small{color:#6b6562}
+html body .eko-vs-row{margin-right:calc(50% - 50vw);padding-right:max(24px,calc(50vw - 50%))}
+
+/* Own / Grow / Win: the section pins and the value changes as you scroll */
+html body .eko-vscroll{position:relative;height:calc(100vh * 2.7)}
+html body .eko-vpin{position:sticky;top:calc(var(--hh,84px) + 16px);display:flex;flex-direction:column}
+html body .eko-vpin .eko-vstage{min-height:min(560px,calc(100vh - var(--hh,84px) - 190px))}
+html body .eko-vprog{display:block;height:3px;margin-top:14px;border-radius:3px;background:rgba(22,18,15,.1);overflow:hidden}
+html body .eko-vprog i{display:block;height:100%;width:100%;background:#F50002;transform-origin:0 50%;transform:scaleX(var(--p,0))}
+html body .eko-vscroll .eko-vnum{translate:0 calc(var(--pp,0) * -180px)}
+html body .eko-vscroll .eko-vhead{translate:0 calc(var(--pp,0) * -40px)}
+html body .eko-vscroll .eko-vbh{translate:0 calc(var(--pp,0) * 36px)}
+@media (max-width:900px),(max-height:620px){html body .eko-vscroll{height:auto}html body .eko-vpin{position:static}html body .eko-vprog{display:none}}
+@media (prefers-reduced-motion:reduce){html body .eko-vscroll .eko-vnum,html body .eko-vscroll .eko-vhead,html body .eko-vscroll .eko-vbh{translate:none}}
 
 /* Toolkit players (Home + Toolkit page): the v109 black card, with the picture fading into it */
 html body .nh .nhk7-scr{background:#16120F}

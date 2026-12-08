@@ -34,7 +34,7 @@
   };
 
   /* ---------- Message from the leaders: one leader a month, editorial ---------- */
-  const MSG = { m: 'October', n: 'Hemant Rupani', r: 'Chief Executive Officer', t: 'Sample message. The monthly note from the CEO appears here, in two or three lines, with a link to the full message and a short video.' };
+  const MSG = { m: 'October', n: 'Hemant Rupani', r: 'Chief Executive Officer', t: 'Every bottle we ship starts with someone on this team. Let’s keep raising the bar, together.' };
   const ARCH = [['September', 'Juan Pablo Rodriguez', '', ''], ['August', 'Deepthi Donald', 'CFO, HCC', 'Sample message. The monthly note from the CFO appears here, in two or three lines.'], ['July', 'Niraj Kumar', 'Commercial leader, HCC', 'Sample message. The monthly note from the commercial leader appears here, in two or three lines.']];
   const baseMsg = ROUTES.leadMsg;
   ROUTES.leadMsg = function () {

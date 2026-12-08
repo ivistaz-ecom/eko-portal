@@ -140,7 +140,7 @@
   }
   function msg93() {
     if (route() !== 'leadMsg') return; const bl = Q('main.pg4>.bn .bn-l'); if (!bl || bl.dataset.v93) return; bl.dataset.v93 = '1';
-    const html = `<div class="lm93-msg"><span class="lm93-eyb">Message of the month · October</span><blockquote><span class="lm93-q" aria-hidden="true">“</span>Sample message. The monthly note from the CEO appears here, in two or three lines, with a link to the full message and a short video.</blockquote><p class="lm93-by"><b>Hemant Rupani</b><span>Chief Executive Officer</span></p><div class="lm93-act"><button class="bt bt-k" data-act="toast" data-m="The full message opens here">Read the full message ${typeof ic === 'function' ? ic('arrow', 16) : ''}</button><button class="bt bt-o" data-act="toast" data-m="The short video opens here">${typeof ic === 'function' ? ic('play', 16) : ''} Watch</button></div></div>`;
+    const html = `<div class="lm93-msg"><span class="lm93-eyb">Message of the month · October</span><blockquote><span class="lm93-q" aria-hidden="true">“</span>Every bottle we ship starts with someone on this team. Let’s keep raising the bar, together.</blockquote><p class="lm93-by"><b>Hemant Rupani</b><span>Chief Executive Officer</span></p><div class="lm93-act"><button class="bt bt-k" data-act="toast" data-m="The full message opens here">Read the full message ${typeof ic === 'function' ? ic('arrow', 16) : ''}</button><button class="bt bt-o" data-act="toast" data-m="The short video opens here">${typeof ic === 'function' ? ic('play', 16) : ''} Watch</button></div></div>`;
     const p = Q('p', bl); if (p) p.insertAdjacentHTML('afterend', html), p.remove(); else bl.insertAdjacentHTML('beforeend', html);
   }
   function crop93() {

@@ -370,6 +370,42 @@
     row.scrollBy({ left: (+b.dataset.ekoScroll) * row.clientWidth * 0.85, behavior: 'smooth' });
   });
 
+  /* ---------- Who we are: Own / Grow / Win follow the scroll ---------- */
+  var valAuto = false, valIdx = -1, valRaf = 0;
+  function valsEl() { return document.querySelector('.eko-vscroll'); }
+  function valsGeom(w) {
+    var pin = w.querySelector('.eko-vpin'), top = parseFloat(getComputedStyle(pin).top) || 0;
+    var span = w.offsetHeight - pin.offsetHeight;
+    return { pin: pin, top: top, span: span, sticky: getComputedStyle(pin).position === 'sticky' && span > 40 };
+  }
+  function valsTick() {
+    valRaf = 0;
+    var w = valsEl(); if (!w) { valIdx = -1; return; }
+    var g = valsGeom(w); if (!g.sticky) return;
+    var r = w.getBoundingClientRect();
+    var p = Math.min(1, Math.max(0, (g.top - r.top) / g.span));
+    var idx = Math.min(2, Math.floor(p * 3)), local = p * 3 - idx;
+    g.pin.style.setProperty('--p', p.toFixed(4));
+    g.pin.style.setProperty('--pp', (Math.min(1, local) - 0.5).toFixed(4));
+    if (idx !== valIdx) {
+      var btn = w.querySelector('[data-v86-val="' + idx + '"]');
+      if (btn && btn.getAttribute('aria-selected') !== 'true') { valAuto = true; btn.click(); valAuto = false; }
+      valIdx = idx;
+    }
+  }
+  addEventListener('scroll', function () { if (!valRaf) valRaf = requestAnimationFrame(valsTick); }, { passive: true });
+  addEventListener('resize', function () { if (!valRaf) valRaf = requestAnimationFrame(valsTick); });
+  // A click on Own / Grow / Win scrolls to that part of the section, so the scroll and the tab agree.
+  document.addEventListener('click', function (e) {
+    if (valAuto) return;
+    var t = e.target.closest && e.target.closest('.eko-vscroll [data-v86-val]'); if (!t) return;
+    var w = valsEl(), g = valsGeom(w); if (!g.sticky) return;
+    var i = +t.dataset.v86Val; valIdx = i;
+    var y = scrollY + w.getBoundingClientRect().top - g.top + g.span * (i / 3 + 0.04);
+    scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  new MutationObserver(function () { if (valsEl() && !valRaf) valRaf = requestAnimationFrame(valsTick); }).observe(document.body, { childList: true, subtree: false });
+
   /* ---------- welcome back from Microsoft ---------- */
   if (ME.welcome && typeof fizzTransition === 'function' && S.motion !== false &&
       !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {

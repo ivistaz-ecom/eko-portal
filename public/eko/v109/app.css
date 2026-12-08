@@ -8441,6 +8441,33 @@ html body .eko-vs-n strong{display:block;font-size:19px;font-weight:600}
 html body .eko-vs-n small{color:rgba(255,255,255,.65);font-size:14px}
 @media (max-width:700px){html body .eko-vs-nav{display:none}html body .eko-vs-row{grid-auto-columns:78%}}
 
+
+/* Full-bleed sections (no box): the background runs edge to edge */
+html body .eko-why{background:#0d0b0a!important;box-shadow:0 0 0 100vmax #0d0b0a;clip-path:inset(0 -100vmax);padding:clamp(56px,7vw,110px) 0!important;margin:0}
+html body .eko-why-g{background:transparent!important;border-radius:0!important;padding:0!important}
+html body .eko-vs{background:#fff!important;color:#16120F!important;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+html body .eko-vs .ab76-eyb{color:inherit!important}
+html body .eko-vs h2{color:#16120F!important}
+html body .eko-vs-h p{color:#6b6562!important}
+html body .eko-vs-nav button{border-color:#d8d2cc;color:#16120F}
+html body .eko-vs-nav button:hover{background:#f3efe8}
+html body .eko-vs-c{color:#16120F}
+html body .eko-vs-im{background:#ece6e0}
+html body .eko-vs-n small{color:#6b6562}
+html body .eko-vs-row{margin-right:calc(50% - 50vw);padding-right:max(24px,calc(50vw - 50%))}
+
+/* Own / Grow / Win: the section pins and the value changes as you scroll */
+html body .eko-vscroll{position:relative;height:calc(100vh * 2.7)}
+html body .eko-vpin{position:sticky;top:calc(var(--hh,84px) + 16px);display:flex;flex-direction:column}
+html body .eko-vpin .eko-vstage{min-height:min(560px,calc(100vh - var(--hh,84px) - 190px))}
+html body .eko-vprog{display:block;height:3px;margin-top:14px;border-radius:3px;background:rgba(22,18,15,.1);overflow:hidden}
+html body .eko-vprog i{display:block;height:100%;width:100%;background:#F50002;transform-origin:0 50%;transform:scaleX(var(--p,0))}
+html body .eko-vscroll .eko-vnum{translate:0 calc(var(--pp,0) * -180px)}
+html body .eko-vscroll .eko-vhead{translate:0 calc(var(--pp,0) * -40px)}
+html body .eko-vscroll .eko-vbh{translate:0 calc(var(--pp,0) * 36px)}
+@media (max-width:900px),(max-height:620px){html body .eko-vscroll{height:auto}html body .eko-vpin{position:static}html body .eko-vprog{display:none}}
+@media (prefers-reduced-motion:reduce){html body .eko-vscroll .eko-vnum,html body .eko-vscroll .eko-vhead,html body .eko-vscroll .eko-vbh{translate:none}}
+
 /* Toolkit players (Home + Toolkit page): the v109 black card, with the picture fading into it */
 html body .nh .nhk7-scr{background:#16120F}
 html body .nh .nhk7-scr img{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%)}

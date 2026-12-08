@@ -1870,7 +1870,7 @@ function pageLeadTeam() {
   <p class="note" style="margin-top:16px"><a class="lnk" href="https://www.hccb.in/leadership-team" target="_blank" rel="noopener">Leadership team on hccb.in ${ic('ext', 14)}</a></p></section>`;
 }
 function pageLeadMsg() {
-  const tabs = [['CEO', 'Hemant Rupani', 'Chief Executive Officer', 'HR', 'Sample message. The monthly note from the CEO appears here, in two or three lines, with a link to the full message and a short video.'], ['CFO', 'Deepthi Donald', 'CFO, HCC', 'DD', 'Sample message. The monthly note from the CFO appears here, in two or three lines.'], ['Commercial', 'Niraj Kumar', 'Commercial leader, HCC', 'NK', 'Sample message. The monthly note from the commercial leader appears here, in two or three lines.']];
+  const tabs = [['CEO', 'Hemant Rupani', 'Chief Executive Officer', 'HR', 'Every bottle we ship starts with someone on this team. Let’s keep raising the bar, together.'], ['CFO', 'Deepthi Donald', 'CFO, HCC', 'DD', 'Sample message. The monthly note from the CFO appears here, in two or three lines.'], ['Commercial', 'Niraj Kumar', 'Commercial leader, HCC', 'NK', 'Sample message. The monthly note from the commercial leader appears here, in two or three lines.']];
   const x = tabs[S.leadTab];
   return `${crumbs('Our Leadership', 'Message from the leaders')}<section class="rv">${secH('Message from the leaders', { chip: 'Monthly · October', sub: 'A new message every month from our leaders.' })}
   <div class="pills" role="tablist" aria-label="Choose a leader" style="margin-bottom:18px">${tabs.map((tb, i) => `<button class="pill" role="tab" data-act="leadTab" data-v="${i}" data-fk="lt${i}" aria-selected="${S.leadTab === i}">${tb[0]}</button>`).join('')}</div>
