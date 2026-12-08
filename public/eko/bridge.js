@@ -179,6 +179,14 @@
     setTimeout(function () { var x = pop && pop.querySelector('.eko-pop-x'); if (x) x.focus(); }, 30);
     return pop;
   }
+  function articleHero(a) {
+    if (!a.image && !a.imageDesktop) return '';
+    var mob = a.image || a.imageDesktop;
+    if (a.imageDesktop && a.imageDesktop !== mob) {
+      return '<picture class="eko-pop-hero-w"><source media="(min-width: 641px)" srcset="' + esc2(a.imageDesktop) + '"><img class="eko-pop-hero" src="' + esc2(mob) + '" alt=""></picture>';
+    }
+    return '<img class="eko-pop-hero" src="' + esc2(mob) + '" alt="">';
+  }
   function showArticle(id) {
     openPop('art', 'Story', '<div class="eko-pop-load">Loading…</div>');
     articles().then(function (all) {
@@ -188,7 +196,7 @@
       pop.setAttribute('aria-label', a.title);
       var card = pop.querySelector('.eko-pop-card');
       card.innerHTML = '<button class="eko-pop-x" type="button" aria-label="Close">' + ICX + '</button>' +
-        '<div class="eko-pop-scroll">' + (a.image ? '<img class="eko-pop-hero" src="' + esc2(a.image) + '" alt="">' : '') +
+        '<div class="eko-pop-scroll">' + articleHero(a) +
         '<div class="eko-pop-head">' + (a.kicker ? '<span class="eko-pop-k">' + esc2(a.kicker) + '</span>' : '') + '<h2 id="eko-pop-t">' + esc2(a.title) + '</h2>' +
         (a.sub ? '<p class="eko-pop-sub">' + esc2(a.sub) + '</p>' : '') + '</div>' +
         '<div class="eko-pop-body">' + a.html + '</div></div>' +

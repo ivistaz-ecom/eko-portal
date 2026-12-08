@@ -273,6 +273,7 @@ html body .nh .nhk7-scr img{-webkit-mask-image:linear-gradient(180deg,#000 0%,#0
 .eko-pop-card{position:relative;width:min(860px,100%);max-height:min(88vh,980px);display:flex;flex-direction:column;background:#fff;color:#16120F;border-radius:26px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.55);animation:ekoUp .28s cubic-bezier(.2,.8,.2,1)}
 .eko-pop-scroll{overflow:auto;overscroll-behavior:contain;padding:0 0 8px}
 .eko-pop-hero{display:block;width:100%;height:min(460px,52vh);object-fit:contain;background:radial-gradient(70% 90% at 50% 40%,#FFF3E6,#F6E3D0)}
+@media (min-width:641px){.eko-pop-hero-w{display:block;line-height:0}.eko-pop-hero-w .eko-pop-hero{width:100%;height:auto;aspect-ratio:2148/732;object-fit:cover;background:#102033}}
 .eko-pop-head{padding:26px 36px 6px}
 .eko-pop-k{display:inline-block;font:700 .78rem/1 var(--font-b,inherit);letter-spacing:.14em;text-transform:uppercase;color:#F50002;margin-bottom:12px}
 .eko-pop h2{margin:0;font:800 clamp(1.5rem,3.2vw,2.15rem)/1.15 var(--font-d,inherit);letter-spacing:-.01em}
