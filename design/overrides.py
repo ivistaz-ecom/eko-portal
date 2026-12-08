@@ -188,8 +188,8 @@ VALUES_JS = r"""const VALS = [
   ];
   function valDetail(i) {
     const v = VALS[i];
-    const list = `<ol class="v86-bl eko-bl">${v.bh.map((b, j) => `<li><span class="v86-bn">${j + 1}</span><div><h3>${b[0]}</h3>${b[1] ? `<p>${b[1]}</p>` : ''}</div></li>`).join('')}</ol>`;
-    return `<div class="v86-det eko-vdet" style="--c:${v.c}"><figure class="eko-vimg"><img src="${v.img}" alt=""><figcaption><b>${v.k.toUpperCase()}</b><span>${v.d}</span></figcaption></figure><div><p class="v86-vd">${v.d}</p><span class="v86-bh">Behaviours</span>${list}</div></div>`;
+    const bh = v.bh.map((b, j) => { const w = b[0].split(' '); return `<li style="--j:${j}"><b>${j + 1}</b><span><em>${w[0]}</em> ${w.slice(1).join(' ')}</span></li>`; }).join('');
+    return `<div class="eko-vstage" style="--c:${v.c}"><span class="eko-vnum" aria-hidden="true">${i + 1}</span><div class="eko-vhead"><span class="eko-vk">Value 0${i + 1}</span><div class="eko-vword" role="heading" aria-level="3">${v.k.toUpperCase()}</div><svg class="eko-smile" viewBox="0 0 320 70" aria-hidden="true"><path d="M14 12 Q160 96 306 12"/></svg><p class="eko-vtag">${v.d}</p></div><div class="eko-vbh"><span class="eko-vbh-k">Behaviours</span><ol>${bh}</ol></div></div>`;
   }"""
 WHO_EXTRA = """<section class="eko-why"><div class="ab76-in eko-why-g"><figure><img src="/eko/content/values/why.webp" alt="A colleague standing beside a Sprite cooler in a store"></figure><div><span class="ab76-eyb">Why now</span><h2>Why we are updating our values now</h2><ol><li><b>01</b><div><h3>Higher ambition</h3><p>Our goal has moved beyond being just the best sales and distribution company.</p></div></li><li><b>02</b><div><h3>More eyes on us</h3><p>How we perform, decide &amp; behave will be seen by more people, and judged more closely, than ever before.</p></div></li><li><b>03</b><div><h3>A changing workforce</h3><p>Younger, more diverse teams expect clear values and leaders who model them.</p></div></li></ol></div></div></section><section class="eko-vvb"><div class="ab76-in"><span class="ab76-eyb">Vision, values and behaviours</span><h2>Vision, values and behaviours serve different purposes</h2><div class="eko-vvb-g"><article><div class="eko-vvb-t" role="heading" aria-level="3">Vision</div><b>Where we are going</b><p>Our long-term destination. It does not change frequently.</p></article><article><div class="eko-vvb-t" role="heading" aria-level="3">Values</div><b>What we stand for</b><p>The principles we hold to, including under pressure.</p></article><article><div class="eko-vvb-t" role="heading" aria-level="3">Behaviours</div><b>How we act</b><p>Observable, day-to-day actions. What we are measured on.</p></article></div><div class="eko-vvb-line"><span>Long-term, rarely changes</span><span>Lived every day</span></div></div></section>"""
 
@@ -255,7 +255,38 @@ QUIZ_JS = "const QUIZ_BANK = " + _json.dumps([{"q": q, "opts": o, "ans": a, "why
 const QUIZ_WEEK = Math.floor((Date.now() / 864e5 + 3) / 7); window.EKO_QUIZ_WEEK = QUIZ_WEEK;  // changes every Monday
 const QUIZ = (() => { const n = QUIZ_BANK.length, sets = Math.floor(n / 3), k = (QUIZ_WEEK % sets) * 3; return QUIZ_BANK.slice(k, k + 3).map((x, j) => { const r = (QUIZ_WEEK + j + k) % x.opts.length; const opts = x.opts.slice(r).concat(x.opts.slice(0, r)); return { q: x.q, opts, ans: (x.ans - r + opts.length) % opts.length, why: x.why }; }); })();"""
 
+# ---------------------------------------------------------------------------
+# Page banners HCC supplied (design route -> [image, object-position, colour wash]).
+# The design had two scripts both setting the banner photo (v85 and v86); they kept
+# undoing each other, so the photo flickered. v86 now owns the photo on every page.
+BANNERS = {
+    "who": ["/eko/content/banners/who-we-are.webp", "right center", "narrow"],
+    "leadOrg": ["/eko/content/banners/organisation-structure.webp", "right center", "narrow"],
+}
+BANNERS_JS = "".join(f"PIC[{_json.dumps(k)}] = {_json.dumps(v)}; " for k, v in BANNERS.items()) + "window.__bn86 = PIC;\n  function banner86() {"
+
+# Toolkit: Newsletters (Google Drive links)
+NEWSLETTERS = [
+    ("Quality Chronicles · Issue 2", "How Goblej cut consumer complaints by more than 70%", "quality-chronicles-goblej", "https://drive.google.com/file/d/1fQTkqpf8Aei_C2GQrawpUhsUNCkWNpm0/view"),
+    ("She Thrives · Newsletter 2026", "Women in Supply Chain: cover story, frontline stories and women leads", "she-thrives-2026", "https://drive.google.com/file/d/14FxGXMPXW1KZwZiY1-QLmVBNYpnhX9n1/view"),
+    ("She Thrives · Q2 2026", "Quarterly edition celebrating women across our integrated supply chain", "she-thrives-q2", "https://drive.google.com/file/d/1ANeRdqqx64-ggQ_FjZg8QBVGei4pnmGo/view"),
+    ("She Thrives · Warehouse Champion", "Women in Supply Chain: on the warehouse floor", "she-thrives-warehouse-champion", "https://drive.google.com/file/d/1AspZg3nuB9dm8cdLCNKtt1lmdTaByLft/view"),
+    ("Quality Chronicles · Issue 3", "How Avinya improved pulp quality and consistency in Minute Maid Pulpy Orange", "quality-chronicles-pulpy-orange", "https://drive.google.com/file/d/1_Fjbvd7GylXYnsdlFvBe-1Em3wreorvN/view"),
+    ("Quality Chronicles", "How Vijayawada fixed the closure mold issue", "quality-chronicles-closure-mold", "https://drive.google.com/file/d/1M42L8tLfLlnkDJfy9FDPE9Q7P7k5-sbv/view"),
+]
+_ARW = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>'
+NEWS_HTML = ('<section class="rv tk-sec" id="tk-newsletters">${secH(\'Newsletters\', { chip: \'%d issues\', sub: \'Quality Chronicles and She Thrives. Each opens on Google Drive.\' })}<div class="eko-nl">' % len(NEWSLETTERS)
+    + "".join(f'<a class="eko-nl-c" href="{u}" target="_blank" rel="noopener"><span class="eko-nl-im"><img src="/eko/content/newsletters/{f}.webp" alt="" loading="lazy"></span><span class="eko-nl-b"><small>{k}</small><strong>{t}</strong><span class="eko-nl-go">Read on Google Drive {_ARW}</span></span></a>' for k, t, f, u in NEWSLETTERS)
+    + '</div></section>')
+
 JS = [
+    # Banners: one script owns the photo (no flicker) + HCC banners for Who we are and Organisation structure
+    ("banners: HCC images, v86 owns the photo", "41-v86.js", "LIT:  function banner86() {", lambda m: BANNERS_JS, 1),
+    ("banners: v85 leaves the photo to v86", "40-v85.js", "LIT:    const img = Q('main.pg4 > .bn .bn-r img');\n    let src = cfg[0] ? V[cfg[0]] : null;",
+     "    const img = window.__bn86 && window.__bn86[r] && window.__bn86[r][0] ? null : Q('main.pg4 > .bn .bn-r img');\n    let src = cfg[0] ? V[cfg[0]] : null;", 1),
+    # Toolkit: Newsletters section and its link in the section bar
+    ("toolkit newsletters section", "25-app.js", r'(<section class="rv tk-sec" id="tk-linkedin">.*?</section>)', lambda m: m.group(1) + NEWS_HTML, 1),
+    ("toolkit newsletters link", "25-app.js", "LIT:['linkedin', 'LinkedIn banners']];", "['linkedin', 'LinkedIn banners'], ['newsletters', 'Newsletters']];", 1),
     ("home dates: holiday list link", "25-app.js", "LIT:${fhead('Your Calendar · Upcoming holidays and events', 'Your <span style=\"color:var(--yellow)\">Calendar.</span>', { light: 1 })}",
      "${fhead('Your Calendar · Upcoming holidays and events', 'Your <span style=\"color:var(--yellow)\">Calendar.</span>', { light: 1, sub: window.EKO_HOL && EKO_HOL.office ? 'Holidays shown for ' + esc(EKO_HOL.office) + ', your office.' : '', right: `<a class=\"lnk\" href=\"#/holidays\">${window.EKO_HOL && EKO_HOL.office ? esc(EKO_HOL.office) + ' holidays' : 'Holiday list'} ${ic('arrow', 16)}</a>` })}", 1),
     # Holidays for the employee's office (bridge.js loads them into the calendar)
@@ -460,6 +491,46 @@ html body .eko-hol-t{font-size:11px;font-weight:700;padding:4px 8px;border-radiu
 html body .eko-hol-t.t-FH{background:#FFF1E6;color:#C24A00}
 html body .eko-hol-t.t-NH{background:#E7F6F7;color:#00747A}
 html body .eko-hol-src{margin-top:20px!important;font-size:13px!important;color:#8a8480!important}
+
+
+/* Values: the Own / Grow / Win film look (paper, giant numeral, value word, smile) */
+html body .v86-vals{display:block!important}
+html body .v86-pick{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:6px clamp(18px,3vw,44px);margin:0 0 22px!important}
+html body .v86-pick button{font-size:clamp(34px,4.4vw,64px)!important}
+@media (max-width:600px){html body .v86-pick button{font-size:28px!important}html body .v86-pick{gap:4px 14px}}
+html body .eko-vstage{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;min-height:clamp(420px,42vw,560px);padding:clamp(28px,4vw,64px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,64px);align-items:center;background:#F3EFE5 url(/eko/content/values/paper.webp) repeat;box-shadow:inset 0 0 120px rgba(120,100,70,.18)}
+html body .eko-vnum{position:absolute;z-index:-1;left:clamp(-10px,2vw,40px);top:50%;transform:translateY(-50%);font-size:clamp(300px,40vw,640px);line-height:.8;font-weight:800;color:rgba(150,135,105,.22);letter-spacing:-.06em;animation:ekoNum .9s cubic-bezier(.2,.7,.2,1) both;pointer-events:none}
+html body .eko-vhead{position:relative;text-align:center;justify-self:center}
+html body .eko-vk{display:block;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#6b6562;margin-bottom:6px}
+html body .eko-vword{font-size:clamp(72px,10vw,150px)!important;line-height:.95;font-weight:800!important;letter-spacing:.02em;color:var(--c);animation:ekoWord .8s .1s cubic-bezier(.2,.7,.2,1) both}
+html body .eko-smile{display:block;width:min(320px,80%);height:auto;margin:4px auto 0;overflow:visible}
+html body .eko-smile path{fill:none;stroke:var(--c);stroke-width:12;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:ekoSmile 1s .45s ease-out forwards;opacity:.9}
+html body .eko-vtag{margin:12px 0 0!important;font-size:clamp(18px,1.9vw,26px)!important;font-weight:600!important;letter-spacing:.14em;text-transform:uppercase;color:#16120F!important;animation:ekoWord .8s .3s both}
+html body .eko-vbh-k{display:block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--c);margin-bottom:10px}
+html body .eko-vbh ol{list-style:none;margin:0;padding:0}
+html body .eko-vbh li{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:baseline;padding:16px 0;border-top:1px solid rgba(22,18,15,.12);animation:ekoRow .6s calc(.5s + var(--j) * .12s) both}
+html body .eko-vbh li:first-child{border-top:0}
+html body .eko-vbh li b{font-size:18px;color:var(--c)}
+html body .eko-vbh li span{font-size:clamp(18px,1.7vw,24px);font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:#16120F;line-height:1.25}
+html body .eko-vbh li em{font-style:normal;font-weight:800;color:var(--c)}
+@keyframes ekoNum{from{opacity:0;transform:translateY(-44%) scale(1.08)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+@keyframes ekoWord{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes ekoSmile{to{stroke-dashoffset:0}}
+@keyframes ekoRow{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html body .eko-vstage *{animation:none!important}html body .eko-smile path{stroke-dashoffset:0}}
+@media (max-width:900px){html body .eko-vstage{grid-template-columns:1fr;min-height:0}html body .eko-vnum{left:50%;transform:translate(-50%,-50%);top:30%;animation:none}}
+
+/* Toolkit: Newsletters */
+html body .eko-nl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:20px}
+html body .eko-nl-c{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;border:1px solid #ece6e0;color:#16120F;text-decoration:none;transition:transform .3s,box-shadow .3s}
+html body .eko-nl-c:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px rgba(0,0,0,.35)}
+html body .eko-nl-im{display:block;aspect-ratio:3/4;overflow:hidden;background:#f3efe5}
+html body .eko-nl-im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+html body .eko-nl-c:hover .eko-nl-im img{transform:scale(1.04)}
+html body .eko-nl-b{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+html body .eko-nl-b small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F50002}
+html body .eko-nl-b strong{font-size:16px;line-height:1.35;font-weight:600}
+html body .eko-nl-go{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
 
 /* Toolkit players (Home + Toolkit page): the v109 black card, with the picture fading into it */
 html body .nh .nhk7-scr{background:#16120F}

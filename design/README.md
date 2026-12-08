@@ -3,6 +3,10 @@
 The portal UI is the approved HTML design (currently **Home_v109.html**), imported as-is so every
 page, image, animation and interaction matches it exactly. Sign-in stays with Microsoft 365.
 
+**Is `design/` needed?** Yes, in the code repository: it is the source for everything HCC
+supplied, and the importer rebuilds `public/eko/` from it. The live site never reads it (Next.js
+only serves `public/`), so on the server it is just kept for the next import.
+
 ## How it fits together
 
 | Piece | What it does |
@@ -46,6 +50,8 @@ Everything HCC supplied lives in `design/` and is re-applied on every import:
 | `design/content/articles.json` | Full text of the news stories and awards shown in the "Read more" popups |
 | `design/content/` | Images, Brand Assets files (`brand/`), Toolkit icons (`icons/`) |
 | `design/build_articles.py` | Rebuilds `articles.json` from the Word files (`python3 design/build_articles.py /folder/with/docx`) |
+| `design/content/banners/` | Page banners HCC supplied (`BANNERS` in `overrides.py` says which page uses which) |
+| `design/content/newsletters/` | Newsletter thumbnails; the links are `NEWSLETTERS` in `overrides.py` (Toolkit > Newsletters) |
 | `design/content/values/` | Photos from the Vision, Values & Behaviours deck (Who we are page) |
 | `design/content/downloads/` | Every file the Toolkit and Brand Assets buttons download. `DOWNLOAD_FILES` in `overrides.py` maps each button to a file name |
 | `design/build_downloads.py` | Rebuilds the generated downloads: virtual backgrounds, LinkedIn banners, PowerPoint template, letterhead, Word header, email signature template |

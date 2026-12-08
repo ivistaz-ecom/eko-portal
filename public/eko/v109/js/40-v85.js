@@ -99,7 +99,7 @@
   function banner85() {
     const r = route(); const cfg = BN[r] || [null, 'red'];
     document.body.dataset.bn = cfg[1];
-    const img = Q('main.pg4 > .bn .bn-r img');
+    const img = window.__bn86 && window.__bn86[r] && window.__bn86[r][0] ? null : Q('main.pg4 > .bn .bn-r img');
     let src = cfg[0] ? V[cfg[0]] : null;
     if (r === 'locations' && V7.m2022) src = V7.m2022;
     if (img && src && img.getAttribute('src') !== src) { img.setAttribute('src', src); img.removeAttribute('srcset'); }

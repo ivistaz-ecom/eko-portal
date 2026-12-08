@@ -29,6 +29,7 @@
     leadership: [V8.team, '55% 30%', 'narrow'], leadTeam: [(typeof IMG !== 'undefined' && IMG.qupid) || V8.team, 'center 30%', 'narrow'], leadMsg: [null, 'center', 'wide'], leadOrg: [V.enabling, '60% 22%', 'wide'],
     assets: [V.assets, '60% 40%', 'wide']
   };
+PIC["who"] = ["/eko/content/banners/who-we-are.webp", "right center", "narrow"]; PIC["leadOrg"] = ["/eko/content/banners/organisation-structure.webp", "right center", "narrow"]; window.__bn86 = PIC;
   function banner86() {
     const r = route(); const cfg = PIC[r];
     document.body.dataset.bnw = cfg ? cfg[2] : 'wide';
@@ -71,8 +72,8 @@
   ];
   function valDetail(i) {
     const v = VALS[i];
-    const list = `<ol class="v86-bl eko-bl">${v.bh.map((b, j) => `<li><span class="v86-bn">${j + 1}</span><div><h3>${b[0]}</h3>${b[1] ? `<p>${b[1]}</p>` : ''}</div></li>`).join('')}</ol>`;
-    return `<div class="v86-det eko-vdet" style="--c:${v.c}"><figure class="eko-vimg"><img src="${v.img}" alt=""><figcaption><b>${v.k.toUpperCase()}</b><span>${v.d}</span></figcaption></figure><div><p class="v86-vd">${v.d}</p><span class="v86-bh">Behaviours</span>${list}</div></div>`;
+    const bh = v.bh.map((b, j) => { const w = b[0].split(' '); return `<li style="--j:${j}"><b>${j + 1}</b><span><em>${w[0]}</em> ${w.slice(1).join(' ')}</span></li>`; }).join('');
+    return `<div class="eko-vstage" style="--c:${v.c}"><span class="eko-vnum" aria-hidden="true">${i + 1}</span><div class="eko-vhead"><span class="eko-vk">Value 0${i + 1}</span><div class="eko-vword" role="heading" aria-level="3">${v.k.toUpperCase()}</div><svg class="eko-smile" viewBox="0 0 320 70" aria-hidden="true"><path d="M14 12 Q160 96 306 12"/></svg><p class="eko-vtag">${v.d}</p></div><div class="eko-vbh"><span class="eko-vbh-k">Behaviours</span><ol>${bh}</ol></div></div>`;
   }
   function valsHtml() {
     return `<div class="v86-vals" data-v86-vals><div class="v86-pick" role="tablist" aria-label="Our values" aria-orientation="vertical">${VALS.map((v, i) => `<button role="tab" aria-selected="${i === 0}" data-v86-val="${i}" style="--c:${v.c}"><span>0${i + 1}</span><b>${v.k}<i>.</i></b></button>`).join('')}</div><div data-v86-det aria-live="polite">${valDetail(0)}</div></div>`;

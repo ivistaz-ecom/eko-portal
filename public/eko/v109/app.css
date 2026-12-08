@@ -8369,6 +8369,46 @@ html body .eko-hol-t.t-FH{background:#FFF1E6;color:#C24A00}
 html body .eko-hol-t.t-NH{background:#E7F6F7;color:#00747A}
 html body .eko-hol-src{margin-top:20px!important;font-size:13px!important;color:#8a8480!important}
 
+
+/* Values: the Own / Grow / Win film look (paper, giant numeral, value word, smile) */
+html body .v86-vals{display:block!important}
+html body .v86-pick{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:6px clamp(18px,3vw,44px);margin:0 0 22px!important}
+html body .v86-pick button{font-size:clamp(34px,4.4vw,64px)!important}
+@media (max-width:600px){html body .v86-pick button{font-size:28px!important}html body .v86-pick{gap:4px 14px}}
+html body .eko-vstage{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;min-height:clamp(420px,42vw,560px);padding:clamp(28px,4vw,64px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,64px);align-items:center;background:#F3EFE5 url(/eko/content/values/paper.webp) repeat;box-shadow:inset 0 0 120px rgba(120,100,70,.18)}
+html body .eko-vnum{position:absolute;z-index:-1;left:clamp(-10px,2vw,40px);top:50%;transform:translateY(-50%);font-size:clamp(300px,40vw,640px);line-height:.8;font-weight:800;color:rgba(150,135,105,.22);letter-spacing:-.06em;animation:ekoNum .9s cubic-bezier(.2,.7,.2,1) both;pointer-events:none}
+html body .eko-vhead{position:relative;text-align:center;justify-self:center}
+html body .eko-vk{display:block;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#6b6562;margin-bottom:6px}
+html body .eko-vword{font-size:clamp(72px,10vw,150px)!important;line-height:.95;font-weight:800!important;letter-spacing:.02em;color:var(--c);animation:ekoWord .8s .1s cubic-bezier(.2,.7,.2,1) both}
+html body .eko-smile{display:block;width:min(320px,80%);height:auto;margin:4px auto 0;overflow:visible}
+html body .eko-smile path{fill:none;stroke:var(--c);stroke-width:12;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:ekoSmile 1s .45s ease-out forwards;opacity:.9}
+html body .eko-vtag{margin:12px 0 0!important;font-size:clamp(18px,1.9vw,26px)!important;font-weight:600!important;letter-spacing:.14em;text-transform:uppercase;color:#16120F!important;animation:ekoWord .8s .3s both}
+html body .eko-vbh-k{display:block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--c);margin-bottom:10px}
+html body .eko-vbh ol{list-style:none;margin:0;padding:0}
+html body .eko-vbh li{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:baseline;padding:16px 0;border-top:1px solid rgba(22,18,15,.12);animation:ekoRow .6s calc(.5s + var(--j) * .12s) both}
+html body .eko-vbh li:first-child{border-top:0}
+html body .eko-vbh li b{font-size:18px;color:var(--c)}
+html body .eko-vbh li span{font-size:clamp(18px,1.7vw,24px);font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:#16120F;line-height:1.25}
+html body .eko-vbh li em{font-style:normal;font-weight:800;color:var(--c)}
+@keyframes ekoNum{from{opacity:0;transform:translateY(-44%) scale(1.08)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+@keyframes ekoWord{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes ekoSmile{to{stroke-dashoffset:0}}
+@keyframes ekoRow{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html body .eko-vstage *{animation:none!important}html body .eko-smile path{stroke-dashoffset:0}}
+@media (max-width:900px){html body .eko-vstage{grid-template-columns:1fr;min-height:0}html body .eko-vnum{left:50%;transform:translate(-50%,-50%);top:30%;animation:none}}
+
+/* Toolkit: Newsletters */
+html body .eko-nl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:20px}
+html body .eko-nl-c{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;border:1px solid #ece6e0;color:#16120F;text-decoration:none;transition:transform .3s,box-shadow .3s}
+html body .eko-nl-c:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px rgba(0,0,0,.35)}
+html body .eko-nl-im{display:block;aspect-ratio:3/4;overflow:hidden;background:#f3efe5}
+html body .eko-nl-im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+html body .eko-nl-c:hover .eko-nl-im img{transform:scale(1.04)}
+html body .eko-nl-b{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+html body .eko-nl-b small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F50002}
+html body .eko-nl-b strong{font-size:16px;line-height:1.35;font-weight:600}
+html body .eko-nl-go{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+
 /* Toolkit players (Home + Toolkit page): the v109 black card, with the picture fading into it */
 html body .nh .nhk7-scr{background:#16120F}
 html body .nh .nhk7-scr img{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%)}
