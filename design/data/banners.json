@@ -1,13 +1,41 @@
 {
-  "_about": "Page banners HCC supplied: design route -> image, focus point, colour wash (narrow or wide).",
-  "who": {
-    "image": "/eko/content/banners/who-we-are.webp",
-    "position": "right center",
-    "wash": "narrow"
-  },
-  "leadOrg": {
-    "image": "/eko/content/banners/organisation-structure.webp",
-    "position": "right center",
-    "wash": "narrow"
+  "_about": "Banners HCC supplied. homeSlides: the Home page carousel, in order. pages: inner page route -> desktop image, phone image (used up to 760px wide), focus point on each, colour wash (narrow or wide). Images live in design/content/banners/.",
+  "homeSlides": [
+    { "image": "/eko/content/banners/home-1.webp", "mobile": "/eko/content/banners/home-1-m.webp", "position": "72% center", "mobilePosition": "68% center" },
+    { "image": "/eko/content/banners/home-2.webp", "mobile": "/eko/content/banners/home-2-m.webp", "position": "72% center", "mobilePosition": "70% center" },
+    { "image": "/eko/content/banners/home-3.webp", "mobile": "/eko/content/banners/home-3-m.webp", "position": "72% center", "mobilePosition": "68% center" },
+    { "image": "/eko/content/banners/home-4.webp", "mobile": "/eko/content/banners/home-4-m.webp", "position": "62% center", "mobilePosition": "56% center" }
+  ],
+  "pages": {
+    "about": {
+      "image": "/eko/content/banners/about-us.webp", "position": "center center",
+      "mobile": "/eko/content/banners/about-us-m.webp", "mobilePosition": "70% center",
+      "wash": "narrow"
+    },
+    "who": {
+      "image": "/eko/content/banners/who-we-are.webp", "position": "right center",
+      "mobile": "/eko/content/banners/who-we-are-m.webp", "mobilePosition": "62% center",
+      "wash": "narrow"
+    },
+    "what": {
+      "image": "/eko/content/banners/what-we-do.webp", "position": "center center",
+      "mobile": "/eko/content/banners/what-we-do-m.webp", "mobilePosition": "45% center",
+      "wash": "narrow"
+    },
+    "leadOrg": {
+      "image": "/eko/content/banners/organisation-structure.webp", "position": "right center",
+      "mobile": "/eko/content/banners/organisation-structure-m.webp", "mobilePosition": "72% center",
+      "wash": "narrow"
+    },
+    "toolkit": {
+      "image": "/eko/content/banners/employee-toolkit.webp", "position": "center center",
+      "mobile": "/eko/content/banners/employee-toolkit-m.webp", "mobilePosition": "40% center",
+      "wash": "narrow"
+    },
+    "assets": {
+      "image": "/eko/content/banners/brand-assets.webp", "position": "right center",
+      "mobile": "/eko/content/banners/brand-assets-m.webp", "mobilePosition": "65% center",
+      "wash": "narrow"
+    }
   }
 }

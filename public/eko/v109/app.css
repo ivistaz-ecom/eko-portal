@@ -8612,3 +8612,30 @@ html body .eko-hol-chk{margin:6px 0 0;font:400 .92rem/1.5 var(--fb,inherit);colo
 html body .eko-hol-chk b{color:#16120F;font-weight:600}
 
 html body .eko-gw-wm .eko-gw{background:linear-gradient(96.24deg,#F50002 1.06%,#FD6310 60%,#E5400B 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+
+html body #main h2 .eko-gw,html body main h2 .eko-gw{font-weight:800!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html body #main h2 .eko-gw{background-image:linear-gradient(96.24deg,#F50002 1.06%,#FD6310 33.64%,#B49D73 55.91%,#6BCE7F 83.77%,#6AC6CD 99.99%)!important}
+html body #main h2.eko-gw-lt .eko-gw{background-image:linear-gradient(96deg,#FFF0A3 0%,#FFD84D 45%,#FFB300 100%)!important}
+html body #main h2.eko-gw-wm .eko-gw{background-image:linear-gradient(96deg,#D0001A 0%,#8E0B3C 55%,#3B0B3F 100%)!important}
+/* colours chosen per section so the word stands out on that section's background */
+html body #main .hl52 h2 .eko-gw{background-image:linear-gradient(96deg,#E8000F 0%,#D2420E 45%,#0D6A70 100%)!important}
+html body #main .f-cal h2 .eko-gw{background-image:linear-gradient(96deg,#F50002 0%,#FD6310 45%,#1F8A5B 100%)!important}
+html body #main .v85-erg h2 .eko-gw{background-image:linear-gradient(96deg,#7E0A10 0%,#3B0A0C 100%)!important}
+html body #main .f-conv h2 .eko-gw{background-image:linear-gradient(96deg,#D0001A 0%,#8E0B3C 55%,#3B0B3F 100%)!important}
+html body #main .f-games h2 .eko-gw,html body #main .f-brands h2 .eko-gw{background-image:linear-gradient(96deg,#FFF0A3 0%,#FFD84D 45%,#FFB300 100%)!important}
+
+html body .nhk7 .eko-wc-wrap{display:block}
+html body .eko-wc{display:grid;grid-template-columns:minmax(0,35%) 1fr;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px -28px rgba(60,20,10,.28),0 2px 8px rgba(0,0,0,.04);height:100%;min-height:100%}
+html body .eko-wc-im{margin:0;background:#E9E8E6;position:relative;min-height:320px}
+html body .eko-wc-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html body .eko-wc-b{padding:clamp(26px,3vw,46px) clamp(24px,3vw,48px);display:flex;flex-direction:column;justify-content:center}
+html body .eko-wc-k{align-self:flex-start;background:#F50002;color:#fff;border-radius:999px;padding:7px 16px;font:700 12px/1 var(--fh,inherit);letter-spacing:.18em;text-transform:uppercase}
+html body .eko-wc-b h3{margin:18px 0 12px;font:700 clamp(1.3rem,1.7vw,1.75rem)/1.2 var(--fh,inherit);color:#16120F;letter-spacing:-.01em}
+html body .eko-wc-b p{margin:0;font:500 clamp(.98rem,1.08vw,1.08rem)/1.75 var(--fh,inherit);color:#3A3330}
+html body .eko-wc-hl{color:#F50002;font-weight:800;letter-spacing:.03em}
+html body .eko-wc-b footer{margin-top:22px;padding-top:18px;border-top:1px solid #ECE6E1;font:500 1rem/1.4 var(--fh,inherit);color:#6E6862}
+html body .eko-wc-b footer b{color:#3A3330;font-weight:700}
+@media (max-width:760px){
+ html body .eko-wc{grid-template-columns:1fr}
+ html body .eko-wc-im{min-height:0;aspect-ratio:4/3.4}
+}

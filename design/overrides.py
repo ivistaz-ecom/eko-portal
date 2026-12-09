@@ -169,8 +169,12 @@ const QUIZ_WEEK = Math.floor((Date.now() / 864e5 + 3) / 7); window.EKO_QUIZ_WEEK
 const QUIZ = (() => { const n = QUIZ_BANK.length, sets = Math.floor(n / 3), k = (QUIZ_WEEK % sets) * 3; return QUIZ_BANK.slice(k, k + 3).map((x, j) => { const r = (QUIZ_WEEK + j + k) % x.opts.length; const opts = x.opts.slice(r).concat(x.opts.slice(0, r)); return { q: x.q, opts, ans: (x.ans - r + opts.length) % opts.length, why: x.why }; }); })();"""
 
 # Page banners (data/banners.json). v86 owns the banner photo on every page (no flicker).
-BANNERS = {k: [v["image"], v["position"], v["wash"]] for k, v in data("banners").items()}
-BANNERS_JS = "".join(f"PIC[{_json.dumps(k)}] = {_json.dumps(v)}; " for k, v in BANNERS.items()) + r"""window.__bn86 = PIC;
+_BN = data("banners")
+BANNERS = _BN["pages"]
+HOME_SLIDES = _BN["homeSlides"]
+BANNERS_JS = ("const BN_MQ = matchMedia('(max-width: 760px)'); const bnPic = (d, dp, m, mp, w) => ({ get 0() { return BN_MQ.matches && m ? m : d; }, get 1() { return BN_MQ.matches && m ? (mp || dp) : dp; }, 2: w }); "
+    + "".join(f"PIC[{_json.dumps(k)}] = bnPic({_json.dumps(v['image'])}, {_json.dumps(v['position'])}, {_json.dumps(v.get('mobile'))}, {_json.dumps(v.get('mobilePosition'))}, {_json.dumps(v['wash'])}); " for k, v in BANNERS.items())
+    + "BN_MQ.addEventListener && BN_MQ.addEventListener('change', () => { try { banner86(); } catch (e) { /* ignore */ } }); ") + r"""window.__bn86 = PIC;
   // Draw each page's own banner photo in the first HTML (no old photo first, then a swap),
   // and fetch them all early so moving between pages shows the photo straight away.
   if (typeof pageHero === 'function' && !pageHero.__eko) {
@@ -747,4 +751,57 @@ html body .eko-hol-chk b{color:#16120F;font-weight:600}
 """
 CSS += """
 html body .eko-gw-wm .eko-gw{background:linear-gradient(96.24deg,#F50002 1.06%,#FD6310 60%,#E5400B 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+"""
+
+
+# Home carousel (data/banners.json › homeSlides): phone images up to 760px wide
+_HS = _json.dumps([[x["image"], f"HCC banner {i + 1} of {len(HOME_SLIDES)}", x["position"], x.get("mobile"), x.get("mobilePosition")] for i, x in enumerate(HOME_SLIDES)])
+JS += [
+    ("home carousel: HCC banners", "27-app.js", r"const HS_SLIDES = \[1, 3, 4, 5\]\.map\([^\n]*\n",
+     lambda m: "const HS_SLIDES = ((s) => matchMedia('(max-width: 760px)').matches ? s.map((x) => [x[3] || x[0], x[1], x[4] || x[2]]) : s)(" + _HS + ");\n", 1),
+]
+
+# Gradient end words: heavier, and stronger than headings that force their own text colour
+CSS += """
+html body #main h2 .eko-gw,html body main h2 .eko-gw{font-weight:800!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html body #main h2 .eko-gw{background-image:linear-gradient(96.24deg,#F50002 1.06%,#FD6310 33.64%,#B49D73 55.91%,#6BCE7F 83.77%,#6AC6CD 99.99%)!important}
+html body #main h2.eko-gw-lt .eko-gw{background-image:linear-gradient(96deg,#FFF0A3 0%,#FFD84D 45%,#FFB300 100%)!important}
+html body #main h2.eko-gw-wm .eko-gw{background-image:linear-gradient(96deg,#D0001A 0%,#8E0B3C 55%,#3B0B3F 100%)!important}
+/* colours chosen per section so the word stands out on that section's background */
+html body #main .hl52 h2 .eko-gw{background-image:linear-gradient(96deg,#E8000F 0%,#D2420E 45%,#0D6A70 100%)!important}
+html body #main .f-cal h2 .eko-gw{background-image:linear-gradient(96deg,#F50002 0%,#FD6310 45%,#1F8A5B 100%)!important}
+html body #main .v85-erg h2 .eko-gw{background-image:linear-gradient(96deg,#7E0A10 0%,#3B0A0C 100%)!important}
+html body #main .f-conv h2 .eko-gw{background-image:linear-gradient(96deg,#D0001A 0%,#8E0B3C 55%,#3B0B3F 100%)!important}
+html body #main .f-games h2 .eko-gw,html body #main .f-brands h2 .eko-gw{background-image:linear-gradient(96deg,#FFF0A3 0%,#FFD84D 45%,#FFB300 100%)!important}
+"""
+
+# Home › Employee Tool Kit: the left side is the CEO's welcome card (data/welcome-card.json)
+import html as _html
+_WC = data("welcome-card")
+_wc_msg = _html.escape(_WC["message"]).replace(_html.escape(_WC["highlight"]), f'<b class="eko-wc-hl">{_html.escape(_WC["highlight"])}</b>')
+WELCOME_CARD = (f'<div class="nhk7-pl eko-wc-wrap"><article class="eko-wc"><figure class="eko-wc-im"><img src="{_WC["image"]}" alt="{_html.escape(_WC["imageAlt"])}" style="object-position:{_WC["imagePosition"]}" loading="lazy"></figure>'
+    f'<div class="eko-wc-b"><span class="eko-wc-k">{_html.escape(_WC["label"])}</span><h3>{_html.escape(_WC["title"])}</h3><p>{_wc_msg}</p>'
+    f'<footer>— <b>{_html.escape(_WC["name"])}</b>, {_html.escape(_WC["role"])}</footer></div></article></div>').replace("`", "\\`").replace("${", "\\${")
+JS += [
+    ("tool kit: welcome card on the left", "27-app.js", r'<div class="nhk7-pl">\n.*?\n        </div>\n(        <div class="nhk7-sh">)',
+     lambda m: WELCOME_CARD + "\n" + m.group(1), 1),
+    ("tool kit: no video-progress ring", "27-app.js", "LIT:${head('Employee Tool Kit', 'Everything from your induction', `<div class=\"nhk7-prog\">${ring}<span><b>Your induction</b>${K7.seen.length} of ${n} videos watched</span></div>`)}",
+     "${head('Employee Tool Kit', 'Everything from your induction', '')}", 1),
+]
+CSS += """
+html body .nhk7 .eko-wc-wrap{display:block}
+html body .eko-wc{display:grid;grid-template-columns:minmax(0,35%) 1fr;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px -28px rgba(60,20,10,.28),0 2px 8px rgba(0,0,0,.04);height:100%;min-height:100%}
+html body .eko-wc-im{margin:0;background:#E9E8E6;position:relative;min-height:320px}
+html body .eko-wc-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html body .eko-wc-b{padding:clamp(26px,3vw,46px) clamp(24px,3vw,48px);display:flex;flex-direction:column;justify-content:center}
+html body .eko-wc-k{align-self:flex-start;background:#F50002;color:#fff;border-radius:999px;padding:7px 16px;font:700 12px/1 var(--fh,inherit);letter-spacing:.18em;text-transform:uppercase}
+html body .eko-wc-b h3{margin:18px 0 12px;font:700 clamp(1.3rem,1.7vw,1.75rem)/1.2 var(--fh,inherit);color:#16120F;letter-spacing:-.01em}
+html body .eko-wc-b p{margin:0;font:500 clamp(.98rem,1.08vw,1.08rem)/1.75 var(--fh,inherit);color:#3A3330}
+html body .eko-wc-hl{color:#F50002;font-weight:800;letter-spacing:.03em}
+html body .eko-wc-b footer{margin-top:22px;padding-top:18px;border-top:1px solid #ECE6E1;font:500 1rem/1.4 var(--fh,inherit);color:#6E6862}
+html body .eko-wc-b footer b{color:#3A3330;font-weight:700}
+@media (max-width:760px){
+ html body .eko-wc{grid-template-columns:1fr}
+ html body .eko-wc-im{min-height:0;aspect-ratio:4/3.4}
+}
 """

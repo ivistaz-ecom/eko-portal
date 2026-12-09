@@ -658,7 +658,7 @@
 
 
   /* ---- section headings: the last word in the brand gradient ---- */
-  var GW_SKIP = '.bn,.ld-tx,.ld,.modal,.side,.eko-pop,.pop,[class*="hero"],.login,footer';
+  var GW_SKIP = '.bn,.lf48,.ld-tx,.ld,.modal,.side,.eko-pop,.pop,[class*="hero"],.login,footer';
   function bgTone(el) {
     for (var e = el; e && e !== document.body; e = e.parentElement) {
       var cs = getComputedStyle(e), c = cs.backgroundColor, im = cs.backgroundImage, m = null, hex = false;
@@ -683,10 +683,10 @@
       if (!last) continue;
       var m = /(\S+)(\s*)$/.exec(last.data); if (!m) continue;
       var par = last.parentElement;
-      if (par !== h && par.children.length === 0 && par.textContent.trim() === m[1]) par.classList.add('eko-gw');
+      if (par !== h && par.children.length === 0 && par.textContent.trim() === m[1]) { par.classList.add('eko-gw'); par.style.setProperty('font-weight', '800', 'important'); }
       else {
         var word = last.splitText(m.index); if (m[2]) word.splitText(m[1].length);
-        var sp = document.createElement('span'); sp.className = 'eko-gw'; word.parentNode.insertBefore(sp, word); sp.appendChild(word);
+        var sp = document.createElement('span'); sp.className = 'eko-gw'; sp.style.setProperty('font-weight', '800', 'important'); word.parentNode.insertBefore(sp, word); sp.appendChild(word);
       }
       var tone = bgTone(h); h.classList.toggle('eko-gw-lt', tone === 'red'); h.classList.toggle('eko-gw-wm', tone === 'cool');
     }

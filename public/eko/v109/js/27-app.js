@@ -538,7 +538,7 @@
       <div class="nhqm-v" data-nh-qmv><div class="nhqm-t">${one}<span class="nhqm-d">${two}</span></div></div></nav>`;
   }
   /* v47 hero: full-width photo slider, a quieter greeting, and the featured videos rolling in a small box at the top right */
-  const HS_SLIDES = [1, 3, 4, 5].map((n, i) => [(window.HERO72 || {})[n] || `https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/hcc-${n}.png`, `HCC banner ${i + 1} of 4`, '72% center']);
+  const HS_SLIDES = ((s) => matchMedia('(max-width: 760px)').matches ? s.map((x) => [x[3] || x[0], x[1], x[4] || x[2]]) : s)([["/eko/content/banners/home-1.webp", "HCC banner 1 of 4", "72% center", "/eko/content/banners/home-1-m.webp", "68% center"], ["/eko/content/banners/home-2.webp", "HCC banner 2 of 4", "72% center", "/eko/content/banners/home-2-m.webp", "70% center"], ["/eko/content/banners/home-3.webp", "HCC banner 3 of 4", "72% center", "/eko/content/banners/home-3-m.webp", "68% center"], ["/eko/content/banners/home-4.webp", "HCC banner 4 of 4", "62% center", "/eko/content/banners/home-4-m.webp", "56% center"]]);
   /* halftone ribbon of dots: biggest along the centre line, shrinking to nothing at the edges, red at the top to orange and gold lower down */
   function hsDots() {
     if (hsDots.c) return hsDots.c;
@@ -859,12 +859,9 @@
     const fv = KIT_VIDEOS[K7.v], n = KIT_VIDEOS.length, pct = Math.round(K7.seen.length / n * 100);
     const ring = `<span class="nhk7-ring" style="--p:${pct}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="v" cx="22" cy="22" r="19" pathLength="100"/></svg><b>${K7.seen.length}/${n}</b></span>`;
     return `<section class="nh-sec nhk7" id="nh-kit" aria-label="Employee Tool Kit"><div class="nh-in">
-      ${head('Employee Tool Kit', 'Everything from your induction', `<div class="nhk7-prog">${ring}<span><b>Your induction</b>${K7.seen.length} of ${n} videos watched</span></div>`)}
+      ${head('Employee Tool Kit', 'Everything from your induction', '')}
       <div class="nhk7-g">
-        <div class="nhk7-pl">
-          ${DRILL ? `<div class="nhk7-strip" role="tablist" aria-label="Induction videos"><button class="nav" data-nh-k7go="-1" aria-label="Previous video"><svg class="nh-ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="trk">${KIT_VIDEOS.map((x, i) => `<button role="tab" data-nh-k7ch="${i}" aria-selected="${i === K7.v}"><img src="${IM(x.img)}" alt="" style="object-position:${x.pos || 'center 25%'}"><span><small>0${i + 1} · ${x.d}</small>${esc(x.t)}</span><i class="pb" style="--w:${K7.seen.includes(i) ? 100 : 0}%"></i></button>`).join('')}</div><button class="nav" data-nh-k7go="1" aria-label="Next video"><svg class="nh-ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>` : ''}
-          <button class="nhk7-scr" data-act="modal" data-type="kvid" data-id="${K7.v}" aria-label="Play: ${esc(fv.t)}"><img src="${IM(fv.img)}" alt="${esc(fv.alt)}" style="object-position:${fv.pos || 'center 25%'}" data-nh-k7img><span class="nhk7-now">Now playing · 0${K7.v + 1} / 0${n}</span><span class="nhk7-play">${PLAY}</span><span class="nhk7-cap" data-nh-k7cap><b>${esc(fv.t)}</b>${fv.d} · From your induction call</span></button>
-        </div>
+        <div class="nhk7-pl eko-wc-wrap"><article class="eko-wc"><figure class="eko-wc-im"><img src="/eko/content/toolkit/ceo-welcome.webp" alt="Hemant Rupani, Chief Executive Officer, holding a can of Coca-Cola" style="object-position:center 22%" loading="lazy"></figure><div class="eko-wc-b"><span class="eko-wc-k">Welcome to HCC</span><h3>Welcome to the HCC family!</h3><p>You’re now part of a team that refreshes millions of lives every day. At HCC we are guided by our values—<b class="eko-wc-hl">OWN. GROW. WIN.</b>—this is a place where your curiosity is celebrated, mentors are ready to guide you, and your fresh ideas help shape our future. Dive into the Employee Toolkit to get started—we’re excited to grow and win together!</p><footer>— <b>Hemant Rupani</b>, Chief Executive Officer</footer></div></article></div>
         <div class="nhk7-sh">
           <div class="nhk7-tabs" role="tablist" aria-label="Induction files">${DRILL ? '' : `<button role="tab" data-nh-k7tab="videos" aria-selected="${K7.tab === 'videos'}">Induction videos <i>${KIT_VIDEOS.length}</i></button>`}<button role="tab" data-nh-k7tab="docs" aria-selected="${K7.tab === 'docs'}">Read and keep <i>${KIT_DOCS.length}</i></button><button role="tab" data-nh-k7tab="assets" aria-selected="${K7.tab === 'assets'}">Templates and guides <i>${KIT_ASSETS.length}</i></button></div>
           <div class="nhk7-files" data-nh-k7files>${kit7Files()}</div>
