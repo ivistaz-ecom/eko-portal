@@ -263,7 +263,21 @@ BANNERS = {
     "who": ["/eko/content/banners/who-we-are.webp", "right center", "narrow"],
     "leadOrg": ["/eko/content/banners/organisation-structure.webp", "right center", "narrow"],
 }
-BANNERS_JS = "".join(f"PIC[{_json.dumps(k)}] = {_json.dumps(v)}; " for k, v in BANNERS.items()) + "window.__bn86 = PIC;\n  function banner86() {"
+BANNERS_JS = "".join(f"PIC[{_json.dumps(k)}] = {_json.dumps(v)}; " for k, v in BANNERS.items()) + r"""window.__bn86 = PIC;
+  // Draw each page's own banner photo in the first HTML (no old photo first, then a swap),
+  // and fetch them all early so moving between pages shows the photo straight away.
+  if (typeof pageHero === 'function' && !pageHero.__eko) {
+    const basePH = pageHero;
+    pageHero = function () {
+      const html = basePH.apply(this, arguments); const c = PIC[route()];
+      if (!c || !c[0]) return html;
+      return html.replace(/(<figure class="bn-r"><img class="[^"]*") src="[^"]*"/, '$1 src="' + c[0] + '" style="object-position:' + c[1] + ' !important"');
+    };
+    pageHero.__eko = 1; window.pageHero = pageHero;
+  }
+  const preload = () => Object.keys(PIC).forEach((k) => { if (PIC[k][0]) { const i = new Image(); i.decoding = 'async'; i.src = PIC[k][0]; } });
+  if ('requestIdleCallback' in window) requestIdleCallback(preload, { timeout: 4000 }); else setTimeout(preload, 1500);
+  function banner86() {"""
 
 # Toolkit: Newsletters (Google Drive links)
 NEWSLETTERS = [
@@ -295,6 +309,7 @@ WHO_STORIES = ('<section class="eko-vs"><div class="ab76-in"><div class="eko-vs-
     + '</div></div></section>')
 
 JS = [
+    ("banners: v78 leaves pages v86 owns alone", "31-v78.js", "LIT:if (V7.team && /^(leadTeam|leadMsg|leadership)$/.test(r)) {", "if (V7.team && /^(leadTeam|leadMsg|leadership)$/.test(r) && !(window.__bn86 && window.__bn86[r] && window.__bn86[r][0])) {", 1),
     # CEO message of the month
     ("CEO message", "*", "LIT:Sample message. The monthly note from the CEO appears here, in two or three lines, with a link to the full message and a short video.",
      "Every bottle we ship starts with someone on this team. Let’s keep raising the bar, together.", 3),

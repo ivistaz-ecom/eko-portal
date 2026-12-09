@@ -117,6 +117,13 @@ export default function EkoApp({ me, css, scripts, body }: Props) {
     <>
       {/* React hoists this into <head>; the page waits for it, so there is no unstyled flash. */}
       <link rel="stylesheet" href={css} precedence="eko" />
+      {/* Straight after sign-in the welcome animation covers the page from the very first paint,
+          so Home never flashes before it. bridge.js takes it over and lifts it away at the end. */}
+      {me.welcome ? (
+        <div className="eko-pre" id="eko-pre-boot" role="dialog" aria-label="Welcome to eKO">
+          <iframe src="/eko/content/preloader/index.html" title="eKO: where HCC learns, connects and celebrates" tabIndex={-1} />
+        </div>
+      ) : null}
       <div className="eko-defs" dangerouslySetInnerHTML={{ __html: body }} />
       <noscript>eKO needs JavaScript turned on.</noscript>
     </>

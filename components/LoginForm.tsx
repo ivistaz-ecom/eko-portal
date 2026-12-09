@@ -49,7 +49,7 @@ const BAR = ['#F50002', '#E48040', '#F49900', '#D7B959', '#FD6310', '#6BCE7F', '
 export default function LoginForm(p: Props) {
   const domain = p.allowedDomains[0] ?? '';
   const [email, setEmail] = useState('');
-  const [remember, setRemember] = useState(false);
+  const [remember, setRemember] = useState(true);
   const [fieldErr, setFieldErr] = useState<string | null>(null);
   const [busy, setBusy] = useState<'' | 'sso' | 'email'>('');
   const emailRef = useRef<HTMLInputElement>(null);
@@ -79,8 +79,14 @@ export default function LoginForm(p: Props) {
     window.location.assign(`/api/auth/login?${q.toString()}`);
   }
 
-  function validate(v: string): string | null {
+  // Just the name is enough: "kanhu" becomes kanhu@<default domain> (the first allowed domain).
+  function full(v: string): string {
     const value = v.trim().toLowerCase();
+    return value && !value.includes('@') && domain ? `${value}@${domain}` : value;
+  }
+
+  function validate(v: string): string | null {
+    const value = full(v);
     if (!value) return 'Enter your official email address.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'That doesn’t look like an email address.';
     const d = value.split('@')[1];
@@ -96,7 +102,7 @@ export default function LoginForm(p: Props) {
     setFieldErr(err);
     if (err) { emailRef.current?.focus(); return; }
     setBusy('email');
-    go(email.trim().toLowerCase());
+    go(full(email));
   }
 
   return (
@@ -121,9 +127,9 @@ export default function LoginForm(p: Props) {
             <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
             <input
               ref={emailRef}
-              type="email"
+              type="text"
               inputMode="email"
-              placeholder="Email address"
+              placeholder={domain ? `Email address (name@${domain})` : 'Email address'}
               title={domain ? `Your official @${domain} email` : undefined}
               aria-label="Official email address"
               autoComplete="username"

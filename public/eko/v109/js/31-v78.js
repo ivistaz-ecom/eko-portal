@@ -354,7 +354,7 @@
   function decorate77() {
     if (V7.ceo) document.querySelectorAll('main.pg4 .lf48-por').forEach((p) => { if (p.dataset.v78) return; p.dataset.v78 = '1'; p.classList.add('v78-por'); p.innerHTML = `<img class="v78-ceo" src="${V7.ceo}" alt="Hemant Rupani, Chief Executive Officer">`; });
     const r = typeof S !== 'undefined' ? S.route : '';
-    if (V7.team && /^(leadTeam|leadMsg|leadership)$/.test(r)) { const i = document.querySelector('main.pg4 .bn-r img'); if (i && i.getAttribute('src') !== V7.team) { i.setAttribute('src', V7.team); i.setAttribute('alt', 'Colleagues working together in a lounge'); } }
+    if (V7.team && /^(leadTeam|leadMsg|leadership)$/.test(r) && !(window.__bn86 && window.__bn86[r] && window.__bn86[r][0])) { const i = document.querySelector('main.pg4 .bn-r img'); if (i && i.getAttribute('src') !== V7.team) { i.setAttribute('src', V7.team); i.setAttribute('alt', 'Colleagues working together in a lounge'); } }
     const swap = (span, src, alt, cls) => { if (!span || !src || span.dataset.v77) return; span.dataset.v77 = '1'; span.classList.add(cls); const t0 = span.textContent; span.innerHTML = `<img src="${src}" alt="${H(alt)}">`; const im0 = span.querySelector('img'); im0.onerror = () => { span.textContent = t0; span.classList.remove(cls); }; };
     document.querySelectorAll('main.pg4 .mcard').forEach((c) => { if (/Hemant Rupani/.test(c.textContent)) swap(c.querySelector('.avatar'), V7.ceo, 'Hemant Rupani', 'v77-mav'); });
     document.querySelectorAll('main.pg4 .fx-msg').forEach((c) => { const t = c.textContent; const L = /Avinash/.test(t) ? LEAD.find((x) => x.id === 'csco') : /Vinay/.test(t) ? LEAD.find((x) => x.id === 'cco') : null; if (L && L.src) swap(c.querySelector('.fx-by .avatar'), L.src, L.n, 'v77-fav'); });

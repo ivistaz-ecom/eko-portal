@@ -7,5 +7,5 @@ export const dynamic = 'force-dynamic';
 export default async function WelcomePage() {
   const me = await getCurrentUser();
   if (!me.ok) redirect(`/login?error=${me.code}`);
-  redirect('/home');
+  redirect('/home?welcome=1');
 }

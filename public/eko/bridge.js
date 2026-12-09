@@ -337,15 +337,19 @@
   // so its full-screen styles never touch the portal. It plays to "Celebrates" and the smile,
   // then lifts away; Skip (or Esc) ends it straight away.
   window.fizzTransition = fizzTransition = function (x, y, mid, done) {
-    var ov = document.createElement('div');
-    ov.className = 'eko-pre'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Welcome to eKO');
-    ov.innerHTML = '<iframe src="/eko/content/preloader/index.html" title="eKO: where HCC learns, connects and celebrates" tabindex="-1"></iframe>' +
-      '<div class="eko-pre-bar" aria-hidden="true"><span></span></div>' +
-      '<button class="eko-pre-skip" type="button">Skip <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>';
-    document.body.appendChild(ov);
+    var boot = document.getElementById('eko-pre-boot');   // already on screen since the first paint
+    var ov = boot || document.createElement('div');
+    if (!boot) {
+      ov.className = 'eko-pre'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Welcome to eKO');
+      ov.innerHTML = '<iframe src="/eko/content/preloader/index.html" title="eKO: where HCC learns, connects and celebrates" tabindex="-1"></iframe>';
+    }
+    ov.removeAttribute('id');
+    ov.insertAdjacentHTML('beforeend', '<div class="eko-pre-bar" aria-hidden="true"><span></span></div>' +
+      '<button class="eko-pre-skip" type="button">Skip <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>');
+    if (!boot) document.body.appendChild(ov);
     var prevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
     var HOLD = 9600, ended = false, tm, safety;
-    ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out', fill: 'forwards' });
+    if (!boot) ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out', fill: 'forwards' });
     ov.querySelector('.eko-pre-bar span').animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: HOLD, fill: 'both' });
     setTimeout(function () { try { mid && mid(); } catch (e) { /* ignore */ } }, 400);
     function onMsg(e) { if (e.origin === location.origin && e.data && e.data.eko === 'preloader:done') end(); }
@@ -418,6 +422,8 @@
       if (realOnb) { onbMaybe = realOnb; setTimeout(function () { onbMaybe(true); }, 400); }
     });
   }
+  // No animation (reduced motion) or not a fresh sign-in: drop the cover the server drew.
+  var bootLeft = document.getElementById('eko-pre-boot'); if (bootLeft) bootLeft.remove();
   /* ---------- downloads: every file button downloads a real file (no copy buttons) ---------- */
   var DLX = null;
   fetch('/eko/content/downloads/index.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
