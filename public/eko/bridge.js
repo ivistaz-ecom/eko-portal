@@ -683,10 +683,10 @@
       if (!last) continue;
       var m = /(\S+)(\s*)$/.exec(last.data); if (!m) continue;
       var par = last.parentElement;
-      if (par !== h && par.children.length === 0 && par.textContent.trim() === m[1]) { par.classList.add('eko-gw'); par.style.setProperty('font-weight', '800', 'important'); }
+      if (par !== h && par.children.length === 0 && par.textContent.trim() === m[1]) { par.classList.add('eko-gw'); par.style.setProperty('font-weight', '700', 'important'); }
       else {
         var word = last.splitText(m.index); if (m[2]) word.splitText(m[1].length);
-        var sp = document.createElement('span'); sp.className = 'eko-gw'; sp.style.setProperty('font-weight', '800', 'important'); word.parentNode.insertBefore(sp, word); sp.appendChild(word);
+        var sp = document.createElement('span'); sp.className = 'eko-gw'; sp.style.setProperty('font-weight', '700', 'important'); word.parentNode.insertBefore(sp, word); sp.appendChild(word);
       }
       var tone = bgTone(h); h.classList.toggle('eko-gw-lt', tone === 'red'); h.classList.toggle('eko-gw-wm', tone === 'cool');
     }
@@ -715,6 +715,16 @@
   function armTop() { if (/[?&]s=/.test(location.search) || location.hash.length > 1 && !/^#\//.test(location.hash)) return; topGuard = performance.now() + 3000; userMoved = false; }
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { window.addEventListener(t, function () { userMoved = true; }, { capture: true, passive: true }); });
   window.addEventListener('hashchange', function () { armTop(); });
+  // input inside an embedded page (the Journey of Happiness frame) counts as the person moving too
+  function hookFrames() {
+    document.querySelectorAll('iframe').forEach(function (f) {
+      if (f.__ekoHooked) return;
+      var hook = function () { try { var w = f.contentWindow; if (!w || w.__ekoHooked) return; w.__ekoHooked = 1; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { w.addEventListener(t, function () { userMoved = true; }, { capture: true, passive: true }); }); } catch (e) { /* other origin */ } };
+      f.__ekoHooked = 1; f.addEventListener('load', hook); hook();
+    });
+  }
+  new MutationObserver(function () { hookFrames(); }).observe(document.body, { childList: true, subtree: true });
+  hookFrames();
   window.addEventListener('scroll', function () {
     if (!topGuard || userMoved || performance.now() > topGuard || scrollY < 2) return;
     window.scrollTo({ top: 0, behavior: 'instant' });

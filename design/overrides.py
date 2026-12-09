@@ -805,3 +805,22 @@ html body .eko-wc-b footer b{color:#3A3330;font-weight:700}
  html body .eko-wc-im{min-height:0;aspect-ratio:4/3.4}
 }
 """
+
+# Journey of Happiness: the play button drives the journey faster (was max(220px, 36% of the screen) a second)
+import base64 as _b64
+def _jy_fast(m):
+    t = _b64.b64decode(m.group(1)).decode("utf-8")
+    old = "acc+=Math.max(220, innerHeight*0.36)*(innerWidth<=760?2.6:1)*dt;"
+    assert old in t, "journey autoplay pace not found"
+    t = t.replace(old, "acc+=Math.max(500, innerHeight*0.8)*(innerWidth<=760?2.6:1)*dt;")
+    return 'jy:"' + _b64.b64encode(t.encode("utf-8")).decode("ascii") + '"'
+JS += [("journey: faster play", "47-v94-assets.js", r'jy:"([A-Za-z0-9+/=]{5000,})"', _jy_fast, 1)]
+
+# Heading end words: colours and weight as HCC set them in the browser
+CSS += """
+html body #main h2 .eko-gw{font-weight:700!important}
+html body #main .hl52 h2 .eko-gw{background-image:linear-gradient(96deg,#E8000F 0%,#D2420E 45%)!important}
+html body #main .v85-erg h2 .eko-gw{background-image:linear-gradient(96deg,#FFFFFF 0%,#FFFFFF 100%)!important}
+html body #main .f-conv h2 .eko-gw,html body #main h2.eko-gw-wm .eko-gw{background-image:linear-gradient(274deg,#FD6310 0%,#F50002 100%)!important}
+html body #main .f-games h2 .eko-gw,html body #main .f-brands h2 .eko-gw,html body #main h2.eko-gw-lt .eko-gw{background-image:linear-gradient(270deg,#6BCE7F 0%,#6AC6CD 99.99%)!important}
+"""
