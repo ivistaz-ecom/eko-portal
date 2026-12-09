@@ -1,0 +1,30 @@
+{
+  "_about": "Home > Top Five. 'article' is an id in design/content/articles.json (headline and full story); the picture is design/content/top-news-0N.webp in this order.",
+  "items": [
+    {
+      "article": "news-1",
+      "tab": "From our leaders",
+      "description": "For this edition of OWN. GROW. WIN., we asked HCC leaders who their role models were growing up, and why."
+    },
+    {
+      "article": "news-2",
+      "tab": "Beyond the Desk",
+      "description": "Meet Prashant Kumar, National Manager – Strategy, whose journey back to sport is one of patience, determination and an ambition he never gave up on."
+    },
+    {
+      "article": "news-3",
+      "tab": "NextGen Quorum",
+      "description": "Following the footsteps of her heroes to new heights: meet Ansu Varghese, Team Lead, Quality Assurance at HCCB Greenfield."
+    },
+    {
+      "article": "news-4",
+      "tab": "Beyond the Desk",
+      "description": "Meet Bhawani Shankar Sharma, a committed runner, long-distance cyclist and finance professional for whom discipline extends far beyond the workplace."
+    },
+    {
+      "article": "news-5",
+      "tab": "Beyond the Desk",
+      "description": "Sukrutha Gowda, our Quality Executive in Chittoor, recently had the honour of representing India in indoor hockey."
+    }
+  ]
+}

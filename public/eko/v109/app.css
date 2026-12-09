@@ -8468,6 +8468,31 @@ html body .eko-vscroll .eko-vbh{translate:0 calc(var(--pp,0) * 36px)}
 @media (max-width:900px),(max-height:620px){html body .eko-vscroll{height:auto}html body .eko-vpin{position:static}html body .eko-vprog{display:none}}
 @media (prefers-reduced-motion:reduce){html body .eko-vscroll .eko-vnum,html body .eko-vscroll .eko-vhead,html body .eko-vscroll .eko-vbh{translate:none}}
 
+
+/* Top Five: room to stay on the 5th story */
+html body .nhn-deck:not(.nhn107){height:calc(var(--n) * 85vh + 120vh)}
+
+/* Induction player with a single video */
+html[data-kit1] .nhk7-strip,html[data-kit1] .nhk7-now,html[data-kit1] .nhk7-prog,html[data-kit1] [data-nh-k7tab="videos"]{display:none!important}
+
+/* Who we are: every section is a sheet with a curved top that slides over the one before
+   (like Our vision), coloured from the homepage palette so each part reads on its own. */
+html[data-r94="who"] main.pg4>section:not(.bn):not(.wh76-vis){position:relative!important;z-index:1!important;isolation:isolate;margin:-40px 0 0!important;padding-top:clamp(84px,7.5vw,116px)!important;padding-bottom:clamp(92px,8vw,124px)!important;background:transparent!important;box-shadow:none!important;clip-path:none!important;border-radius:0!important}
+html[data-r94="who"] main.pg4>section:not(.bn):not(.wh76-vis)::before{content:""!important;display:block!important;position:absolute!important;z-index:-1!important;top:0!important;bottom:0!important;left:calc(50% - 50vw)!important;right:calc(50% - 50vw)!important;background:var(--who-bg,#fff)!important;border-radius:40px 40px 0 0!important;box-shadow:0 -18px 30px -24px rgba(0,0,0,.28)!important;pointer-events:none!important;opacity:1!important;transform:none!important}
+html[data-r94="who"] main.pg4>section.eko-why{--who-bg:#0d0b0a}
+html[data-r94="who"] main.pg4>section.eko-vvb{--who-bg:#FFF3DD}
+html[data-r94="who"] main.pg4>section.wh76-val{--who-bg:#FFFCF6}
+html[data-r94="who"] main.pg4>section.wh76-vb{--who-bg:#F1F1F3}
+html[data-r94="who"] main.pg4>section.eko-vs{--who-bg:#E2F7F7}
+html[data-r94="who"] main.pg4>section.wh76-cta,html[data-r94="who"] main.pg4>section:last-of-type:not(.eko-vs){--who-bg:#FFFFFF}
+html[data-r94="who"] main.pg4>section.eko-why .eko-why-g{margin-top:0}
+html[data-r94="who"] .eko-vvb h2{margin-bottom:clamp(28px,3.4vw,48px)!important}
+html[data-r94="who"] .eko-vvb-line{margin-top:clamp(28px,3vw,44px)}
+/* Three words we live by: steady gap between the intro and Own / Grow / Win */
+html[data-r94="who"] .wh76-val .v85-vsub{margin:10px 0 0!important}
+html[data-r94="who"] .wh76-val .eko-vscroll{margin-top:clamp(28px,3vw,44px)!important}
+html[data-r94="who"] .eko-vpin .v86-pick{margin:0 0 18px!important;padding-top:6px}
+
 /* Toolkit players (Home + Toolkit page): the v109 black card, with the picture fading into it */
 html body .nh .nhk7-scr{background:#16120F}
 html body .nh .nhk7-scr img{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.55) 74%,transparent 100%)}

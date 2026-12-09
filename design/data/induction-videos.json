@@ -1,0 +1,12 @@
+{
+  "_about": "Employee Tool Kit induction player (Home and Toolkit). Add more entries to show the chapter strip again. 'image' is a design picture name.",
+  "items": [
+    {
+      "title": "Welcome to HCC, from our CEO",
+      "duration": "4:12",
+      "image": "ceo",
+      "alt": "Portrait of the HCC CEO",
+      "position": "center 12%"
+    }
+  ]
+}

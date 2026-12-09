@@ -1,0 +1,13 @@
+{
+  "_about": "Page banners HCC supplied: design route -> image, focus point, colour wash (narrow or wide).",
+  "who": {
+    "image": "/eko/content/banners/who-we-are.webp",
+    "position": "right center",
+    "wash": "narrow"
+  },
+  "leadOrg": {
+    "image": "/eko/content/banners/organisation-structure.webp",
+    "position": "right center",
+    "wash": "narrow"
+  }
+}

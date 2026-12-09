@@ -1,0 +1,41 @@
+{
+  "_about": "Toolkit > Newsletters. Thumbnail = design/content/newsletters/<name>.webp",
+  "items": [
+    {
+      "label": "Quality Chronicles · Issue 2",
+      "title": "How Goblej cut consumer complaints by more than 70%",
+      "thumbnail": "quality-chronicles-goblej",
+      "link": "https://drive.google.com/file/d/1fQTkqpf8Aei_C2GQrawpUhsUNCkWNpm0/view"
+    },
+    {
+      "label": "She Thrives · Newsletter 2026",
+      "title": "Women in Supply Chain: cover story, frontline stories and women leads",
+      "thumbnail": "she-thrives-2026",
+      "link": "https://drive.google.com/file/d/14FxGXMPXW1KZwZiY1-QLmVBNYpnhX9n1/view"
+    },
+    {
+      "label": "She Thrives · Q2 2026",
+      "title": "Quarterly edition celebrating women across our integrated supply chain",
+      "thumbnail": "she-thrives-q2",
+      "link": "https://drive.google.com/file/d/1ANeRdqqx64-ggQ_FjZg8QBVGei4pnmGo/view"
+    },
+    {
+      "label": "She Thrives · Warehouse Champion",
+      "title": "Women in Supply Chain: on the warehouse floor",
+      "thumbnail": "she-thrives-warehouse-champion",
+      "link": "https://drive.google.com/file/d/1AspZg3nuB9dm8cdLCNKtt1lmdTaByLft/view"
+    },
+    {
+      "label": "Quality Chronicles · Issue 3",
+      "title": "How Avinya improved pulp quality and consistency in Minute Maid Pulpy Orange",
+      "thumbnail": "quality-chronicles-pulpy-orange",
+      "link": "https://drive.google.com/file/d/1_Fjbvd7GylXYnsdlFvBe-1Em3wreorvN/view"
+    },
+    {
+      "label": "Quality Chronicles",
+      "title": "How Vijayawada fixed the closure mold issue",
+      "thumbnail": "quality-chronicles-closure-mold",
+      "link": "https://drive.google.com/file/d/1M42L8tLfLlnkDJfy9FDPE9Q7P7k5-sbv/view"
+    }
+  ]
+}

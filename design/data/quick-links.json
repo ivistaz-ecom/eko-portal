@@ -1,0 +1,56 @@
+{
+  "_about": "Quick links. 'link' is a name from links.json; 'soon' shows Coming soon; 'page' opens a portal page.",
+  "hrdesk": {
+    "title": "HR Helpdesk",
+    "icon": "chat",
+    "colour": "b-red",
+    "soon": true
+  },
+  "it": {
+    "title": "IT Support",
+    "icon": "monitor",
+    "colour": "b-blue",
+    "soon": true
+  },
+  "leave": {
+    "title": "Attendance",
+    "icon": "calendar",
+    "colour": "b-yellow",
+    "subtitle": "Beeforce",
+    "link": "beeforce"
+  },
+  "pay": {
+    "title": "Payroll",
+    "icon": "card",
+    "colour": "b-green",
+    "subtitle": "Dayforce",
+    "link": "dayforce"
+  },
+  "dir": {
+    "title": "Directory",
+    "icon": "user",
+    "colour": "b-teal",
+    "soon": true
+  },
+  "docs": {
+    "title": "HR policies",
+    "icon": "doc",
+    "colour": "b-soft",
+    "subtitle": "SharePoint",
+    "link": "hrpolicies",
+    "message": "Opening HR policies"
+  },
+  "learn": {
+    "title": "Learning",
+    "icon": "cap",
+    "colour": "b-orange",
+    "soon": true
+  },
+  "events": {
+    "title": "Events",
+    "icon": "calendar",
+    "colour": "b-blue",
+    "subtitle": "Upcoming calendar items",
+    "page": "/calendar"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "_about": "Home > On the Shelves & Screens. Thumbnail = design/content/films/<name>.webp",
+  "items": [
+    {
+      "title": "Mysuru 2026 Finale",
+      "label": "HCC film",
+      "video": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/home/MYSURU%202026%20Finale.mp4",
+      "thumbnail": "mysuru-2026-finale"
+    },
+    {
+      "title": "Project SHINE",
+      "label": "HCC film",
+      "video": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/home/Project%20SHINE.mp4",
+      "thumbnail": "project-shine"
+    },
+    {
+      "title": "Velankanni",
+      "label": "HCC film",
+      "video": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/home/Velankanni.mp4",
+      "thumbnail": "velankanni"
+    }
+  ]
+}

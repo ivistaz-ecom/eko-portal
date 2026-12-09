@@ -1,0 +1,66 @@
+{
+  "_about": "Who we are > Values in action. Each video is videoBase + file.",
+  "videoBase": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/values/",
+  "stories": [
+    {
+      "name": "Avinash",
+      "file": "HCCB_Avinash_Leaders%20Story.mp4",
+      "label": "Leader’s story"
+    },
+    {
+      "name": "Bratin",
+      "file": "HCCB_Bratin_Story_v1.mp4",
+      "label": "Values story"
+    },
+    {
+      "name": "Girish",
+      "file": "HCCB_Girish_Story.mp4",
+      "label": "Values story"
+    },
+    {
+      "name": "Harsh",
+      "file": "HCCB_Harsh_Story_v1.mp4",
+      "label": "Values story"
+    },
+    {
+      "name": "Hemant",
+      "file": "HCCB_Hemant_Story_v1.mp4",
+      "label": "Values story"
+    },
+    {
+      "name": "Himanshu",
+      "file": "HCCB_Himanshu_Story_v1.mp4",
+      "label": "Values story"
+    },
+    {
+      "name": "Pooja",
+      "file": "HCCB_Pooja_Story_v1.mp4",
+      "label": "Values story"
+    },
+    {
+      "name": "Ritesh",
+      "file": "HCCB_Ritesh_Story_v1.mp4",
+      "label": "Values story"
+    },
+    {
+      "name": "Shalini",
+      "file": "HCCB_Shalini_Story_v1.mp4",
+      "label": "Values story"
+    },
+    {
+      "name": "Sunaina",
+      "file": "HCCB_Sunaina_Story_v1.mp4",
+      "label": "Values story"
+    },
+    {
+      "name": "Vinay",
+      "file": "HCCB_Vinay_Story_v1.mp4",
+      "label": "Values story"
+    },
+    {
+      "name": "Yogi",
+      "file": "HCCB_Yogi_Story_v1.mp4",
+      "label": "Values story"
+    }
+  ]
+}

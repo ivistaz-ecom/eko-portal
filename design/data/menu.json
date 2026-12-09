@@ -1,0 +1,178 @@
+{
+  "_about": "Side menu groups. 'link' is a name from links.json; 'soon' shows a Coming soon tag; 'popup' opens a portal popup.",
+  "items": [
+    {
+      "id": "hr",
+      "label": "HR",
+      "icon": "users",
+      "colour": "b-red",
+      "items": [
+        {
+          "title": "HR policies",
+          "icon": "doc",
+          "link": "hrpolicies"
+        },
+        {
+          "title": "HR portal (Aprajitha)",
+          "icon": "link",
+          "link": "aprajitha"
+        },
+        {
+          "title": "SuccessFactors",
+          "icon": "target",
+          "link": "successfactors"
+        },
+        {
+          "title": "Payroll (Dayforce)",
+          "icon": "rupee",
+          "link": "dayforce"
+        },
+        {
+          "title": "Payroll ESS (HGS)",
+          "icon": "rupee",
+          "link": "hgs"
+        },
+        {
+          "title": "Attendance (Beeforce)",
+          "icon": "calendar",
+          "link": "beeforce"
+        },
+        {
+          "title": "Visitor management",
+          "icon": "userplus",
+          "link": "visitor"
+        },
+        {
+          "title": "Celebrating You points (Tallect)",
+          "icon": "award",
+          "link": "tallect"
+        },
+        {
+          "title": "Employee wellness (Zyla)",
+          "icon": "heart",
+          "link": "zyla"
+        },
+        {
+          "title": "Internal job openings",
+          "icon": "briefcase",
+          "soon": true
+        },
+        {
+          "title": "Employee referral",
+          "icon": "users",
+          "soon": true
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "label": "Finance, procurement and compliance",
+      "icon": "wallet",
+      "colour": "b-green",
+      "items": [
+        {
+          "title": "Finance corner",
+          "icon": "rupee",
+          "soon": true
+        },
+        {
+          "title": "Procurement",
+          "icon": "cart",
+          "soon": true
+        },
+        {
+          "title": "Compliance policies",
+          "icon": "shield",
+          "soon": true
+        }
+      ]
+    },
+    {
+      "id": "conv",
+      "label": "Conveyance and utilities",
+      "icon": "card",
+      "colour": "b-orange",
+      "items": [
+        {
+          "title": "Conveyance",
+          "icon": "card",
+          "soon": true
+        },
+        {
+          "title": "Utilities",
+          "icon": "key",
+          "soon": true
+        }
+      ]
+    },
+    {
+      "id": "learn",
+      "label": "Learning and external sites",
+      "icon": "cap",
+      "colour": "b-yellow",
+      "items": [
+        {
+          "title": "Know your HCCB acronyms",
+          "icon": "book",
+          "link": "acronyms"
+        },
+        {
+          "title": "Learning and development site",
+          "icon": "cap",
+          "soon": true
+        },
+        {
+          "title": "Work That Matters",
+          "icon": "target",
+          "soon": true
+        }
+      ]
+    },
+    {
+      "id": "comm",
+      "label": "Community",
+      "icon": "chat",
+      "colour": "b-teal",
+      "items": [
+        {
+          "title": "Employee resource groups (Viva Engage)",
+          "icon": "chat",
+          "soon": true
+        }
+      ]
+    },
+    {
+      "id": "sup",
+      "label": "Support",
+      "icon": "chat",
+      "colour": "b-red",
+      "items": [
+        {
+          "title": "KO Chat",
+          "icon": "chat",
+          "link": "kochat"
+        },
+        {
+          "title": "Contact support",
+          "icon": "chat",
+          "popup": "support"
+        },
+        {
+          "title": "IT Support ticket",
+          "icon": "monitor",
+          "soon": true
+        },
+        {
+          "title": "HR Helpdesk",
+          "icon": "users",
+          "soon": true
+        },
+        {
+          "title": "Give feedback",
+          "icon": "mail",
+          "popup": "feedback"
+        }
+      ]
+    }
+  ]
+}

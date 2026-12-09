@@ -1,0 +1,35 @@
+{
+  "_about": "Home > Employee Resource Groups. Join requests are stored by the API (erg_requests table).",
+  "items": [
+    {
+      "id": "e1",
+      "title": "Book Club",
+      "tagline": "Read, Relax, Connect",
+      "description": "Love a good story? Join us to catch up with other book lovers to swap book recommendations and talk about what we’re reading. All genres—and all reading speeds—are welcome.",
+      "image": "/eko/content/img/Book_Club.webp",
+      "alt": "Three colleagues sitting together with books",
+      "icon": "book",
+      "colour": "#F49900"
+    },
+    {
+      "id": "e2",
+      "title": "Runners Club",
+      "tagline": "Every Pace Welcome",
+      "description": "Lace up with HCC teammates for group runs, register for local races, and exchange fitness tips. Whether you’re training for a marathon or just starting out, come get moving with like-minded people.",
+      "image": "/eko/content/img/Runners_Club.webp",
+      "alt": "Three runners stretching before a run",
+      "icon": "hand",
+      "colour": "#00A19A"
+    },
+    {
+      "id": "e3",
+      "title": "Green Team",
+      "tagline": "Go Green",
+      "description": "Join our volunteer programs, share your suggestions, and team up for local environmental cleanups—you’ll create a meaningful impact right in your community.",
+      "image": "/eko/content/img/Green_Team.webp",
+      "alt": "Volunteers planting saplings outdoors",
+      "icon": "leaf",
+      "colour": "#2F9E52"
+    }
+  ]
+}

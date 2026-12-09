@@ -1,0 +1,157 @@
+{
+  "_about": "Weekly brand quiz: 3 questions every Monday, in order, then it repeats. 'answer' is the index of the right option (0 = first).",
+  "source": "https://www.coca-colacompany.com/about-us/faq/brands",
+  "perWeek": 3,
+  "questions": [
+    {
+      "question": "Coca-Cola Zero got a new name, look and recipe in the U.S. What is it called now?",
+      "options": [
+        "Coca-Cola Zero Sugar",
+        "Diet Coke",
+        "Coca-Cola Light"
+      ],
+      "answer": 0,
+      "explanation": "Coca-Cola Zero became Coca-Cola Zero Sugar: the taste of Coke with zero sugar and zero calories."
+    },
+    {
+      "question": "When did Coca-Cola Zero Sugar reach U.S. shelves nationwide?",
+      "options": [
+        "August 2017",
+        "March 2012",
+        "January 2021"
+      ],
+      "answer": 0,
+      "explanation": "It reached U.S. shelves nationwide in August 2017."
+    },
+    {
+      "question": "Which of these is The Coca-Cola Company's sparkling mineral water brand?",
+      "options": [
+        "Topo Chico",
+        "Fresca",
+        "Fuze Tea"
+      ],
+      "answer": 0,
+      "explanation": "Topo Chico Sparkling Mineral Water, plus the flavored Topo Chico Sabores line."
+    },
+    {
+      "question": "How much added sugar is there in Topo Chico Sabores?",
+      "options": [
+        "None",
+        "A teaspoon per can",
+        "The same as a regular soda"
+      ],
+      "answer": 0,
+      "explanation": "Topo Chico Sabores has no added sugars."
+    },
+    {
+      "question": "Which flavor pairing is part of Topo Chico Sabores?",
+      "options": [
+        "Lime with Mint Extract",
+        "Mango with Chili",
+        "Apple with Cinnamon"
+      ],
+      "answer": 0,
+      "explanation": "The pairings are Lime with Mint, Blueberry with Hibiscus and Tangerine with Ginger."
+    },
+    {
+      "question": "What makes club soda different from sparkling water?",
+      "options": [
+        "Added mineral salts",
+        "Added sugar",
+        "It has no bubbles"
+      ],
+      "answer": 0,
+      "explanation": "Club soda is sparkling water with mineral salts, which give it a slightly salty or tangy taste."
+    },
+    {
+      "question": "Are sparkling water and carbonated water the same thing?",
+      "options": [
+        "Yes, only the source of the bubbles differs",
+        "No, carbonated water is sweetened",
+        "No, sparkling water is always flavored"
+      ],
+      "answer": 0,
+      "explanation": "They are the same; the only difference is whether the carbonation is natural or added."
+    },
+    {
+      "question": "Which brand born in India is one of the company's billion-dollar sparkling soft drinks?",
+      "options": [
+        "Thums Up",
+        "Limca",
+        "Kinley"
+      ],
+      "answer": 0,
+      "explanation": "Thums Up sits alongside Coca-Cola, Sprite and Fanta among the billion-dollar sparkling brands."
+    },
+    {
+      "question": "Which mango drink is a billion-dollar brand for The Coca-Cola Company?",
+      "options": [
+        "Maaza",
+        "Rimzim",
+        "Kinley"
+      ],
+      "answer": 0,
+      "explanation": "Maaza is in the juice, value-added dairy and plant-based group of billion-dollar brands."
+    },
+    {
+      "question": "Which of these is a no-calorie option?",
+      "options": [
+        "Sprite Zero",
+        "Fanta Orange",
+        "Maaza"
+      ],
+      "answer": 0,
+      "explanation": "Sprite Zero is one of the low and no-calorie options, with Diet Coke and Coca-Cola Zero Sugar."
+    },
+    {
+      "question": "fairlife is a billion-dollar brand in which group?",
+      "options": [
+        "Juice, dairy and plant-based",
+        "Sparkling soft drinks",
+        "Water and sports drinks"
+      ],
+      "answer": 0,
+      "explanation": "fairlife is in the juice, value-added dairy and plant-based group."
+    },
+    {
+      "question": "Which of these is a coffee brand in the billion-dollar portfolio?",
+      "options": [
+        "Costa",
+        "Fresca",
+        "Aquarius"
+      ],
+      "answer": 0,
+      "explanation": "Costa (and Georgia) are the coffee brands; Aquarius is a sports drink and Fresca a soft drink."
+    },
+    {
+      "question": "Which still waters does the company suggest trying?",
+      "options": [
+        "Dasani, smartwater and vitaminwater",
+        "Thums Up, Sprite and Fanta",
+        "Costa, Georgia and Gold Peak"
+      ],
+      "answer": 0,
+      "explanation": "Dasani, smartwater and vitaminwater are its still waters and water beverages."
+    },
+    {
+      "question": "Besides sodas, what else does The Coca-Cola Company make?",
+      "options": [
+        "Water, dairy, juices, teas and coffees",
+        "Only colas",
+        "Only bottled water"
+      ],
+      "answer": 0,
+      "explanation": "It calls itself a total beverage company: still and sparkling drinks, water, dairy, juices, sports and plant-based drinks, teas and coffees."
+    },
+    {
+      "question": "Powerade belongs to which billion-dollar group?",
+      "options": [
+        "Water, sports, coffee and tea",
+        "Sparkling soft drinks",
+        "Juice and dairy"
+      ],
+      "answer": 0,
+      "explanation": "Powerade sits with BODYARMOR, Dasani and Costa in the water, sports, coffee and tea group."
+    }
+  ]
+}

@@ -16,6 +16,9 @@
   if (typeof ACT === 'undefined' || typeof S === 'undefined') { console.error('[eKO] design scripts did not load'); return; }
   var ME = window.EKO_ME || {};
 
+  /* ---------- induction player: one video means no chapter strip or progress ring ---------- */
+  try { if (typeof KIT_VIDEOS !== 'undefined' && KIT_VIDEOS.length < 2) document.documentElement.dataset.kit1 = '1'; } catch (e) { /* ignore */ }
+
   /* ---------- every page opens at its top ---------- */
   // The browser must not put back an old scroll position (reload, Back, reopening a tab):
   // the portal decides, and each page starts at the top unless the link names a section (?s=).
@@ -370,6 +373,7 @@
     ov.querySelector('.eko-pre-skip').addEventListener('click', end);
     ov.querySelector('.eko-pre-skip').focus({ preventScroll: true });
     tm = setTimeout(end, HOLD + 400);          // the frame normally ends it when the smile is up
+    try { if (ov.querySelector('iframe').contentWindow.__ekoDone) setTimeout(end, 300); } catch (e) { /* ignore */ }
     safety = setTimeout(function () { if (!ov.querySelector('iframe').contentDocument) end(); }, 6000);
   };
 

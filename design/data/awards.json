@@ -1,0 +1,21 @@
+{
+  "_about": "Home > On the Conveyor. 'article' is an id in articles.json; colour is lt-red, lt-teal or lt-ochre.",
+  "items": [
+    {
+      "article": "award-top-employer",
+      "colour": "lt-red"
+    },
+    {
+      "article": "award-et-shark",
+      "colour": "lt-teal"
+    },
+    {
+      "article": "award-pro-mfg",
+      "colour": "lt-ochre"
+    },
+    {
+      "article": "award-bidadi-boiler",
+      "colour": "lt-red"
+    }
+  ]
+}

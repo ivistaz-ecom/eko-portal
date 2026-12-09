@@ -203,14 +203,14 @@ const LEARN = [
   { t: 'Reading your payslip', m: 'Guide · HR', d: '3 min', col: 'lt-ochre', icon: 'card' }
 ];
 const QL_ALL = {
-  hrdesk: { t: 'HR Helpdesk', icon: 'chat', col: 'b-red', d: 'Coming soon', m: 'HR Helpdesk is coming soon', soon: true },
-  it: { t: 'IT Support', icon: 'monitor', col: 'b-blue', d: 'Coming soon', m: 'IT Support is coming soon', soon: true },
-  leave: { t: 'Attendance', icon: 'calendar', col: 'b-yellow', d: 'Beeforce', m: 'Opening Beeforce', href: "https://app.beeforce.in/landing-page" },
-  pay: { t: 'Payroll', icon: 'card', col: 'b-green', d: 'Dayforce', m: 'Opening Dayforce', href: "https://ess.dayforce.com/ACS" },
-  dir: { t: 'Directory', icon: 'user', col: 'b-teal', d: 'Coming soon', m: 'Directory is coming soon', soon: true },
-  docs: { t: 'HR policies', icon: 'doc', col: 'b-soft', d: 'SharePoint', m: 'Opening HR policies', href: "https://hccbplcoke.sharepoint.com/sites/HCCBPL-MyOrganization/Pages/HRAwarenessPolicies.aspx" },
-  learn: { t: 'Learning', icon: 'cap', col: 'b-orange', d: 'Coming soon', m: 'Learning is coming soon', soon: true },
-  events: { t: 'Events', icon: 'calendar', col: 'b-blue', d: 'Upcoming calendar items', go: '/calendar' }
+  hrdesk: {"t": "HR Helpdesk", "icon": "chat", "col": "b-red", "d": "Coming soon", "m": "HR Helpdesk is coming soon", "soon": true},
+  it: {"t": "IT Support", "icon": "monitor", "col": "b-blue", "d": "Coming soon", "m": "IT Support is coming soon", "soon": true},
+  leave: {"t": "Attendance", "icon": "calendar", "col": "b-yellow", "d": "Beeforce", "m": "Opening Beeforce", "href": "https://app.beeforce.in/landing-page"},
+  pay: {"t": "Payroll", "icon": "card", "col": "b-green", "d": "Dayforce", "m": "Opening Dayforce", "href": "https://ess.dayforce.com/ACS"},
+  dir: {"t": "Directory", "icon": "user", "col": "b-teal", "d": "Coming soon", "m": "Directory is coming soon", "soon": true},
+  docs: {"t": "HR policies", "icon": "doc", "col": "b-soft", "d": "SharePoint", "m": "Opening HR policies", "href": "https://hccbplcoke.sharepoint.com/sites/HCCBPL-MyOrganization/Pages/HRAwarenessPolicies.aspx"},
+  learn: {"t": "Learning", "icon": "cap", "col": "b-orange", "d": "Coming soon", "m": "Learning is coming soon", "soon": true},
+  events: {"t": "Events", "icon": "calendar", "col": "b-blue", "d": "Upcoming calendar items", "go": "/calendar"}
 };
 const QL_DEFAULT = ['hrdesk', 'it', 'leave', 'pay', 'dir', 'docs', 'learn', 'events'];
 const TOP_TASKS = [
@@ -304,12 +304,12 @@ function homeSay() {
 
 /* ---------- departments and tools (eKO tiles) ---------- */
 const DEPTS = [
-  { id: 'hr', lbl: 'HR', icon: 'users', col: 'b-red', items: [{ t: "HR policies", icon: 'doc', ext: true, href: "https://hccbplcoke.sharepoint.com/sites/HCCBPL-MyOrganization/Pages/HRAwarenessPolicies.aspx" }, { t: "HR portal (Aprajitha)", icon: 'link', ext: true, href: "https://login.simplianceglobal.com/sso_login/sso_login_native/" }, { t: "SuccessFactors", icon: 'target', ext: true, href: "https://performancemanager10.successfactors.com/sf/goals?bplte_company=hindustancP&_s.crb=8cSXN%252fr1q9%252b5CaUljBiB5MMBmRp4DX2nMHHAyd3h9E4%253d" }, { t: "Payroll (Dayforce)", icon: 'rupee', ext: true, href: "https://ess.dayforce.com/ACS" }, { t: "Payroll ESS (HGS)", icon: 'rupee', ext: true, href: "https://ess.hgsbs.com/sso/HCCBPL_IdP/saml_rec" }, { t: "Attendance (Beeforce)", icon: 'calendar', ext: true, href: "https://app.beeforce.in/landing-page" }, { t: "Visitor management", icon: 'userplus', ext: true, href: "https://app.happy-visitor.com/visitor_management/ssoEmployeeCreateVisit" }, { t: "Celebrating You points (Tallect)", icon: 'award', ext: true, href: "https://coca-cola.tallect.com/home" }, { t: "Employee wellness (Zyla)", icon: 'heart', ext: true, href: "https://navigo.zyla.in/" }, { t: "Internal job openings", icon: 'briefcase', soon: true }, { t: "Employee referral", icon: 'users', soon: true }] },
-  { id: 'fin', lbl: 'Finance, procurement and compliance', icon: 'wallet', col: 'b-green', items: [{ t: "Finance corner", icon: 'rupee', soon: true }, { t: "Procurement", icon: 'cart', soon: true }, { t: "Compliance policies", icon: 'shield', soon: true }] },
-  { id: 'conv', lbl: 'Conveyance and utilities', icon: 'card', col: 'b-orange', items: [{ t: "Conveyance", icon: 'card', soon: true }, { t: "Utilities", icon: 'key', soon: true }] },
-  { id: 'learn', lbl: 'Learning and external sites', icon: 'cap', col: 'b-yellow', items: [{ t: "Know your HCCB acronyms", icon: 'book', ext: true, href: "https://hccbplcoke.sharepoint.com/sites/HCCBPL-MyOrganization/CSR%20Images%20%20photos/april%2023/Know%20your%20HCCB%20acronym_v9_14th%20oct.pdf?ga=1" }, { t: "Learning and development site", icon: 'cap', soon: true }, { t: "Work That Matters", icon: 'target', soon: true }] },
-  { id: 'comm', lbl: 'Community', icon: 'chat', col: 'b-teal', items: [{ t: "Employee resource groups (Viva Engage)", icon: 'chat', soon: true }] },
-  { id: 'sup', lbl: 'Support', icon: 'chat', col: 'b-red', items: [{ t: "KO Chat", icon: 'chat', ext: true, href: "https://teams.microsoft.com/l/app/ce8c2c75-42fb-49b8-b4ba-57e9adc3ccb1?source=app-profile-card" }, { t: 'Contact support', icon: 'chat', xo: 'support' }, { t: "IT Support ticket", icon: 'monitor', soon: true }, { t: "HR Helpdesk", icon: 'users', soon: true }, { t: 'Give feedback', icon: 'mail', xo: 'feedback' }] }
+  { id: "hr", lbl: "HR", icon: "users", col: "b-red", items: [{"t": "HR policies", "icon": "doc", "ext": true, "href": "https://hccbplcoke.sharepoint.com/sites/HCCBPL-MyOrganization/Pages/HRAwarenessPolicies.aspx"}, {"t": "HR portal (Aprajitha)", "icon": "link", "ext": true, "href": "https://login.simplianceglobal.com/sso_login/sso_login_native/"}, {"t": "SuccessFactors", "icon": "target", "ext": true, "href": "https://performancemanager10.successfactors.com/sf/goals?bplte_company=hindustancP&_s.crb=8cSXN%252fr1q9%252b5CaUljBiB5MMBmRp4DX2nMHHAyd3h9E4%253d"}, {"t": "Payroll (Dayforce)", "icon": "rupee", "ext": true, "href": "https://ess.dayforce.com/ACS"}, {"t": "Payroll ESS (HGS)", "icon": "rupee", "ext": true, "href": "https://ess.hgsbs.com/sso/HCCBPL_IdP/saml_rec"}, {"t": "Attendance (Beeforce)", "icon": "calendar", "ext": true, "href": "https://app.beeforce.in/landing-page"}, {"t": "Visitor management", "icon": "userplus", "ext": true, "href": "https://app.happy-visitor.com/visitor_management/ssoEmployeeCreateVisit"}, {"t": "Celebrating You points (Tallect)", "icon": "award", "ext": true, "href": "https://coca-cola.tallect.com/home"}, {"t": "Employee wellness (Zyla)", "icon": "heart", "ext": true, "href": "https://navigo.zyla.in/"}, {"t": "Internal job openings", "icon": "briefcase", "soon": true}, {"t": "Employee referral", "icon": "users", "soon": true}] },
+  { id: "fin", lbl: "Finance, procurement and compliance", icon: "wallet", col: "b-green", items: [{"t": "Finance corner", "icon": "rupee", "soon": true}, {"t": "Procurement", "icon": "cart", "soon": true}, {"t": "Compliance policies", "icon": "shield", "soon": true}] },
+  { id: "conv", lbl: "Conveyance and utilities", icon: "card", col: "b-orange", items: [{"t": "Conveyance", "icon": "card", "soon": true}, {"t": "Utilities", "icon": "key", "soon": true}] },
+  { id: "learn", lbl: "Learning and external sites", icon: "cap", col: "b-yellow", items: [{"t": "Know your HCCB acronyms", "icon": "book", "ext": true, "href": "https://hccbplcoke.sharepoint.com/sites/HCCBPL-MyOrganization/CSR%20Images%20%20photos/april%2023/Know%20your%20HCCB%20acronym_v9_14th%20oct.pdf?ga=1"}, {"t": "Learning and development site", "icon": "cap", "soon": true}, {"t": "Work That Matters", "icon": "target", "soon": true}] },
+  { id: "comm", lbl: "Community", icon: "chat", col: "b-teal", items: [{"t": "Employee resource groups (Viva Engage)", "icon": "chat", "soon": true}] },
+  { id: "sup", lbl: "Support", icon: "chat", col: "b-red", items: [{"t": "KO Chat", "icon": "chat", "ext": true, "href": "https://teams.microsoft.com/l/app/ce8c2c75-42fb-49b8-b4ba-57e9adc3ccb1?source=app-profile-card"}, {"t": "Contact support", "icon": "chat", "xo": "support"}, {"t": "IT Support ticket", "icon": "monitor", "soon": true}, {"t": "HR Helpdesk", "icon": "users", "soon": true}, {"t": "Give feedback", "icon": "mail", "xo": "feedback"}] }
 ];
 const PAGES = [
   { t: 'Home', go: '/home', icon: 'home', col: 'b-yellow', d: 'Your day at a glance' },
@@ -1704,12 +1704,7 @@ function kitRes() {
 function miniMap() {
   return `<div class="in-mapbox mini"><div class="imap" role="img" aria-label="Map of India with HCC locations"><div class="imap-fill" style="-webkit-mask-image:url(${MAP_FILL});mask-image:url(${MAP_FILL})"></div><div class="imap-line" style="background-image:url(${MAP_LINE})"></div>${HCCB_LOCS.map((l, i) => `<span class="mp ${l[4]}" style="left:${l[2]}%;top:${l[3]}%;--i:${i}"><i></i></span>`).join('')}</div></div>`;
 }
-const KIT_VIDEOS = [
-  { t: 'Welcome to HCC, from our CEO', d: '4:12', img: 'ceo', alt: 'Portrait of the HCC CEO', pos: 'center 12%' },
-  { t: 'Our journey since 1997', d: '6:30', img: 'factory', alt: 'Colleagues outside the HCC plant', pos: 'center 30%' },
-  { t: 'Safety first: plant induction', d: '8:05', img: 'sustain', alt: 'Colleagues at a plant site', pos: 'center 35%' },
-  { t: 'How we work: tools and systems', d: '5:40', img: 'team', alt: 'Colleagues talking at a counter', pos: 'center 25%' }
-];
+const KIT_VIDEOS = [{"t": "Welcome to HCC, from our CEO", "d": "4:12", "img": "ceo", "alt": "Portrait of the HCC CEO", "pos": "center 12%"}];
 const KIT_DOCS = [
   ['Employee handbook 2026', 'PDF', '2.4 MB'], ['Code of conduct', 'PDF', '1.1 MB'], ['Leave and attendance policy', 'PDF', '640 KB'],
   ['POSH policy', 'PDF', '820 KB'], ['IT and data security guidelines', 'PDF', '910 KB'], ['Induction checklist', 'XLSX', '48 KB']

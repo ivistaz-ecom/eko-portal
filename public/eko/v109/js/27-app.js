@@ -854,7 +854,7 @@
   const COMM_IMG = { team: 'z2T3A9119', diverse: 'zDSC02763', sustain: 'zDSC06697', qupid: 'zDSC06598' };
   const INDIA_IMG = { factory: 'zDSC03133', team: 'zDSC02763' };
   /* Employee Tool Kit: a player with chapters and a shelf of documents */
-  const K7 = { v: 0, tab: window.NH_TREE === 'drill' ? 'docs' : 'videos', seen: [0, 1] };
+  const K7 = { v: 0, tab: window.NH_TREE === 'drill' ? 'docs' : 'videos', seen: [0] };
   function kit7() {
     const fv = KIT_VIDEOS[K7.v], n = KIT_VIDEOS.length, pct = Math.round(K7.seen.length / n * 100);
     const ring = `<span class="nhk7-ring" style="--p:${pct}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="v" cx="22" cy="22" r="19" pathLength="100"/></svg><b>${K7.seen.length}/${n}</b></span>`;
@@ -1001,7 +1001,7 @@
       const sli = e.target.closest('[data-nh-sli]'); if (sli) { slGo(+sli.dataset.nhSli); return; }
       const cp = e.target.closest('[data-nh-copy]'); if (cp) { const v = cp.dataset.nhCopy; try { navigator.clipboard.writeText(v).then(() => toast('Address copied'), () => toast(v)); } catch (er) { toast(v); } return; }
       const jn2 = e.target.closest('[data-nh-jn]'); if (jn2) { JN.set && JN.set(+jn2.dataset.nhJn); return; }
-      const sg = e.target.closest('[data-nh-seg]'); if (sg) { const dk = root.querySelector('[data-nh-deck]'), i = +sg.dataset.nhSeg, n = NEWS.slice(0, 5).length; if (dk && dk._st) window.scrollTo({ top: dk._st.start + (dk._st.end - dk._st.start) * (i / (n - 1)) + 2, behavior: 'smooth' }); return; }
+      const sg = e.target.closest('[data-nh-seg]'); if (sg) { const dk = root.querySelector('[data-nh-deck]'), i = +sg.dataset.nhSeg, n = NEWS.slice(0, 5).length; if (dk && dk._st) window.scrollTo({ top: dk._st.start + (dk._st.end - dk._st.start) * (i / (n - 1 + 1.5)) + 2, behavior: 'smooth' }); return; }
       const pf = e.target.closest('[data-nh-prof]'); if (pf && !e.target.closest('.cnt') && !TREE.moved) { profOpen(pf.dataset.nhProf, pf); return; }
       const dsl = e.target.closest('[data-nh-dsel]'); if (dsl) { const lv = +dsl.dataset.nhDsel, k = dsl.dataset.k; DR.p = DR.p[lv - 1] === k ? DR.p.slice(0, lv - 1) : DR.p.slice(0, lv - 1).concat(k); drillRender(); return; }
       const dup = e.target.closest('[data-nh-dup]'); if (dup) { DR.p = DR.p.slice(0, +dup.dataset.nhDup); drillRender(); return; }
@@ -1146,13 +1146,14 @@
         const cards = [...dk.querySelectorAll('.nhn-card')], txt = [...dk.querySelectorAll('.nhn-txt')], odo = dk.querySelector('[data-nh-odo]'), segs = [...dk.querySelectorAll('[data-nh-seg] b')], n = cards.length;
         const slot = (k) => ({ x: k * 22, y: k * -20, rotate: k * 3, scale: 1 - k * 0.06, opacity: k > 3 ? 0 : 1 });
         cards.forEach((c, k) => gsap.set(c, Object.assign(slot(k), { zIndex: n - k })));
-        const tl = gsap.timeline({ scrollTrigger: { trigger: dk, start: 'top top', end: 'bottom bottom', scrub: 0.7, onUpdate: (st) => { const p = st.progress * (n - 1), i = Math.round(p); if (dk._i !== i) { dk._i = i; txt.forEach((x, k) => x.classList.toggle('on', k === i)); } segs.forEach((b, k) => { b.style.transform = `scaleX(${Math.max(0, Math.min(1, p - k + 1))})`; }); } } });
+        const tl = gsap.timeline({ scrollTrigger: { trigger: dk, start: 'top top', end: 'bottom bottom', scrub: 0.7, onUpdate: (st) => { const p = Math.min(n - 1, st.progress * (n - 1 + 1.5)), i = Math.round(p); if (dk._i !== i) { dk._i = i; txt.forEach((x, k) => x.classList.toggle('on', k === i)); } segs.forEach((b, k) => { b.style.transform = `scaleX(${Math.max(0, Math.min(1, p - k + 1))})`; }); } } });
         dk._st = tl.scrollTrigger;
         for (let i = 0; i < n - 1; i++) {
           tl.to(cards[i], { xPercent: -130, yPercent: -18, rotate: -16, opacity: 0, duration: 1, ease: 'power2.in' }, i);
           for (let j = i + 1; j < n; j++) tl.to(cards[j], Object.assign(slot(j - i - 1), { duration: 1, ease: 'power2.inOut' }), i);
           tl.to(odo, { yPercent: -(100 / n) * (i + 1), duration: 0.3, ease: 'power3.inOut' }, i + 0.35);
         }
+        tl.to({}, { duration: 1.5 }, n - 1);
       }
       /* new joiners: one card at a time as you scroll */
       const jp = root.querySelector('.nhj6-pin');

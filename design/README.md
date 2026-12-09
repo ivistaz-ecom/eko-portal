@@ -7,6 +7,36 @@ page, image, animation and interaction matches it exactly. Sign-in stays with Mi
 supplied, and the importer rebuilds `public/eko/` from it. The live site never reads it (Next.js
 only serves `public/`), so on the server it is just kept for the next import.
 
+## Content: design/data/*.json
+
+All the text, links and lists HCC changes live in plain JSON files in `design/data/`, one file
+per subject. Each file starts with an `"_about"` line saying what it controls. Edit a file, then
+run the importer and rebuild (`python3 design/import_design.py <Home_vNNN.html>`, then
+`npm run build`).
+
+| File | What it controls |
+|---|---|
+| `home.json` | Home banner video |
+| `top-five.json` | Home › Top Five (story ids from `content/articles.json`, tab label, description) |
+| `awards.json` | Home › On the Conveyor award stories |
+| `erg-groups.json` | Home › Employee Resource Groups cards |
+| `brand-films.json` | Home › On the Shelves & Screens films |
+| `induction-videos.json` | Employee Tool Kit induction player (one entry = no chapter strip) |
+| `links.json` | Every third-party site, by name |
+| `menu.json` | Side menu groups (items point to `links.json` names or say `soon`) |
+| `quick-links.json` | Quick links |
+| `pages.json` | Page addresses (route -> slug) |
+| `banners.json` | Page banners HCC supplied |
+| `who-we-are.json` | Own / Grow / Win, Why now, Vision-values-behaviours |
+| `value-stories.json` | Who we are › Values in action videos |
+| `leadership.json` | CEO message of the month |
+| `newsletters.json` | Toolkit › Newsletters |
+| `downloads.json` | Which file each Toolkit / Brand Assets button downloads |
+| `quiz.json` | Weekly brand quiz questions |
+
+Long-form stories stay in `content/articles.json` (built from the Word files) and holidays in
+`content/holidays-2026.json` (also used by the API).
+
 ## How it fits together
 
 | Piece | What it does |

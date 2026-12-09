@@ -1,0 +1,83 @@
+{
+  "_about": "Who we are page: Own / Grow / Win, Why now, and Vision-values-behaviours (from Values_PPT.pdf).",
+  "values": [
+    {
+      "word": "Own",
+      "colour": "#F50002",
+      "tagline": "Act Like an Owner",
+      "image": "/eko/content/values/own.webp",
+      "behaviours": [
+        "WOW our Consumers",
+        "Ambition > Resources [A>R]",
+        "Own the Short and the Long-term"
+      ]
+    },
+    {
+      "word": "Grow",
+      "colour": "#F49900",
+      "tagline": "Courage to Grow",
+      "image": "/eko/content/values/grow.webp",
+      "behaviours": [
+        "Think Big, Act Fast",
+        "Express Authentically",
+        "Champion Change"
+      ]
+    },
+    {
+      "word": "Win",
+      "colour": "#00A19A",
+      "tagline": "Win Together",
+      "image": "/eko/content/values/win.webp",
+      "behaviours": [
+        "Excel in Execution",
+        "Develop and Care for Each Other",
+        "Benefit Stakeholders and Society"
+      ]
+    }
+  ],
+  "whyNow": {
+    "kicker": "Why now",
+    "title": "Why we are updating our values now",
+    "image": "/eko/content/values/why.webp",
+    "imageAlt": "A colleague standing beside a Sprite cooler in a store",
+    "points": [
+      {
+        "title": "Higher ambition",
+        "text": "Our goal has moved beyond being just the best sales and distribution company."
+      },
+      {
+        "title": "More eyes on us",
+        "text": "How we perform, decide & behave will be seen by more people, and judged more closely, than ever before."
+      },
+      {
+        "title": "A changing workforce",
+        "text": "Younger, more diverse teams expect clear values and leaders who model them."
+      }
+    ]
+  },
+  "purposes": {
+    "kicker": "Vision, values and behaviours",
+    "title": "Vision, values and behaviours serve different purposes",
+    "items": [
+      {
+        "title": "Vision",
+        "label": "Where we are going",
+        "text": "Our long-term destination. It does not change frequently."
+      },
+      {
+        "title": "Values",
+        "label": "What we stand for",
+        "text": "The principles we hold to, including under pressure."
+      },
+      {
+        "title": "Behaviours",
+        "label": "How we act",
+        "text": "Observable, day-to-day actions. What we are measured on."
+      }
+    ],
+    "scale": [
+      "Long-term, rarely changes",
+      "Lived every day"
+    ]
+  }
+}

@@ -14,112 +14,81 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ART = json.loads((HERE / "content" / "articles.json").read_text(encoding="utf-8"))
-CDN = "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/home/"
-HOME_VIDEO = CDN + "Home%20page.mp4"
+DATA = HERE / "data"
+
+
+def data(name):
+    """Content lives in design/data/<name>.json (edit those, then run the importer)."""
+    v = json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))
+    if isinstance(v, dict):
+        v = {k: x for k, x in v.items() if k != "_about"}
+        return v["items"] if set(v) == {"items"} else v
+    return v
 
 
 def js(v) -> str:
     return json.dumps(v, ensure_ascii=False)
 
 
-# ---------------------------------------------------------------------------------------
-# Home › Top Five: headline + short description; "Read more" opens the full story
-# ---------------------------------------------------------------------------------------
-TOP_FIVE = [  # (article id, tab label, description under the headline)
-    ("news-1", "From our leaders", "For this edition of OWN. GROW. WIN., we asked HCC leaders who their role models were growing up, and why."),
-    ("news-2", "Beyond the Desk", "Meet Prashant Kumar, National Manager – Strategy, whose journey back to sport is one of patience, determination and an ambition he never gave up on."),
-    ("news-3", "NextGen Quorum", "Following the footsteps of her heroes to new heights: meet Ansu Varghese, Team Lead, Quality Assurance at HCCB Greenfield."),
-    ("news-4", "Beyond the Desk", "Meet Bhawani Shankar Sharma, a committed runner, long-distance cyclist and finance professional for whom discipline extends far beyond the workplace."),
-    ("news-5", "Beyond the Desk", "Sukrutha Gowda, our Quality Executive in Chittoor, recently had the honour of representing India in indoor hockey."),
-]
+_json = json
+ART = json.loads((HERE / "content" / "articles.json").read_text(encoding="utf-8"))
+HOME = data("home")
+CDN, HOME_VIDEO = HOME["cdn"], HOME["heroVideo"]
+L = data("links")
+
+# Home › Top Five (data/top-five.json)
+TOP_FIVE = [(x["article"], x["tab"], x["description"]) for x in data("top-five")]
 MEDIA_JS = "const MEDIA = [\n" + ",\n".join(
     f"    {{ id: 'm{i}', tag: {js(tag)}, date: '', t: {js(ART[a]['title'])}, s: {js(desc)}, "
     f"src: '/eko/content/top-news-0{i}.webp', fb: 'clip', art: '{a}' }}"
     for i, (a, tag, desc) in enumerate(TOP_FIVE, 1)) + "\n  ];"
 
-# ---------------------------------------------------------------------------------------
-# Home › On the Conveyor: award titles; "Read more" opens the full story
-# ---------------------------------------------------------------------------------------
-AWARDS = ["award-top-employer", "award-et-shark", "award-pro-mfg", "award-bidadi-boiler"]
-AWARD_COLS = ["lt-red", "lt-teal", "lt-ochre", "lt-red"]
+# Home › On the Conveyor (data/awards.json)
 AWARDS_JS = "[" + ", ".join(
     "{ ini: '', icon2: 'award', col: '%s', tag: 'Award', icon: 'award', html: %s }" % (
-        AWARD_COLS[i % len(AWARD_COLS)],
-        js(f"<strong>{ART[a]['kicker']}</strong> {ART[a]['title']} "
-           f"<button class=\"eko-rm\" data-eko-read=\"{a}\">Read more</button>"))
-    for i, a in enumerate(AWARDS)) + "]"
-
-# ---------------------------------------------------------------------------------------
-# Menu: third-party links from External_Links_Intranet.xlsx; everything else "Coming soon"
-# ---------------------------------------------------------------------------------------
-L = {
-    "successfactors": "https://performancemanager10.successfactors.com/sf/goals?bplte_company=hindustancP&_s.crb=8cSXN%252fr1q9%252b5CaUljBiB5MMBmRp4DX2nMHHAyd3h9E4%253d",
-    "acronyms": "https://hccbplcoke.sharepoint.com/sites/HCCBPL-MyOrganization/CSR%20Images%20%20photos/april%2023/Know%20your%20HCCB%20acronym_v9_14th%20oct.pdf?ga=1",
-    "dayforce": "https://ess.dayforce.com/ACS",
-    "hgs": "https://ess.hgsbs.com/sso/HCCBPL_IdP/saml_rec",
-    "aprajitha": "https://login.simplianceglobal.com/sso_login/sso_login_native/",
-    "beeforce": "https://app.beeforce.in/landing-page",
-    "hrpolicies": "https://hccbplcoke.sharepoint.com/sites/HCCBPL-MyOrganization/Pages/HRAwarenessPolicies.aspx",
-    "visitor": "https://app.happy-visitor.com/visitor_management/ssoEmployeeCreateVisit",
-    "tallect": "https://coca-cola.tallect.com/home",
-    "zyla": "https://navigo.zyla.in/",
-    "kochat": "https://teams.microsoft.com/l/app/ce8c2c75-42fb-49b8-b4ba-57e9adc3ccb1?source=app-profile-card",
-}
+        x["colour"],
+        js(f"<strong>{ART[x['article']]['kicker']}</strong> {ART[x['article']]['title']} "
+           f"<button class=\"eko-rm\" data-eko-read=\"{x['article']}\">Read more</button>"))
+    for x in data("awards")) + "]"
 
 
-def item(t, icon, href=None, **kw):
-    parts = [f"t: {js(t)}", f"icon: '{icon}'"]
-    if href:
-        parts += ["ext: true", f"href: {js(href)}"]
-    for k, v in kw.items():
-        parts.append(f"{k}: {js(v)}")
-    return "{ " + ", ".join(parts) + " }"
+# Side menu (data/menu.json) and quick links (data/quick-links.json)
+def _menu_item(x):
+    o = {"t": x["title"], "icon": x["icon"]}
+    if x.get("link"):
+        o.update(ext=True, href=L[x["link"]])
+    if x.get("soon"):
+        o["soon"] = True
+    if x.get("popup"):
+        o["xo"] = x["popup"]
+    return js(o)
 
 
-DEPTS_JS = "const DEPTS = [\n" + ",\n".join([
-    "  { id: 'hr', lbl: 'HR', icon: 'users', col: 'b-red', items: [" + ", ".join([
-        item("HR policies", "doc", L["hrpolicies"]),
-        item("HR portal (Aprajitha)", "link", L["aprajitha"]),
-        item("SuccessFactors", "target", L["successfactors"]),
-        item("Payroll (Dayforce)", "rupee", L["dayforce"]),
-        item("Payroll ESS (HGS)", "rupee", L["hgs"]),
-        item("Attendance (Beeforce)", "calendar", L["beeforce"]),
-        item("Visitor management", "userplus", L["visitor"]),
-        item("Celebrating You points (Tallect)", "award", L["tallect"]),
-        item("Employee wellness (Zyla)", "heart", L["zyla"]),
-        item("Internal job openings", "briefcase", soon=True),
-        item("Employee referral", "users", soon=True)]) + "] }",
-    "  { id: 'fin', lbl: 'Finance, procurement and compliance', icon: 'wallet', col: 'b-green', items: [" + ", ".join([
-        item("Finance corner", "rupee", soon=True), item("Procurement", "cart", soon=True), item("Compliance policies", "shield", soon=True)]) + "] }",
-    "  { id: 'conv', lbl: 'Conveyance and utilities', icon: 'card', col: 'b-orange', items: [" + ", ".join([
-        item("Conveyance", "card", soon=True), item("Utilities", "key", soon=True)]) + "] }",
-    "  { id: 'learn', lbl: 'Learning and external sites', icon: 'cap', col: 'b-yellow', items: [" + ", ".join([
-        item("Know your HCCB acronyms", "book", L["acronyms"]),
-        item("Learning and development site", "cap", soon=True), item("Work That Matters", "target", soon=True)]) + "] }",
-    "  { id: 'comm', lbl: 'Community', icon: 'chat', col: 'b-teal', items: [" + ", ".join([
-        item("Employee resource groups (Viva Engage)", "chat", soon=True)]) + "] }",
-    "  { id: 'sup', lbl: 'Support', icon: 'chat', col: 'b-red', items: [" + ", ".join([
-        item("KO Chat", "chat", L["kochat"]),
-        "{ t: 'Contact support', icon: 'chat', xo: 'support' }",
-        item("IT Support ticket", "monitor", soon=True), item("HR Helpdesk", "users", soon=True),
-        "{ t: 'Give feedback', icon: 'mail', xo: 'feedback' }"]) + "] }",
-]) + "\n];\n"
+DEPTS_JS = "const DEPTS = [\n" + ",\n".join(
+    "  { id: %s, lbl: %s, icon: %s, col: %s, items: [%s] }" % (
+        js(g["id"]), js(g["label"]), js(g["icon"]), js(g["colour"]), ", ".join(_menu_item(x) for x in g["items"]))
+    for g in data("menu")) + "\n];\n"
 
-QL_JS = """const QL_ALL = {
-  hrdesk: { t: 'HR Helpdesk', icon: 'chat', col: 'b-red', d: 'Coming soon', m: 'HR Helpdesk is coming soon', soon: true },
-  it: { t: 'IT Support', icon: 'monitor', col: 'b-blue', d: 'Coming soon', m: 'IT Support is coming soon', soon: true },
-  leave: { t: 'Attendance', icon: 'calendar', col: 'b-yellow', d: 'Beeforce', m: 'Opening Beeforce', href: %s },
-  pay: { t: 'Payroll', icon: 'card', col: 'b-green', d: 'Dayforce', m: 'Opening Dayforce', href: %s },
-  dir: { t: 'Directory', icon: 'user', col: 'b-teal', d: 'Coming soon', m: 'Directory is coming soon', soon: true },
-  docs: { t: 'HR policies', icon: 'doc', col: 'b-soft', d: 'SharePoint', m: 'Opening HR policies', href: %s },
-  learn: { t: 'Learning', icon: 'cap', col: 'b-orange', d: 'Coming soon', m: 'Learning is coming soon', soon: true },
-  events: { t: 'Events', icon: 'calendar', col: 'b-blue', d: 'Upcoming calendar items', go: '/calendar' }
-};""" % (js(L["beeforce"]), js(L["dayforce"]), js(L["hrpolicies"]))
 
-# Shortcut button (bottom left): same destinations; bridge.js opens them
-SHORTCUT_URLS = {"leave": L["beeforce"], "pay": L["dayforce"]}
+def _ql(k, x):
+    o = {"t": x["title"], "icon": x["icon"], "col": x["colour"]}
+    if x.get("soon"):
+        o.update(d="Coming soon", m=f"{x['title']} is coming soon", soon=True)
+    elif x.get("link"):
+        o.update(d=x.get("subtitle", ""), m=x.get("message") or f"Opening {x.get('subtitle') or x['title']}", href=L[x["link"]])
+    elif x.get("page"):
+        o.update(d=x.get("subtitle", ""), go=x["page"])
+    return f"  {k}: {js(o)}"
 
+
+_QL = data("quick-links")
+QL_JS = "const QL_ALL = {\n" + ",\n".join(_ql(k, x) for k, x in _QL.items()) + "\n};"
+SHORTCUT_URLS = {k: L[x["link"]] for k, x in _QL.items() if k in ("leave", "pay") and x.get("link")}
+
+# Employee Tool Kit induction videos (data/induction-videos.json)
+KIT_VIDEOS_JS = "const KIT_VIDEOS = " + js([
+    {"t": v["title"], "d": v["duration"], "img": v["image"], "alt": v["alt"], "pos": v.get("position", "center 25%")}
+    for v in data("induction-videos")]) + ";"
 TOOLKIT_PLAYER = (
     '<article class="up eko-kv" id="tk-videos"><span class="kk">${ic(\'play\', 15)} Induction videos</span>'
     '<div class="nh eko-k7"><div class="nhk7-pl">'
@@ -133,39 +102,23 @@ TOOLKIT_PLAYER = (
     '<span class="nhk7-cap"><b>${esc(fv.t)}</b>${fv.d} · From your induction call</span></button>'
     '</div></div></article>')
 
-BRAND_FILMS = [  # (video, label, title, thumbnail in design/content/films)
-    (CDN + "MYSURU%202026%20Finale.mp4", "HCC film", "Mysuru 2026 Finale", "mysuru-2026-finale"),
-    (CDN + "Project%20SHINE.mp4", "HCC film", "Project SHINE", "project-shine"),
-    (CDN + "Velankanni.mp4", "HCC film", "Velankanni", "velankanni"),
-]
+# Home › On the Shelves & Screens (data/brand-films.json)
 BRAND_FILMS_JS = "".join(
-    f'<button class="bc4 bcv eko-bv" data-eko-video="{u}" data-eko-title="{t}" draggable="false" aria-label="Play {l}: {t}">'
-    f'<img class="im" src="/eko/content/films/{th}.webp" alt="" draggable="false">'
+    f'<button class="bc4 bcv eko-bv" data-eko-video="{f["video"]}" data-eko-title="{f["title"]}" draggable="false" aria-label="Play {f["label"]}: {f["title"]}">'
+    f'<img class="im" src="/eko/content/films/{f["thumbnail"]}.webp" alt="" draggable="false">'
     f'<span class="bcv-pl" aria-hidden="true"><svg class="nh-ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span>'
-    f'<span class="bc-l"><span>{l}</span><strong>{t}</strong></span></button>' for u, l, t, th in BRAND_FILMS)
+    f'<span class="bc-l"><span>{f["label"]}</span><strong>{f["title"]}</strong></span></button>' for f in data("brand-films"))
 
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>'
 
-ERG_DATA = """    { id: 'e1', t: 'Book Club', img: '/eko/content/img/Book_Club.webp', alt: 'Three colleagues sitting together with books', icon: 'book', tag: 'Read, Relax, Connect', d: 'Love a good story? Join us to catch up with other book lovers to swap book recommendations and talk about what we\\u2019re reading. All genres\\u2014and all reading speeds\\u2014are welcome.', c: '#F49900' },
-    { id: 'e2', t: 'Runners Club', img: '/eko/content/img/Runners_Club.webp', alt: 'Three runners stretching before a run', icon: 'hand', tag: 'Every Pace Welcome', d: 'Lace up with HCC teammates for group runs, register for local races, and exchange fitness tips. Whether you\\u2019re training for a marathon or just starting out, come get moving with like-minded people.', c: '#00A19A' },
-    { id: 'e3', t: 'Green Team', img: '/eko/content/img/Green_Team.webp', alt: 'Volunteers planting saplings outdoors', icon: 'leaf', tag: 'Go Green', d: 'Join our volunteer programs, share your suggestions, and team up for local environmental cleanups\\u2014you\\u2019ll create a meaningful impact right in your community.', c: '#2F9E52' }"""
+# Home › Employee Resource Groups (data/erg-groups.json)
+ERG_DATA = ",\n".join(
+    "    " + js({"id": g["id"], "t": g["title"], "img": g["image"], "alt": g["alt"], "icon": g["icon"],
+                 "tag": g["tagline"], "d": g["description"], "c": g["colour"]})
+    for g in data("erg-groups"))
 
-
-# ---------------------------------------------------------------------------
-# Clean URLs: /about-us instead of /home#/about. The design's own route names stay
-# internal; EKO_SLUG maps them to the slugs people see. Old #/ links still work.
-SLUGS = {
-    "home": "home", "about": "about-us", "who": "who-we-are", "what": "what-we-do",
-    "ourHccb": "our-hcc", "leadership": "our-leadership", "leadOrg": "organisation-structure",
-    "leadTeam": "leadership-team", "leadMsg": "leader-messages", "toolkit": "toolkit",
-    "kitMsg": "welcome-message", "acronyms": "acronyms", "assets": "brand-assets",
-    "news": "news", "local": "local-news", "calendar": "calendar", "community": "community",
-    "life": "life-at-hcc", "say": "have-your-say", "games": "quizzes", "hr": "hr-services",
-    "svc": "services", "locations": "presence-in-india", "search": "search",
-    "functions": "functions", "isc": "integrated-supply-chain", "commercial": "commercial",
-    "enabling": "enabling-functions", "holidays": "holidays",
-}
-import json as _json
+# Clean URLs (data/pages.json): design route name -> slug. Old #/ links still work.
+SLUGS = data("pages")
 ROUTER_JS = """const EKO_SLUG = %s; window.EKO_SLUG = EKO_SLUG;
 const EKO_ROUTE = {}; Object.keys(EKO_SLUG).forEach((k) => { EKO_ROUTE[EKO_SLUG[k]] = k; }); window.EKO_ROUTE = EKO_ROUTE;
 function ekoUrl(to) {
@@ -179,90 +132,44 @@ function parseHash() {
   if (location.hash.indexOf('#/') === 0) h = location.hash.slice(2);
   else { const seg = location.pathname.replace(/^\\/+|\\/+$/g, ''); h = (EKO_ROUTE[seg] || seg) + location.search; }""" % _json.dumps(SLUGS)
 
-# ---------------------------------------------------------------------------
-# Who we are: Vision, Values & Behaviours (from Values_PPT.pdf)
-VALUES_JS = r"""const VALS = [
-    { k: 'Own', c: '#F50002', d: 'Act Like an Owner', img: '/eko/content/values/own.webp', bh: [['WOW our Consumers', ''], ['Ambition > Resources [A>R]', ''], ['Own the Short and the Long-term', '']] },
-    { k: 'Grow', c: '#F49900', d: 'Courage to Grow', img: '/eko/content/values/grow.webp', bh: [['Think Big, Act Fast', ''], ['Express Authentically', ''], ['Champion Change', '']] },
-    { k: 'Win', c: '#00A19A', d: 'Win Together', img: '/eko/content/values/win.webp', bh: [['Excel in Execution', ''], ['Develop and Care for Each Other', ''], ['Benefit Stakeholders and Society', '']] }
-  ];
+# Who we are (data/who-we-are.json)
+WHO = data("who-we-are")
+_H = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+VALUES_JS = "const VALS = " + js([
+    {"k": v["word"], "c": v["colour"], "d": v["tagline"], "img": v["image"], "bh": [[b, ""] for b in v["behaviours"]]}
+    for v in WHO["values"]]) + r""";
   function valDetail(i) {
     const v = VALS[i];
-    const bh = v.bh.map((b, j) => { const w = b[0].split(' '); return `<li style="--j:${j}"><b>${j + 1}</b><span><em>${w[0]}</em> ${w.slice(1).join(' ')}</span></li>`; }).join('');
-    return `<div class="eko-vstage" style="--c:${v.c}"><span class="eko-vnum" aria-hidden="true">${i + 1}</span><div class="eko-vhead"><div class="eko-vword" role="heading" aria-level="3">${v.k.toUpperCase()}</div><svg class="eko-smile" viewBox="0 0 320 70" aria-hidden="true"><path d="M14 12 Q160 96 306 12"/></svg><p class="eko-vtag">${v.d}</p></div><div class="eko-vbh"><span class="eko-vbh-k">Behaviours</span><ol>${bh}</ol></div></div>`;
+    const bh = v.bh.map((b, j) => { const w = b[0].split(' '); return `<li style="--j:${j}"><b>${j + 1}</b><span><em>${H(w[0])}</em> ${H(w.slice(1).join(' '))}</span></li>`; }).join('');
+    return `<div class="eko-vstage" style="--c:${v.c}"><span class="eko-vnum" aria-hidden="true">${i + 1}</span><div class="eko-vhead"><div class="eko-vword" role="heading" aria-level="3">${v.k.toUpperCase()}</div><svg class="eko-smile" viewBox="0 0 320 70" aria-hidden="true"><path d="M14 12 Q160 96 306 12"/></svg><p class="eko-vtag">${H(v.d)}</p></div><div class="eko-vbh"><span class="eko-vbh-k">Behaviours</span><ol>${bh}</ol></div></div>`;
   }"""
-WHO_EXTRA = """<section class="eko-why"><div class="ab76-in eko-why-g"><figure><img src="/eko/content/values/why.webp" alt="A colleague standing beside a Sprite cooler in a store"></figure><div><span class="ab76-eyb">Why now</span><h2>Why we are updating our values now</h2><ol><li><b>01</b><div><h3>Higher ambition</h3><p>Our goal has moved beyond being just the best sales and distribution company.</p></div></li><li><b>02</b><div><h3>More eyes on us</h3><p>How we perform, decide &amp; behave will be seen by more people, and judged more closely, than ever before.</p></div></li><li><b>03</b><div><h3>A changing workforce</h3><p>Younger, more diverse teams expect clear values and leaders who model them.</p></div></li></ol></div></div></section><section class="eko-vvb"><div class="ab76-in"><span class="ab76-eyb">Vision, values and behaviours</span><h2>Vision, values and behaviours serve different purposes</h2><div class="eko-vvb-g"><article><div class="eko-vvb-t" role="heading" aria-level="3">Vision</div><b>Where we are going</b><p>Our long-term destination. It does not change frequently.</p></article><article><div class="eko-vvb-t" role="heading" aria-level="3">Values</div><b>What we stand for</b><p>The principles we hold to, including under pressure.</p></article><article><div class="eko-vvb-t" role="heading" aria-level="3">Behaviours</div><b>How we act</b><p>Observable, day-to-day actions. What we are measured on.</p></article></div><div class="eko-vvb-line"><span>Long-term, rarely changes</span><span>Lived every day</span></div></div></section>"""
+_W, _P = WHO["whyNow"], WHO["purposes"]
+WHO_EXTRA = (
+    f'<section class="eko-why"><div class="ab76-in eko-why-g"><figure><img src="{_W["image"]}" alt="{_H(_W["imageAlt"])}"></figure><div>'
+    f'<span class="ab76-eyb">{_H(_W["kicker"])}</span><h2>{_H(_W["title"])}</h2><ol>'
+    + "".join(f'<li><b>{i:02d}</b><div><h3>{_H(x["title"])}</h3><p>{_H(x["text"])}</p></div></li>' for i, x in enumerate(_W["points"], 1))
+    + '</ol></div></div></section>'
+    f'<section class="eko-vvb"><div class="ab76-in"><span class="ab76-eyb">{_H(_P["kicker"])}</span><h2>{_H(_P["title"])}</h2><div class="eko-vvb-g">'
+    + "".join(f'<article><div class="eko-vvb-t" role="heading" aria-level="3">{_H(x["title"])}</div><b>{_H(x["label"])}</b><p>{_H(x["text"])}</p></article>' for x in _P["items"])
+    + f'</div><div class="eko-vvb-line"><span>{_H(_P["scale"][0])}</span><span>{_H(_P["scale"][1])}</span></div></div></section>')
 
-# ---------------------------------------------------------------------------
-# Toolkit + Brand Assets downloads. Button label (as the design names it) -> file in
-# design/content/downloads/. Files marked "from HCC" are not generated: add them there.
-DOWNLOAD_FILES = {
-    # Brand Assets, generated by design/build_downloads.py
-    "powerpoint template": "HCC-PowerPoint-Template.pptx",
-    "corporate powerpoint template": "HCC-PowerPoint-Template.pptx",
-    "word document header": "HCC-Word-Document-Header.docx",
-    "letterhead": "HCC-Letterhead.docx",
-    "standard template": "HCC-Email-Signature-Template.docx",
-    "colour bar background": "HCC-Virtual-Background-Colour-Bar.jpg",
-    "charcoal background": "HCC-Virtual-Background-Charcoal.jpg",
-    "sunrise background": "HCC-Virtual-Background-Sunrise.jpg",
-    "clean white background": "HCC-Virtual-Background-Clean-White.jpg",
-    "colour bar banner": "HCC-LinkedIn-Banner-Colour-Bar.jpg",
-    "refresh the nation banner": "HCC-LinkedIn-Banner-Refresh-the-Nation.jpg",
-    "our people banner": "HCC-LinkedIn-Banner-Our-People.jpg",
-    # from HCC (fonts are licensed; documents are owned by HR)
-    "tccc unity headline regular": "TCCC-Unity-Headline-Regular.otf",
-    "tccc unity headline bold": "TCCC-Unity-Headline-Bold.otf",
-    "tccc unity text regular": "TCCC-Unity-Text-Regular.otf",
-    "tccc unity text bold": "TCCC-Unity-Text-Bold.otf",
-    "font family": "TCCC-Unity-Font-Family.zip",
-    "employee handbook 2026": "HCC-Employee-Handbook-2026.pdf",
-    "code of conduct": "HCC-Code-of-Conduct.pdf",
-    "leave and attendance policy": "HCC-Leave-and-Attendance-Policy.pdf",
-    "posh policy": "HCC-POSH-Policy.pdf",
-    "it and data security guidelines": "HCC-IT-and-Data-Security-Guidelines.pdf",
-    "induction checklist": "HCC-Induction-Checklist.xlsx",
-    "induction deck": "HCC-Induction-Deck.pptx",
-}
-_dl_dir = Path(__file__).resolve().parent / "content" / "downloads"
+# Toolkit + Brand Assets downloads (data/downloads.json)
+DOWNLOAD_FILES = data("downloads")
+_dl_dir = HERE / "content" / "downloads"
 if _dl_dir.is_dir():
-    (_dl_dir / "index.json").write_text(_json.dumps({
+    (_dl_dir / "index.json").write_text(json.dumps({
         "map": DOWNLOAD_FILES,
         "files": sorted(p.name for p in _dl_dir.iterdir() if p.is_file() and p.name != "index.json"),
     }, indent=1), encoding="utf-8")
 
-# ---------------------------------------------------------------------------
-# Weekly brand quiz: 3 questions a week, rotating through this bank every Monday.
-# Source: The Coca-Cola Company brands FAQ, https://www.coca-colacompany.com/about-us/faq/brands
-QUIZ_BANK = [
-    ("Coca-Cola Zero got a new name, look and recipe in the U.S. What is it called now?", ["Coca-Cola Zero Sugar", "Diet Coke", "Coca-Cola Light"], 0, "Coca-Cola Zero became Coca-Cola Zero Sugar: the taste of Coke with zero sugar and zero calories."),
-    ("When did Coca-Cola Zero Sugar reach U.S. shelves nationwide?", ["August 2017", "March 2012", "January 2021"], 0, "It reached U.S. shelves nationwide in August 2017."),
-    ("Which of these is The Coca-Cola Company's sparkling mineral water brand?", ["Topo Chico", "Fresca", "Fuze Tea"], 0, "Topo Chico Sparkling Mineral Water, plus the flavored Topo Chico Sabores line."),
-    ("How much added sugar is there in Topo Chico Sabores?", ["None", "A teaspoon per can", "The same as a regular soda"], 0, "Topo Chico Sabores has no added sugars."),
-    ("Which flavor pairing is part of Topo Chico Sabores?", ["Lime with Mint Extract", "Mango with Chili", "Apple with Cinnamon"], 0, "The pairings are Lime with Mint, Blueberry with Hibiscus and Tangerine with Ginger."),
-    ("What makes club soda different from sparkling water?", ["Added mineral salts", "Added sugar", "It has no bubbles"], 0, "Club soda is sparkling water with mineral salts, which give it a slightly salty or tangy taste."),
-    ("Are sparkling water and carbonated water the same thing?", ["Yes, only the source of the bubbles differs", "No, carbonated water is sweetened", "No, sparkling water is always flavored"], 0, "They are the same; the only difference is whether the carbonation is natural or added."),
-    ("Which brand born in India is one of the company's billion-dollar sparkling soft drinks?", ["Thums Up", "Limca", "Kinley"], 0, "Thums Up sits alongside Coca-Cola, Sprite and Fanta among the billion-dollar sparkling brands."),
-    ("Which mango drink is a billion-dollar brand for The Coca-Cola Company?", ["Maaza", "Rimzim", "Kinley"], 0, "Maaza is in the juice, value-added dairy and plant-based group of billion-dollar brands."),
-    ("Which of these is a no-calorie option?", ["Sprite Zero", "Fanta Orange", "Maaza"], 0, "Sprite Zero is one of the low and no-calorie options, with Diet Coke and Coca-Cola Zero Sugar."),
-    ("fairlife is a billion-dollar brand in which group?", ["Juice, dairy and plant-based", "Sparkling soft drinks", "Water and sports drinks"], 0, "fairlife is in the juice, value-added dairy and plant-based group."),
-    ("Which of these is a coffee brand in the billion-dollar portfolio?", ["Costa", "Fresca", "Aquarius"], 0, "Costa (and Georgia) are the coffee brands; Aquarius is a sports drink and Fresca a soft drink."),
-    ("Which still waters does the company suggest trying?", ["Dasani, smartwater and vitaminwater", "Thums Up, Sprite and Fanta", "Costa, Georgia and Gold Peak"], 0, "Dasani, smartwater and vitaminwater are its still waters and water beverages."),
-    ("Besides sodas, what else does The Coca-Cola Company make?", ["Water, dairy, juices, teas and coffees", "Only colas", "Only bottled water"], 0, "It calls itself a total beverage company: still and sparkling drinks, water, dairy, juices, sports and plant-based drinks, teas and coffees."),
-    ("Powerade belongs to which billion-dollar group?", ["Water, sports, coffee and tea", "Sparkling soft drinks", "Juice and dairy"], 0, "Powerade sits with BODYARMOR, Dasani and Costa in the water, sports, coffee and tea group."),
-]
+# Weekly brand quiz (data/quiz.json)
+QUIZ_BANK = [(q["question"], q["options"], q["answer"], q["explanation"]) for q in data("quiz")["questions"]]
 QUIZ_JS = "const QUIZ_BANK = " + _json.dumps([{"q": q, "opts": o, "ans": a, "why": w} for q, o, a, w in QUIZ_BANK]) + """;
 const QUIZ_WEEK = Math.floor((Date.now() / 864e5 + 3) / 7); window.EKO_QUIZ_WEEK = QUIZ_WEEK;  // changes every Monday
 const QUIZ = (() => { const n = QUIZ_BANK.length, sets = Math.floor(n / 3), k = (QUIZ_WEEK % sets) * 3; return QUIZ_BANK.slice(k, k + 3).map((x, j) => { const r = (QUIZ_WEEK + j + k) % x.opts.length; const opts = x.opts.slice(r).concat(x.opts.slice(0, r)); return { q: x.q, opts, ans: (x.ans - r + opts.length) % opts.length, why: x.why }; }); })();"""
 
-# ---------------------------------------------------------------------------
-# Page banners HCC supplied (design route -> [image, object-position, colour wash]).
-# The design had two scripts both setting the banner photo (v85 and v86); they kept
-# undoing each other, so the photo flickered. v86 now owns the photo on every page.
-BANNERS = {
-    "who": ["/eko/content/banners/who-we-are.webp", "right center", "narrow"],
-    "leadOrg": ["/eko/content/banners/organisation-structure.webp", "right center", "narrow"],
-}
+# Page banners (data/banners.json). v86 owns the banner photo on every page (no flicker).
+BANNERS = {k: [v["image"], v["position"], v["wash"]] for k, v in data("banners").items()}
 BANNERS_JS = "".join(f"PIC[{_json.dumps(k)}] = {_json.dumps(v)}; " for k, v in BANNERS.items()) + r"""window.__bn86 = PIC;
   // Draw each page's own banner photo in the first HTML (no old photo first, then a swap),
   // and fetch them all early so moving between pages shows the photo straight away.
@@ -279,36 +186,39 @@ BANNERS_JS = "".join(f"PIC[{_json.dumps(k)}] = {_json.dumps(v)}; " for k, v in B
   if ('requestIdleCallback' in window) requestIdleCallback(preload, { timeout: 4000 }); else setTimeout(preload, 1500);
   function banner86() {"""
 
-# Toolkit: Newsletters (Google Drive links)
-NEWSLETTERS = [
-    ("Quality Chronicles · Issue 2", "How Goblej cut consumer complaints by more than 70%", "quality-chronicles-goblej", "https://drive.google.com/file/d/1fQTkqpf8Aei_C2GQrawpUhsUNCkWNpm0/view"),
-    ("She Thrives · Newsletter 2026", "Women in Supply Chain: cover story, frontline stories and women leads", "she-thrives-2026", "https://drive.google.com/file/d/14FxGXMPXW1KZwZiY1-QLmVBNYpnhX9n1/view"),
-    ("She Thrives · Q2 2026", "Quarterly edition celebrating women across our integrated supply chain", "she-thrives-q2", "https://drive.google.com/file/d/1ANeRdqqx64-ggQ_FjZg8QBVGei4pnmGo/view"),
-    ("She Thrives · Warehouse Champion", "Women in Supply Chain: on the warehouse floor", "she-thrives-warehouse-champion", "https://drive.google.com/file/d/1AspZg3nuB9dm8cdLCNKtt1lmdTaByLft/view"),
-    ("Quality Chronicles · Issue 3", "How Avinya improved pulp quality and consistency in Minute Maid Pulpy Orange", "quality-chronicles-pulpy-orange", "https://drive.google.com/file/d/1_Fjbvd7GylXYnsdlFvBe-1Em3wreorvN/view"),
-    ("Quality Chronicles", "How Vijayawada fixed the closure mold issue", "quality-chronicles-closure-mold", "https://drive.google.com/file/d/1M42L8tLfLlnkDJfy9FDPE9Q7P7k5-sbv/view"),
-]
+# Toolkit › Newsletters (data/newsletters.json)
+NEWSLETTERS = [(x["label"], x["title"], x["thumbnail"], x["link"]) for x in data("newsletters")]
 _ARW = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>'
 NEWS_HTML = ('<section class="rv tk-sec" id="tk-newsletters">${secH(\'Newsletters\', { chip: \'%d issues\', sub: \'Quality Chronicles and She Thrives. Each opens on Google Drive.\' })}<div class="eko-nl">' % len(NEWSLETTERS)
     + "".join(f'<a class="eko-nl-c" href="{u}" target="_blank" rel="noopener"><span class="eko-nl-im"><img src="/eko/content/newsletters/{f}.webp" alt="" loading="lazy"></span><span class="eko-nl-b"><small>{k}</small><strong>{t}</strong><span class="eko-nl-go">Read on Google Drive {_ARW}</span></span></a>' for k, t, f, u in NEWSLETTERS)
     + '</div></section>')
 
-# Who we are: values stories (videos on the HCC CDN; each opens in the video popup)
-VALUE_STORIES = [("Avinash", "HCCB_Avinash_Leaders%20Story.mp4", "Leader’s story"), ("Bratin", "HCCB_Bratin_Story_v1.mp4", ""), ("Girish", "HCCB_Girish_Story.mp4", ""),
-    ("Harsh", "HCCB_Harsh_Story_v1.mp4", ""), ("Hemant", "HCCB_Hemant_Story_v1.mp4", ""), ("Himanshu", "HCCB_Himanshu_Story_v1.mp4", ""),
-    ("Pooja", "HCCB_Pooja_Story_v1.mp4", ""), ("Ritesh", "HCCB_Ritesh_Story_v1.mp4", ""), ("Shalini", "HCCB_Shalini_Story_v1.mp4", ""),
-    ("Sunaina", "HCCB_Sunaina_Story_v1.mp4", ""), ("Vinay", "HCCB_Vinay_Story_v1.mp4", ""), ("Yogi", "HCCB_Yogi_Story_v1.mp4", "")]
-_VS = "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/values/"
+# Who we are › Values in action (data/value-stories.json)
+_VSD = data("value-stories")
+_VS = _VSD["videoBase"]
+VALUE_STORIES = [(x["name"], x["file"], x["label"]) for x in _VSD["stories"]]
 _PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
 _CHEV = lambda d: f'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{"M15 6l-6 6 6 6" if d < 0 else "M9 6l6 6-6 6"}"/></svg>'
 WHO_STORIES = ('<section class="eko-vs"><div class="ab76-in"><div class="eko-vs-h"><div><span class="ab76-eyb">Values in action</span><h2>Our people, our values</h2>'
-    '<p>Twelve colleagues on what Own, Grow and Win look like in their work.</p></div>'
+    f'<p>{len(VALUE_STORIES)} colleagues on what Own, Grow and Win look like in their work.</p></div>'
     f'<div class="eko-vs-nav"><button type="button" data-eko-scroll="-1" aria-label="Previous stories">{_CHEV(-1)}</button><button type="button" data-eko-scroll="1" aria-label="More stories">{_CHEV(1)}</button></div></div>'
     '<div class="eko-vs-row" data-eko-row>'
-    + "".join(f'<button type="button" class="eko-vs-c" data-eko-video="{_VS}{f}" data-eko-title="{n}’s story"><span class="eko-vs-im"><video src="{_VS}{f}#t=2" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video><span class="eko-vs-play">{_PLAY}</span></span><span class="eko-vs-n"><strong>{n}</strong><small>{k or "Values story"}</small></span></button>' for n, f, k in VALUE_STORIES)
+    + "".join(f'<button type="button" class="eko-vs-c" data-eko-video="{_VS}{f}" data-eko-title="{n}’s story"><span class="eko-vs-im"><video src="{_VS}{f}#t=2" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video><span class="eko-vs-play">{_PLAY}</span></span><span class="eko-vs-n"><strong>{n}</strong><small>{k}</small></span></button>' for n, f, k in VALUE_STORIES)
     + '</div></div></section>')
 
+# Message from the leaders (data/leadership.json)
+CEO = data("leadership")["ceoMessage"]
+
 JS = [
+    # Top Five: after the 5th story the section stays for a little longer, so it can be read
+    ("top five: hold the last story", "27-app.js", "LIT:const p = st.progress * (n - 1), i = Math.round(p);", "const p = Math.min(n - 1, st.progress * (n - 1 + 1.5)), i = Math.round(p);", 1),
+    ("top five: hold time in the timeline", "27-app.js", "LIT:          tl.to(odo, { yPercent: -(100 / n) * (i + 1), duration: 0.3, ease: 'power3.inOut' }, i + 0.35);\n        }\n",
+     "          tl.to(odo, { yPercent: -(100 / n) * (i + 1), duration: 0.3, ease: 'power3.inOut' }, i + 0.35);\n        }\n        tl.to({}, { duration: 1.5 }, n - 1);\n", 1),
+    ("top five: tabs jump to the right story", "27-app.js", "LIT:(dk._st.end - dk._st.start) * (i / (n - 1)) + 2", "(dk._st.end - dk._st.start) * (i / (n - 1 + 1.5)) + 2", 1),
+    # Induction player: one video, so no "2 of 4" ring and no chapter strip
+    ("induction: seen list", "27-app.js", "LIT:seen: [0, 1] };", "seen: [0] };", 1),
+    # Induction videos from data/induction-videos.json
+    ("induction videos", "25-app.js", r"const KIT_VIDEOS = \[\n.*?\n\];", lambda m: KIT_VIDEOS_JS, 1),
     # Journey of Happiness: the page only follows the journey when the person moved it
     # (click, key, touch, play). Before, a scroll the journey made by itself while loading
     # could throw the About page down to the middle of the journey.
@@ -319,7 +229,7 @@ JS = [
     ("banners: v78 leaves pages v86 owns alone", "31-v78.js", "LIT:if (V7.team && /^(leadTeam|leadMsg|leadership)$/.test(r)) {", "if (V7.team && /^(leadTeam|leadMsg|leadership)$/.test(r) && !(window.__bn86 && window.__bn86[r] && window.__bn86[r][0])) {", 1),
     # CEO message of the month
     ("CEO message", "*", "LIT:Sample message. The monthly note from the CEO appears here, in two or three lines, with a link to the full message and a short video.",
-     "Every bottle we ship starts with someone on this team. Let’s keep raising the bar, together.", 3),
+     CEO["text"].replace("'", "’"), 3),
     # Who we are: Own / Grow / Win pin while scrolling (bridge.js drives the active tab and the parallax)
     ("values: scroll wrapper open", "41-v86.js", 'LIT:<div class="v86-vals" data-v86-vals><div class="v86-pick"', '<div class="v86-vals eko-vscroll" data-v86-vals><div class="eko-vpin"><div class="v86-pick"', 1),
     ("values: scroll wrapper close", "41-v86.js", "LIT:<div data-v86-det aria-live=\"polite\">${valDetail(0)}</div></div>`;", "<div data-v86-det aria-live=\"polite\">${valDetail(0)}</div><span class=\"eko-vprog\" aria-hidden=\"true\"><i></i></span></div></div>`;", 1),
@@ -633,6 +543,31 @@ html body .eko-vscroll .eko-vhead{translate:0 calc(var(--pp,0) * -40px)}
 html body .eko-vscroll .eko-vbh{translate:0 calc(var(--pp,0) * 36px)}
 @media (max-width:900px),(max-height:620px){html body .eko-vscroll{height:auto}html body .eko-vpin{position:static}html body .eko-vprog{display:none}}
 @media (prefers-reduced-motion:reduce){html body .eko-vscroll .eko-vnum,html body .eko-vscroll .eko-vhead,html body .eko-vscroll .eko-vbh{translate:none}}
+
+
+/* Top Five: room to stay on the 5th story */
+html body .nhn-deck:not(.nhn107){height:calc(var(--n) * 85vh + 120vh)}
+
+/* Induction player with a single video */
+html[data-kit1] .nhk7-strip,html[data-kit1] .nhk7-now,html[data-kit1] .nhk7-prog,html[data-kit1] [data-nh-k7tab="videos"]{display:none!important}
+
+/* Who we are: every section is a sheet with a curved top that slides over the one before
+   (like Our vision), coloured from the homepage palette so each part reads on its own. */
+html[data-r94="who"] main.pg4>section:not(.bn):not(.wh76-vis){position:relative!important;z-index:1!important;isolation:isolate;margin:-40px 0 0!important;padding-top:clamp(84px,7.5vw,116px)!important;padding-bottom:clamp(92px,8vw,124px)!important;background:transparent!important;box-shadow:none!important;clip-path:none!important;border-radius:0!important}
+html[data-r94="who"] main.pg4>section:not(.bn):not(.wh76-vis)::before{content:""!important;display:block!important;position:absolute!important;z-index:-1!important;top:0!important;bottom:0!important;left:calc(50% - 50vw)!important;right:calc(50% - 50vw)!important;background:var(--who-bg,#fff)!important;border-radius:40px 40px 0 0!important;box-shadow:0 -18px 30px -24px rgba(0,0,0,.28)!important;pointer-events:none!important;opacity:1!important;transform:none!important}
+html[data-r94="who"] main.pg4>section.eko-why{--who-bg:#0d0b0a}
+html[data-r94="who"] main.pg4>section.eko-vvb{--who-bg:#FFF3DD}
+html[data-r94="who"] main.pg4>section.wh76-val{--who-bg:#FFFCF6}
+html[data-r94="who"] main.pg4>section.wh76-vb{--who-bg:#F1F1F3}
+html[data-r94="who"] main.pg4>section.eko-vs{--who-bg:#E2F7F7}
+html[data-r94="who"] main.pg4>section.wh76-cta,html[data-r94="who"] main.pg4>section:last-of-type:not(.eko-vs){--who-bg:#FFFFFF}
+html[data-r94="who"] main.pg4>section.eko-why .eko-why-g{margin-top:0}
+html[data-r94="who"] .eko-vvb h2{margin-bottom:clamp(28px,3.4vw,48px)!important}
+html[data-r94="who"] .eko-vvb-line{margin-top:clamp(28px,3vw,44px)}
+/* Three words we live by: steady gap between the intro and Own / Grow / Win */
+html[data-r94="who"] .wh76-val .v85-vsub{margin:10px 0 0!important}
+html[data-r94="who"] .wh76-val .eko-vscroll{margin-top:clamp(28px,3vw,44px)!important}
+html[data-r94="who"] .eko-vpin .v86-pick{margin:0 0 18px!important;padding-top:6px}
 
 /* Toolkit players (Home + Toolkit page): the v109 black card, with the picture fading into it */
 html body .nh .nhk7-scr{background:#16120F}
