@@ -657,3 +657,94 @@ html body{background-color:var(--ftr-under,#fff)!important;background-image:line
 html body:not(.r-home) footer.ftr{margin-top:0!important}
 body.v82-tr main.pg4 .bn,html body main.pg4>section.lf48.v81-box{margin-top:calc(-1 * var(--hdr-h,82px))!important}
 """
+
+# Memory game: a flip only repaints the cards, not the whole Home page (the full re-render flashed the old layout)
+_MEM_PAINT = r"""function memPaint() {
+  const m = S.mem, grids = document.querySelectorAll('.mem');
+  if (!m || !grids.length) { keep(renderMain); return; }
+  let ok = true;
+  grids.forEach((g) => {
+    const bs = g.querySelectorAll('.mc'); if (bs.length !== m.cards.length) { ok = false; return; }
+    bs.forEach((b, i) => {
+      const c = m.cards[i], on = m.open.includes(i) || m.matched.includes(c.k), was = b.classList.contains('on');
+      b.classList.toggle('ok', m.matched.includes(c.k));
+      if (on === was) return;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? c.k : 'Hidden card ' + (i + 1));
+      b.innerHTML = on ? `<span class="mb" style="--bc:${MEM_BRANDS[c.k][0]};--bt:${MEM_BRANDS[c.k][1]}"><b>${c.k}</b></span>` : `<span>${ic('sparkle', 22)}</span>`;
+    });
+    const won = m.matched.length === MEM_ICONS.length, n = g.parentElement && g.parentElement.querySelector('.note[aria-live]');
+    if (n) n.textContent = won ? 'All matched in ' + m.moves + ' moves.' : 'Moves: ' + m.moves;
+  });
+  if (!ok) keep(renderMain);
+}
+function memFlip(i) {"""
+JS += [
+    ("memory game: repaint only the cards", "25-app.js", "LIT:function memFlip(i) {", _MEM_PAINT, 1),
+    ("memory game: flip uses the repaint", "25-app.js", "LIT:m.lock = true; keep(renderMain); setTimeout(() => { m.open = []; m.lock = false; keep(renderMain); }, 750); ",
+     "m.lock = true; memPaint(); setTimeout(() => { m.open = []; m.lock = false; memPaint(); }, 750); ", 1),
+]
+JS += [
+    ("memory game: last repaint", "25-app.js", "LIT:  }\n  keep(renderMain);\n}\nfunction v4Games", "  }\n  memPaint();\n}\nfunction v4Games", 1),
+]
+
+# Heading end words in the brand gradient (bridge.js marks the last word with .eko-gw)
+CSS += """
+html body .eko-gw,html body .fh h2 em{background:linear-gradient(96.24deg,#F50002 1.06%,#FD6310 33.64%,#B49D73 55.91%,#6BCE7F 83.77%,#6AC6CD 99.99%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;font-style:normal!important;padding-right:.04em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+html body .eko-gw-lt .eko-gw{background:linear-gradient(96.24deg,#FFFFFF 0%,#FFE3C4 45%,#F9CA7A 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+/* Quiz: the wrong pick stays readable on its pale red */
+html body .gm .op.no,html body .gm .op.no *{color:#B3121A!important;-webkit-text-fill-color:#B3121A!important}
+html body .gm .op.no svg{stroke:#B3121A!important}
+/* Less space above: New joiners, On the Conveyor, Engagement zone, Presence in India, Leader messages archive */
+html body .nhmix section.fold.f-games,html body .nhmix .v20s section.fold.f-games,html body section.fold.f-india,html body section.fold.f-conv,html body section.nh-sec.nh-join{padding-top:clamp(64px,5.5vw,96px)!important}
+html body section.nh-join .nhj6-st{padding-top:0!important;align-items:flex-start!important}
+html body main.pg4>section.lm91-arch{padding-top:clamp(56px,4.5vw,80px)!important}
+html body section.lm91-arch .lm91-ah{padding-top:0!important}
+"""
+
+# Video rows (brand films, values stories): inside the page width, centred, 3 per view (1 on phones), ‹ › only when there are more
+CSS += """
+html body .f-brands .sl{container-type:inline-size;width:min(100% - 56px,var(--fwmax,1240px) - 56px);margin-inline:auto;overflow:hidden;padding:20px 0 70px;margin-top:-20px;margin-bottom:-70px}
+html body .f-brands .sl-track{padding-inline:0!important;gap:24px!important}
+html body .f-brands .sl-track>.bc4{flex:0 0 calc((100cqw - 48px) / 3)!important;border-radius:28px}
+html body .f-brands[data-eko-more="0"] .sl-nav,html body .f-brands[data-eko-more="0"] .sl-prog{display:none!important}
+html body .f-brands .sl-prog{width:min(100% - 56px,var(--fwmax,1240px) - 56px);margin-inline:auto}
+html body .eko-vs-row{margin-right:0!important;padding-right:0!important;grid-auto-columns:calc((100% - 36px) / 3)!important;gap:18px!important}
+html body .eko-vs[data-eko-more="0"] .eko-vs-nav{display:none!important}
+@media (max-width:760px){
+ html body .f-brands .sl{width:calc(100% - 40px)}
+ html body .f-brands .sl-track>.bc4{flex-basis:100cqw!important}
+ html body .eko-vs-row{grid-auto-columns:100%!important}
+ html body .eko-vs[data-eko-more="1"] .eko-vs-nav{display:flex!important}
+}
+"""
+JS += [
+    # Journey of Happiness: scrollIntoView / focus inside the frame must not scroll the About page
+    ("journey: keep the frame's scrolling inside the frame", "48-v94.js",
+     "LIT:['pointerdown', 'keydown', 'touchstart'].forEach((t) => w.addEventListener(t, jyMark, true));",
+     "['pointerdown', 'keydown', 'touchstart'].forEach((t) => w.addEventListener(t, jyMark, true)); "
+     "try { const EP = w.Element.prototype, HP = w.HTMLElement.prototype, of = HP.focus; "
+     "EP.scrollIntoView = function (o) { try { const r = this.getBoundingClientRect(), blk = (o && o.block) || 'start'; "
+     "const top = w.scrollY + r.top - (blk === 'center' ? (w.innerHeight - r.height) / 2 : blk === 'end' ? w.innerHeight - r.height : 0); "
+     "w.scrollTo({ top, behavior: (o && o.behavior) || 'auto' }); } catch (er) { /* ignore */ } }; "
+     "HP.focus = function (o) { return of.call(this, Object.assign({}, o || {}, { preventScroll: true })); }; } catch (er) { /* ignore */ }", 1),
+]
+
+# Welcome form › Location: the office names exactly as in the HCCB Holiday list PDF (design/content/holidays-2026.json),
+# so the location a person picks is the one their holidays come from.
+_HOL_OFFICES = list(json.loads((HERE / "content" / "holidays-2026.json").read_text(encoding="utf-8"))["offices"].keys())
+JS += [
+    ("welcome form: locations from the holiday list", "25-app.js", r"const ONB_LOCS = \[[^\]]*\];",
+     lambda m: "const ONB_LOCS = " + json.dumps(_HOL_OFFICES, ensure_ascii=False) + ";", 1),
+    ("welcome form: no made-up default location", "25-app.js", "LIT:loc: S.onb.loc || 'Bengaluru head office' });",
+     "loc: S.onb.loc || window.EKO_MY_OFFICE || '' });", 1),
+    ("welcome form: placeholder when the office is not known", "25-app.js",
+     "LIT:<select class=\"fld\" data-in-sel=\"loc\" aria-label=\"Location\">${ONB_LOCS.map(",
+     "<select class=\"fld\" data-in-sel=\"loc\" aria-label=\"Location\">${o.loc ? '' : '<option value=\"\" selected disabled>Choose your location</option>'}${ONB_LOCS.map(", 1),
+]
+CSS += """
+html body .eko-hol-chk{margin:6px 0 0;font:400 .92rem/1.5 var(--fb,inherit);color:#6E6862}
+html body .eko-hol-chk b{color:#16120F;font-weight:600}
+"""
+CSS += """
+html body .eko-gw-wm .eko-gw{background:linear-gradient(96.24deg,#F50002 1.06%,#FD6310 60%,#E5400B 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+"""

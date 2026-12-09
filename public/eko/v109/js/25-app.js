@@ -1767,15 +1767,33 @@ const QUIZ = (() => { const n = QUIZ_BANK.length, sets = Math.floor(n / 3), k = 
 const MEM_BRANDS = { 'Coca-Cola': ['#F50002', '#FFFFFF'], 'Thums Up': ['#343434', '#FFFFFF'], 'Sprite': ['#6BCE7F', '#FFFFFF'], 'Fanta': ['#E48040', '#FFFFFF'], 'Limca': ['#6BCE7F', '#343434'], 'Maaza': ['#F49900', '#343434'], 'Kinley': ['#343434', '#FFFFFF'], 'Schweppes': ['#D7B959', '#1A1A1A'], 'Minute Maid': ['#E48040', '#FFFFFF'], 'Charged': ['#141414', '#D7B959'], 'Rimzim': ['#F50002', '#FFFFFF'], 'smartwater': ['#343434', '#FFFFFF'] };
 const MEM_ICONS = [];
 function memInit() { const pool = Object.keys(MEM_BRANDS).sort(() => Math.random() - 0.5).slice(0, 6); MEM_ICONS.length = 0; MEM_ICONS.push(...pool); const a = MEM_ICONS.concat(MEM_ICONS).map((k) => ({ k })); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } S.mem = { cards: a, open: [], matched: [], moves: 0, lock: false }; }
+function memPaint() {
+  const m = S.mem, grids = document.querySelectorAll('.mem');
+  if (!m || !grids.length) { keep(renderMain); return; }
+  let ok = true;
+  grids.forEach((g) => {
+    const bs = g.querySelectorAll('.mc'); if (bs.length !== m.cards.length) { ok = false; return; }
+    bs.forEach((b, i) => {
+      const c = m.cards[i], on = m.open.includes(i) || m.matched.includes(c.k), was = b.classList.contains('on');
+      b.classList.toggle('ok', m.matched.includes(c.k));
+      if (on === was) return;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? c.k : 'Hidden card ' + (i + 1));
+      b.innerHTML = on ? `<span class="mb" style="--bc:${MEM_BRANDS[c.k][0]};--bt:${MEM_BRANDS[c.k][1]}"><b>${c.k}</b></span>` : `<span>${ic('sparkle', 22)}</span>`;
+    });
+    const won = m.matched.length === MEM_ICONS.length, n = g.parentElement && g.parentElement.querySelector('.note[aria-live]');
+    if (n) n.textContent = won ? 'All matched in ' + m.moves + ' moves.' : 'Moves: ' + m.moves;
+  });
+  if (!ok) keep(renderMain);
+}
 function memFlip(i) {
   if (!S.mem) memInit(); const m = S.mem;
   if (m.lock || m.open.includes(i) || m.matched.includes(m.cards[i].k)) return;
   m.open.push(i);
   if (m.open.length === 2) {
     m.moves++; const [a, b] = m.open;
-    if (m.cards[a].k === m.cards[b].k) { m.matched.push(m.cards[a].k); m.open = []; if (m.matched.length === MEM_ICONS.length) toast('You matched them all in ' + m.moves + ' moves'); } else { m.lock = true; keep(renderMain); setTimeout(() => { m.open = []; m.lock = false; keep(renderMain); }, 750); return; }
+    if (m.cards[a].k === m.cards[b].k) { m.matched.push(m.cards[a].k); m.open = []; if (m.matched.length === MEM_ICONS.length) toast('You matched them all in ' + m.moves + ' moves'); } else { m.lock = true; memPaint(); setTimeout(() => { m.open = []; m.lock = false; memPaint(); }, 750); return; }
   }
-  keep(renderMain);
+  memPaint();
 }
 function v4Games() {
   const z = S.qz; const q = QUIZ[z.i]; if (!S.mem) memInit(); const m = S.mem;
@@ -2090,8 +2108,8 @@ function fizzTransition(x, y, mid, done) {
 }
 
 /* ---------- first visit popup: screen 1 is the welcome message with the form ---------- */
-const ONB_LOCS = ['Bengaluru head office', 'Gurugram corporate office', 'Bidadi plant, Karnataka', 'Wada plant, Maharashtra', 'Ameenpur plant, Telangana', 'Siddipet plant, Telangana', 'Goblej plant, Gujarat', 'Nemam plant, Tamil Nadu', 'South zone office', 'West zone office'];
-Object.assign(S.onb, { name: EKO_ME.name, desig: S.onb.desig || EKO_ME.jobTitle || 'Manager, Commercial Excellence', loc: S.onb.loc || 'Bengaluru head office' });
+const ONB_LOCS = ["Adilabad", "Ahmedabad", "Ameenpur", "Anantapur", "Angul", "Atmakuru", "Aurangabad", "Aurangabad Depot", "Bandhitimmapur", "Bangalore", "Bangalore Support Center", "Baroda", "Baroda Depot", "Belgaum", "Berhampur", "Bharuch Upcountry", "Bhopal City Office", "Bhopal Plant", "Bhopal Upcountry", "Bhubaneshwar", "Bidadi DC", "Bidadi Greenfield", "Bidadi Plant", "Calicut Depot", "Chennai", "Chennai Upcountry", "Chittoor", "Cochin Depot", "Cochin Sales Office", "Coimbatore Depot", "Cuttack", "Devaryamjal Depot", "Devenegere", "Dharwad", "Ghatkesar", "Goa Depot", "Goa Plant", "Goblej", "Goblej Plant", "Gulbarga Depot", "Guntur", "Hassan", "Hospet", "Hosur", "Hubli", "Hyderabad Upcountry", "Indore Depot", "Indore Upcountry", "Jalgaon", "Kadapa", "Karimnagar", "Khurda", "Kolhapur", "Krishna", "Kurnool", "Latur", "Lote", "Madurai Depot", "Mahaboobnagar", "Mancheriyal", "Mangalore Depot", "Medak", "Mehsana", "Moula-Ali Depot", "Mumbai", "Mumbai - KDMC", "Mysore Depot", "Nalgonda", "Nanded", "Nashik", "Nelamangala Depot", "Nellore", "Nemam", "Nizamabad", "North Goa", "Odisha", "Palghar", "Pondicherry Depot", "Prakasam", "Pune", "Pune Plant", "Raigad", "Ratnagiri", "Redhills", "Rest of Guntur", "Rest of Krishna", "Rourkela Depot", "Salem Depot", "Satara", "Shamshabad", "Solapur", "South Goa", "South Karnataka", "Srikakulam Depot", "Srikalahasthi", "Surat", "Surat Sales Office", "Surat Upcountry", "Suryapet", "Tanjore", "Thane", "Tirunelveli Depot", "Tirupati", "Trichy Depot", "Trivandrum Depot", "Vapi", "Vashi", "Vellore", "Vijayanagaram", "Vijayawada Sales Office", "Vizag Plant", "Vizag Sales Office", "Vizag Upcountry", "Wada", "Warangal", "Zonal Office - Andhra Pradesh", "Zonal Office - Gujarat, Rajasthan & MP", "Zonal Office - Karnataka & Kerala", "Zonal Office - Maharashtra & Goa", "Zonal Office - Tamil Nadu"];
+Object.assign(S.onb, { name: EKO_ME.name, desig: S.onb.desig || EKO_ME.jobTitle || 'Manager, Commercial Excellence', loc: S.onb.loc || window.EKO_MY_OFFICE || '' });
 function onbHtml() {
   const o = S.onb, st = Math.min(o.step, 2), N = 3;
   const dots = `<div class="onb-dots" aria-label="Step ${st + 1} of ${N}">${Array.from({ length: N }, (_, i) => `<i class="${i === st ? 'on' : i < st ? 'dn' : ''}"></i>`).join('')}</div>`;
@@ -2100,7 +2118,7 @@ function onbHtml() {
     <div class="onb-f onb-f2"><label>Full name<input class="fld" data-in-txt="name" value="${esc(o.name)}" aria-label="Full name"></label>
     <label>Designation<input class="fld" data-in-txt="desig" value="${esc(o.desig)}" aria-label="Designation"></label>
     <label>Function<select class="fld" data-in-sel="fn" aria-label="Function">${[['isc', 'Integrated Supply Chain'], ['commercial', 'Commercial'], ['enabling', 'Enabling Functions']].map((x) => `<option value="${x[0]}" ${o.fn === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></label>
-    <label>Location<select class="fld" data-in-sel="loc" aria-label="Location">${ONB_LOCS.map((x) => `<option ${o.loc === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div>`;
+    <label>Location<select class="fld" data-in-sel="loc" aria-label="Location">${o.loc ? '' : '<option value="" selected disabled>Choose your location</option>'}${ONB_LOCS.map((x) => `<option ${o.loc === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div>`;
   if (st === 1) body = `<span class="chip k">Upload your photo</span><h2>Add a photo</h2><p class="muted">A clear face photo helps colleagues find and recognise you. You can add it later.</p>
     <div class="onb-ph"><span class="onb-av ${o.photo ? 'has' : ''}" ${o.photo ? `style="background-image:url(${o.photo})"` : ''}>${o.photo ? '' : EKO_ME.initialsH}</span><label class="btn ghost sm"><input type="file" accept="image/*" data-in-file="photo" class="sr">${ic('plus', 16)} Choose a photo</label></div>`;
   if (st === 2) body = `<span class="chip k">Preferred language</span><h2>Choose your language</h2><p class="muted">${LANGS.length} languages are planned. English and Hindi have sample text here.</p>

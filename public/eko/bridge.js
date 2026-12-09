@@ -141,6 +141,7 @@
     var sig = JSON.stringify(body);
     if (sig === savedDetails) return;
     savedDetails = sig;
+    if (body.location && typeof holUse === 'function') holUse(body.location);
     api('/api/users/me/profile', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: sig })
       .then(function (r) { if (!r.ok) savedDetails = ''; }).catch(function () { savedDetails = ''; });
   }
@@ -381,7 +382,8 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-eko-scroll]'); if (!b) return;
     var sec = b.closest('section'), row = sec && sec.querySelector('[data-eko-row]'); if (!row) return;
-    row.scrollBy({ left: (+b.dataset.ekoScroll) * row.clientWidth * 0.85, behavior: 'smooth' });
+    var gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+    row.scrollBy({ left: (+b.dataset.ekoScroll) * (row.clientWidth + gap), behavior: 'smooth' });
   });
 
   /* ---------- Who we are: Own / Grow / Win follow the scroll ---------- */
@@ -546,6 +548,19 @@
       .then(holApply).catch(function () { /* keep the design's sample dates */ });
   }
   var holPick = null; try { holPick = localStorage.getItem(HOL_KEY); } catch (e) { /* ignore */ }
+  // One location everywhere: the welcome form, the profile and the holidays all use the PDF's office names.
+  var AZ_OFFICE = ME.workLocation || ME.city || '';
+  var HAS_LOCS = typeof ONB_LOCS !== 'undefined';
+  var MY_OFFICE = HAS_LOCS ? holMatch(AZ_OFFICE, ONB_LOCS) : null;
+  window.EKO_MY_OFFICE = MY_OFFICE || '';
+  if (HAS_LOCS && typeof S !== 'undefined' && S.onb && ONB_LOCS.indexOf(S.onb.loc) < 0) S.onb.loc = MY_OFFICE || '';
+  if (holPick && HAS_LOCS && ONB_LOCS.indexOf(holPick) < 0) holPick = null;
+  if (!holPick && HAS_LOCS && S.onb && S.onb.loc && S.onb.loc !== MY_OFFICE) holPick = S.onb.loc;
+  function holUse(office) {
+    holPick = office && office !== MY_OFFICE ? office : null;
+    try { if (holPick) localStorage.setItem(HOL_KEY, holPick); else localStorage.removeItem(HOL_KEY); } catch (er) { /* ignore */ }
+    if (office !== HOL.office) holLoad(holPick);
+  }
   holLoad(holPick);
 
   function holFmt(iso) { var d = parseISO(iso); return { d: d.getDate(), m: MON[d.getMonth()], dow: DOW[dowOf(d)] }; }
@@ -554,9 +569,12 @@
     var next = list.filter(function (h) { return h.date >= today; })[0];
     var months = {}; list.forEach(function (h) { var k = h.date.slice(0, 7); (months[k] = months[k] || []).push(h); });
     var opts = (HOL.offices || []).map(function (o) { return '<option value="' + esc(o) + '"' + (o === HOL.office ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('');
+    var prof = S.onb && S.onb.loc;
     var head = HOL.office
-      ? '<p class="eko-hol-at">Showing the ' + HOL.year + ' holidays for <b>' + esc(HOL.office) + '</b>' + (holPick ? ' (picked by you)' : ME.workLocation ? ', your office in Microsoft 365' : '') + '.</p>'
-      : '<p class="eko-hol-at">We couldn’t match your office' + (ME.workLocation ? ' (“' + esc(ME.workLocation) + '”)' : '') + ' to the holiday list. Pick your office below.</p>';
+      ? '<p class="eko-hol-at">Showing the ' + HOL.year + ' holidays for <b>' + esc(HOL.office) + '</b>.</p>'
+      : '<p class="eko-hol-at">We couldn’t match your office to the holiday list. Pick your office below.</p>';
+    head += '<p class="eko-hol-chk">Location in your profile: <b>' + (prof ? esc(prof) : 'not set') + '</b> · Office in Microsoft 365: <b>' + (AZ_OFFICE ? esc(AZ_OFFICE) : 'not set') + '</b>' +
+      (AZ_OFFICE ? (MY_OFFICE ? ' (matches “' + esc(MY_OFFICE) + '” in the holiday list)' : ' (not in the holiday list)') : '') + '</p>';
     var body = HOL.office ? Object.keys(months).map(function (k) {
       var y = +k.slice(0, 4), m = +k.slice(5, 7) - 1;
       return '<div class="eko-hol-m"><h3>' + MON[m] + ' <span>' + y + '</span></h3><ul>' + months[k].map(function (h) {
@@ -573,13 +591,13 @@
   };
   document.addEventListener('change', function (e) {
     var sel = e.target.closest && e.target.closest('[data-eko-hol-office]'); if (!sel || !sel.value) return;
-    holPick = sel.value; try { localStorage.setItem(HOL_KEY, holPick); } catch (er) { /* ignore */ }
-    holLoad(holPick);
+    if (S.onb) S.onb.loc = sel.value;
+    holUse(sel.value); saveDetails();
   });
   document.addEventListener('click', function (e) {
     if (!(e.target.closest && e.target.closest('[data-eko-hol-reset]'))) return;
-    holPick = null; try { localStorage.removeItem(HOL_KEY); } catch (er) { /* ignore */ }
-    holLoad(null);
+    if (S.onb && MY_OFFICE) S.onb.loc = MY_OFFICE;
+    holUse(null); if (MY_OFFICE) saveDetails();
   });
   if (typeof PAGES !== 'undefined') PAGES.push({ t: 'Holiday list', go: '/holidays', icon: 'calendar', col: 'b-red', d: 'Festival and national holidays for your office' });
   if (S.route === 'holidays' || (typeof parseHash === 'function' && parseHash().p === 'holidays')) { try { route(); } catch (e) { /* ignore */ } }
@@ -615,6 +633,93 @@
   window.addEventListener('resize', layoutSync);
   window.addEventListener('hashchange', function () { [60, 400, 1200].forEach(function (t) { setTimeout(layoutSync, t); }); });
   [0, 300, 1500].forEach(function (t) { setTimeout(layoutSync, t); });
+
+
+  /* ---- re-renders: the design's small after-render fixes run in the same frame, so the old layout never flashes ---- */
+  (function () {
+    var base = window.renderMain; if (typeof base !== 'function' || base.__ekoSync) return;
+    var wrapped = function () {
+      var st = window.setTimeout, ct = window.clearTimeout, q = [], seq = 0, depth = 0;
+      window.setTimeout = function (fn, ms) {
+        if (typeof fn === 'function' && (ms || 0) <= 120) { var id = -(++seq); q.push({ id: id, fn: fn, ms: ms || 0, args: [].slice.call(arguments, 2) }); return id; }
+        return st.apply(window, arguments);
+      };
+      window.clearTimeout = function (id) { if (id < 0) { q = q.filter(function (t) { return t.id !== id; }); return; } return ct.apply(window, arguments); };
+      try {
+        base.apply(this, arguments);
+        while (q.length && depth++ < 300) {
+          q.sort(function (a, b) { return a.ms - b.ms; });
+          var t = q.shift(); try { t.fn.apply(window, t.args); } catch (e) { setTimeout(function () { throw e; }); }
+        }
+      } finally { window.setTimeout = st; window.clearTimeout = ct; }
+    };
+    wrapped.__ekoSync = true; window.renderMain = wrapped;
+  })();
+
+
+  /* ---- section headings: the last word in the brand gradient ---- */
+  var GW_SKIP = '.bn,.ld-tx,.ld,.modal,.side,.eko-pop,.pop,[class*="hero"],.login,footer';
+  function bgTone(el) {
+    for (var e = el; e && e !== document.body; e = e.parentElement) {
+      var cs = getComputedStyle(e), c = cs.backgroundColor, im = cs.backgroundImage, m = null, hex = false;
+      if (im && im !== 'none' && !/url\(/.test(im)) { m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(im) || ((hex = true) && /#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(im)); }
+      if (!m && solid(c)) { hex = false; m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c); }
+      if (m) {
+        var R = parseInt(m[1], hex ? 16 : 10), G = parseInt(m[2], hex ? 16 : 10), B = parseInt(m[3], hex ? 16 : 10), L = (0.2126 * R + 0.7152 * G + 0.0722 * B) / 255;
+        if (R > 170 && G < 90) return 'red';
+        if (L < 0.82 && G > R + 30) return 'cool';
+        return '';
+      }
+    }
+    return '';
+  }
+  function gwApply() {
+    var hs = document.querySelectorAll('#main h2, main h2');
+    for (var k = 0; k < hs.length; k++) {
+      var h = hs[k];
+      if (h.closest(GW_SKIP) || h.querySelector('em,.grad,.eko-gw')) continue;
+      var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, null), n, last = null;
+      while ((n = w.nextNode())) if (/\S/.test(n.data)) last = n;
+      if (!last) continue;
+      var m = /(\S+)(\s*)$/.exec(last.data); if (!m) continue;
+      var par = last.parentElement;
+      if (par !== h && par.children.length === 0 && par.textContent.trim() === m[1]) par.classList.add('eko-gw');
+      else {
+        var word = last.splitText(m.index); if (m[2]) word.splitText(m[1].length);
+        var sp = document.createElement('span'); sp.className = 'eko-gw'; word.parentNode.insertBefore(sp, word); sp.appendChild(word);
+      }
+      var tone = bgTone(h); h.classList.toggle('eko-gw-lt', tone === 'red'); h.classList.toggle('eko-gw-wm', tone === 'cool');
+    }
+  }
+  var gwT = 0;
+  new MutationObserver(function () { if (gwT) return; gwT = requestAnimationFrame(function () { gwT = 0; gwApply(); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  gwApply();
+
+
+  /* ---- video rows: how many cards, so ‹ › show only when there are more than fit ---- */
+  function vrowCount() {
+    document.querySelectorAll('#main .f-brands, #main .eko-vs').forEach(function (sec) {
+      var row = sec.querySelector('.sl-track, [data-eko-row]'); if (!row) return;
+      var n = row.children.length, per = innerWidth <= 760 ? 1 : 3;
+      sec.setAttribute('data-eko-more', n > per ? '1' : '0');
+    });
+  }
+  window.addEventListener('resize', vrowCount);
+  new MutationObserver(function () { requestAnimationFrame(vrowCount); }).observe(document.getElementById('main') || document.body, { childList: true });
+  [0, 400, 1500].forEach(function (t) { setTimeout(vrowCount, t); });
+  window.addEventListener('hashchange', function () { setTimeout(vrowCount, 300); });
+
+
+  /* ---- a page opens at the top: for a few seconds after opening, a scroll the person did not make is undone ---- */
+  var topGuard = 0, userMoved = false;
+  function armTop() { if (/[?&]s=/.test(location.search) || location.hash.length > 1 && !/^#\//.test(location.hash)) return; topGuard = performance.now() + 3000; userMoved = false; }
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { window.addEventListener(t, function () { userMoved = true; }, { capture: true, passive: true }); });
+  window.addEventListener('hashchange', function () { armTop(); });
+  window.addEventListener('scroll', function () {
+    if (!topGuard || userMoved || performance.now() > topGuard || scrollY < 2) return;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, { passive: true });
+  armTop();
 
   if (ME.welcome) history.replaceState(null, '', location.pathname === '/' ? '/home' : location.pathname);
 })();

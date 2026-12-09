@@ -61,7 +61,7 @@
     const fr = Q('iframe', run), pin = Q('.jy94-pin', run);
     Object.assign(jy, { run, fr, pin, max: 0 });
     const doc = jtpl(); if (!doc) return;
-    fr.addEventListener('load', () => { try { const w = fr.contentWindow; ['pointerdown', 'keydown', 'touchstart'].forEach((t) => w.addEventListener(t, jyMark, true)); } catch (e) { /* ignore */ } jyMeasure(); let n = 0; const t = setInterval(() => { jyMeasure(); if (++n > 16 || !run.isConnected) clearInterval(t); }, 500); });
+    fr.addEventListener('load', () => { try { const w = fr.contentWindow; ['pointerdown', 'keydown', 'touchstart'].forEach((t) => w.addEventListener(t, jyMark, true)); try { const EP = w.Element.prototype, HP = w.HTMLElement.prototype, of = HP.focus; EP.scrollIntoView = function (o) { try { const r = this.getBoundingClientRect(), blk = (o && o.block) || 'start'; const top = w.scrollY + r.top - (blk === 'center' ? (w.innerHeight - r.height) / 2 : blk === 'end' ? w.innerHeight - r.height : 0); w.scrollTo({ top, behavior: (o && o.behavior) || 'auto' }); } catch (er) { /* ignore */ } }; HP.focus = function (o) { return of.call(this, Object.assign({}, o || {}, { preventScroll: true })); }; } catch (er) { /* ignore */ } } catch (e) { /* ignore */ } jyMeasure(); let n = 0; const t = setInterval(() => { jyMeasure(); if (++n > 16 || !run.isConnected) clearInterval(t); }, 500); });
     fr.srcdoc = doc;
   }
   addEventListener('scroll', () => { if (jy.run) jySync(false); }, { passive: true });

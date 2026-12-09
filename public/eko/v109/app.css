@@ -8582,3 +8582,33 @@ html{background:var(--fwbg,#fff)}
 html body{background-color:var(--ftr-under,#fff)!important;background-image:linear-gradient(var(--fwbg,#fff),var(--fwbg,#fff))!important;background-repeat:no-repeat!important;background-size:100% calc(100% - var(--ftr-h,0px) + 2px)!important;background-position:top!important}
 html body:not(.r-home) footer.ftr{margin-top:0!important}
 body.v82-tr main.pg4 .bn,html body main.pg4>section.lf48.v81-box{margin-top:calc(-1 * var(--hdr-h,82px))!important}
+
+html body .eko-gw,html body .fh h2 em{background:linear-gradient(96.24deg,#F50002 1.06%,#FD6310 33.64%,#B49D73 55.91%,#6BCE7F 83.77%,#6AC6CD 99.99%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;font-style:normal!important;padding-right:.04em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+html body .eko-gw-lt .eko-gw{background:linear-gradient(96.24deg,#FFFFFF 0%,#FFE3C4 45%,#F9CA7A 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+/* Quiz: the wrong pick stays readable on its pale red */
+html body .gm .op.no,html body .gm .op.no *{color:#B3121A!important;-webkit-text-fill-color:#B3121A!important}
+html body .gm .op.no svg{stroke:#B3121A!important}
+/* Less space above: New joiners, On the Conveyor, Engagement zone, Presence in India, Leader messages archive */
+html body .nhmix section.fold.f-games,html body .nhmix .v20s section.fold.f-games,html body section.fold.f-india,html body section.fold.f-conv,html body section.nh-sec.nh-join{padding-top:clamp(64px,5.5vw,96px)!important}
+html body section.nh-join .nhj6-st{padding-top:0!important;align-items:flex-start!important}
+html body main.pg4>section.lm91-arch{padding-top:clamp(56px,4.5vw,80px)!important}
+html body section.lm91-arch .lm91-ah{padding-top:0!important}
+
+html body .f-brands .sl{container-type:inline-size;width:min(100% - 56px,var(--fwmax,1240px) - 56px);margin-inline:auto;overflow:hidden;padding:20px 0 70px;margin-top:-20px;margin-bottom:-70px}
+html body .f-brands .sl-track{padding-inline:0!important;gap:24px!important}
+html body .f-brands .sl-track>.bc4{flex:0 0 calc((100cqw - 48px) / 3)!important;border-radius:28px}
+html body .f-brands[data-eko-more="0"] .sl-nav,html body .f-brands[data-eko-more="0"] .sl-prog{display:none!important}
+html body .f-brands .sl-prog{width:min(100% - 56px,var(--fwmax,1240px) - 56px);margin-inline:auto}
+html body .eko-vs-row{margin-right:0!important;padding-right:0!important;grid-auto-columns:calc((100% - 36px) / 3)!important;gap:18px!important}
+html body .eko-vs[data-eko-more="0"] .eko-vs-nav{display:none!important}
+@media (max-width:760px){
+ html body .f-brands .sl{width:calc(100% - 40px)}
+ html body .f-brands .sl-track>.bc4{flex-basis:100cqw!important}
+ html body .eko-vs-row{grid-auto-columns:100%!important}
+ html body .eko-vs[data-eko-more="1"] .eko-vs-nav{display:flex!important}
+}
+
+html body .eko-hol-chk{margin:6px 0 0;font:400 .92rem/1.5 var(--fb,inherit);color:#6E6862}
+html body .eko-hol-chk b{color:#16120F;font-weight:600}
+
+html body .eko-gw-wm .eko-gw{background:linear-gradient(96.24deg,#F50002 1.06%,#FD6310 60%,#E5400B 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
