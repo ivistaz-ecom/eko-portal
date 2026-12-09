@@ -648,3 +648,12 @@ html body .nh .nhk7-scr img{-webkit-mask-image:linear-gradient(180deg,#000 0%,#0
 @media (max-width:640px){.eko-pop{padding:0;place-items:end center}.eko-pop-card{border-radius:22px 22px 0 0;max-height:94vh}.eko-pop-head{padding:22px 20px 4px}.eko-pop-body{padding:8px 20px 18px}}
 @media (prefers-reduced-motion:reduce){.eko-pop,.eko-pop-card{animation:none}}
 """
+
+
+# Footer corners and the mobile header (bridge.js sets --hdr-h, --ftr-h, --ftr-under)
+CSS += """
+html{background:var(--fwbg,#fff)}
+html body{background-color:var(--ftr-under,#fff)!important;background-image:linear-gradient(var(--fwbg,#fff),var(--fwbg,#fff))!important;background-repeat:no-repeat!important;background-size:100% calc(100% - var(--ftr-h,0px) + 2px)!important;background-position:top!important}
+html body:not(.r-home) footer.ftr{margin-top:0!important}
+body.v82-tr main.pg4 .bn,html body main.pg4>section.lf48.v81-box{margin-top:calc(-1 * var(--hdr-h,82px))!important}
+"""

@@ -584,5 +584,37 @@
   if (typeof PAGES !== 'undefined') PAGES.push({ t: 'Holiday list', go: '/holidays', icon: 'calendar', col: 'b-red', d: 'Festival and national holidays for your office' });
   if (S.route === 'holidays' || (typeof parseHash === 'function' && parseHash().p === 'holidays')) { try { route(); } catch (e) { /* ignore */ } }
 
+
+  /* ---- header height (mobile header is shorter, so banners must not slide over the ticker) ---- */
+  function hdrSync() {
+    var h = document.querySelector('header.hdr'); if (!h) return;
+    var v = Math.round(h.getBoundingClientRect().height); if (v > 0) document.documentElement.style.setProperty('--hdr-h', v + 'px');
+  }
+  /* ---- footer corners take the colour of the last section above them ---- */
+  function bgOf(e, pseudo) { var c = getComputedStyle(e, pseudo || null); return (pseudo && c.content === 'none') ? '' : c.backgroundColor; }
+  function solid(c) { return c && c !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(c) ? c : ''; }
+  function ftrSync() {
+    var f = document.querySelector('footer.ftr'); if (!f) return;
+    var r = f.getBoundingClientRect(); document.documentElement.style.setProperty('--ftr-h', Math.ceil(f.offsetHeight) + 'px');
+    if (r.top < 4 || r.top > innerHeight) return;
+    var top = r.top, e = f.previousElementSibling, c = '', guard = 0;
+    while (e && !c && guard++ < 12) {
+      c = solid(bgOf(e, '::before')) || solid(bgOf(e, '::after')) || solid(bgOf(e));
+      if (c) break;
+      var kids = [].slice.call(e.children).filter(function (k) {
+        var s = getComputedStyle(k), b = k.getBoundingClientRect();
+        return s.position !== 'fixed' && s.position !== 'absolute' && s.display !== 'none' && b.height > 0 && b.bottom >= top - 8 && b.top < top;
+      });
+      e = kids[kids.length - 1];
+    }
+    document.documentElement.style.setProperty('--ftr-under', c || '#fff');
+  }
+  var lsT = 0;
+  function layoutSync() { hdrSync(); ftrSync(); }
+  window.addEventListener('scroll', function () { if (lsT) return; lsT = requestAnimationFrame(function () { lsT = 0; ftrSync(); }); }, { passive: true });
+  window.addEventListener('resize', layoutSync);
+  window.addEventListener('hashchange', function () { [60, 400, 1200].forEach(function (t) { setTimeout(layoutSync, t); }); });
+  [0, 300, 1500].forEach(function (t) { setTimeout(layoutSync, t); });
+
   if (ME.welcome) history.replaceState(null, '', location.pathname === '/' ? '/home' : location.pathname);
 })();
