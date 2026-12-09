@@ -309,6 +309,13 @@ WHO_STORIES = ('<section class="eko-vs"><div class="ab76-in"><div class="eko-vs-
     + '</div></div></section>')
 
 JS = [
+    # Journey of Happiness: the page only follows the journey when the person moved it
+    # (click, key, touch, play). Before, a scroll the journey made by itself while loading
+    # could throw the About page down to the middle of the journey.
+    ("journey: follow only on user input", "48-v94.js", "LIT:  window.__jy94Follow = function (y) {\n    if (matchMedia('(max-width:760px)').matches) return;",
+     "  let jyIn = 0, jyLast = 0;\n  const jyMark = () => { jyIn = performance.now(); };\n  window.__jy94Follow = function (y) {\n    const now = performance.now();\n    if (now - jyIn > 2000 && now - jyLast > 350) { jySync(true); return; }\n    jyLast = now;\n    if (matchMedia('(max-width:760px)').matches) return;", 1),
+    ("journey: listen for input inside the frame", "48-v94.js", "LIT:    fr.addEventListener('load', () => { jyMeasure();",
+     "    fr.addEventListener('load', () => { try { const w = fr.contentWindow; ['pointerdown', 'keydown', 'touchstart'].forEach((t) => w.addEventListener(t, jyMark, true)); } catch (e) { /* ignore */ } jyMeasure();", 1),
     ("banners: v78 leaves pages v86 owns alone", "31-v78.js", "LIT:if (V7.team && /^(leadTeam|leadMsg|leadership)$/.test(r)) {", "if (V7.team && /^(leadTeam|leadMsg|leadership)$/.test(r) && !(window.__bn86 && window.__bn86[r] && window.__bn86[r][0])) {", 1),
     # CEO message of the month
     ("CEO message", "*", "LIT:Sample message. The monthly note from the CEO appears here, in two or three lines, with a link to the full message and a short video.",

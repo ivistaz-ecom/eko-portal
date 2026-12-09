@@ -44,7 +44,12 @@
     } catch (e) { /* ignore */ }
   }
   /* the journey asks the page to follow when it moves itself (play button, route stops, keys) */
+  let jyIn = 0, jyLast = 0;
+  const jyMark = () => { jyIn = performance.now(); };
   window.__jy94Follow = function (y) {
+    const now = performance.now();
+    if (now - jyIn > 2000 && now - jyLast > 350) { jySync(true); return; }
+    jyLast = now;
     if (matchMedia('(max-width:760px)').matches) return;
     if (!jy.run || !jy.run.isConnected || !jy.max) return;
     const top = scrollY + jy.run.getBoundingClientRect().top - pinTop() + (y / jy.max) * span();
@@ -56,7 +61,7 @@
     const fr = Q('iframe', run), pin = Q('.jy94-pin', run);
     Object.assign(jy, { run, fr, pin, max: 0 });
     const doc = jtpl(); if (!doc) return;
-    fr.addEventListener('load', () => { jyMeasure(); let n = 0; const t = setInterval(() => { jyMeasure(); if (++n > 16 || !run.isConnected) clearInterval(t); }, 500); });
+    fr.addEventListener('load', () => { try { const w = fr.contentWindow; ['pointerdown', 'keydown', 'touchstart'].forEach((t) => w.addEventListener(t, jyMark, true)); } catch (e) { /* ignore */ } jyMeasure(); let n = 0; const t = setInterval(() => { jyMeasure(); if (++n > 16 || !run.isConnected) clearInterval(t); }, 500); });
     fr.srcdoc = doc;
   }
   addEventListener('scroll', () => { if (jy.run) jySync(false); }, { passive: true });

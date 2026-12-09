@@ -222,6 +222,12 @@ def main() -> None:
     bridge = PUBLIC / "eko" / "bridge.js"
     if bridge.exists():
         used += bridge.read_text(encoding="utf-8")
+    # Embedded sub-pages (base64 HTML in iframes, e.g. the Journey of Happiness) use files too.
+    for m in B64_HTML.finditer(used):
+        try:
+            used += base64.b64decode(m.group(2)).decode("utf-8", "ignore")
+        except Exception:
+            pass
     pruned = 0
     for d in (IMG_DIR, FONT_DIR):
         for f in d.iterdir():

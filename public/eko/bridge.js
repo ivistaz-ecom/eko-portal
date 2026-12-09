@@ -16,6 +16,12 @@
   if (typeof ACT === 'undefined' || typeof S === 'undefined') { console.error('[eKO] design scripts did not load'); return; }
   var ME = window.EKO_ME || {};
 
+  /* ---------- every page opens at its top ---------- */
+  // The browser must not put back an old scroll position (reload, Back, reopening a tab):
+  // the portal decides, and each page starts at the top unless the link names a section (?s=).
+  try { history.scrollRestoration = 'manual'; } catch (e) { /* ignore */ }
+  if (!/[?&]s=/.test(location.search)) scrollTo(0, 0);
+
   /* ---------- clean URLs: /about-us, /who-we-are, /toolkit ... (no #) ---------- */
   var SLUG = window.EKO_SLUG || {}, ROUTE = window.EKO_ROUTE || {};
   function toUrl(h) { return typeof window.ekoUrl === 'function' ? window.ekoUrl(h) : String(h || '').replace(/^#/, ''); }
