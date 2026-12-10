@@ -816,6 +816,8 @@ def _jy_fast(m):
     return 'jy:"' + _b64.b64encode(t.encode("utf-8")).decode("ascii") + '"'
 JS += [("journey: faster play", "47-v94-assets.js", r'jy:"([A-Za-z0-9+/=]{5000,})"', _jy_fast, 1)]
 
+JS += [("menu: Toolkit is Employee Toolkit", "25-app.js", "NAVX.push({ id: 'kit', t: 'Toolkit',", "NAVX.push({ id: 'kit', t: 'Employee Toolkit',", 1)]
+
 # Heading end words: colours and weight as HCC set them in the browser
 CSS += """
 html body #main h2 .eko-gw{font-weight:700!important}
@@ -823,4 +825,25 @@ html body #main .hl52 h2 .eko-gw{background-image:linear-gradient(96deg,#E8000F 
 html body #main .v85-erg h2 .eko-gw{background-image:linear-gradient(96deg,#FFFFFF 0%,#FFFFFF 100%)!important}
 html body #main .f-conv h2 .eko-gw,html body #main h2.eko-gw-wm .eko-gw{background-image:linear-gradient(274deg,#FD6310 0%,#F50002 100%)!important}
 html body #main .f-games h2 .eko-gw,html body #main .f-brands h2 .eko-gw,html body #main h2.eko-gw-lt .eko-gw{background-image:linear-gradient(270deg,#6BCE7F 0%,#6AC6CD 99.99%)!important}
+"""
+
+# Headlines: Unity Headline Medium. Spans inside a heading were stuck on Unity Text.
+CSS += """
+html body :is(#main,.nhmix) :is(h1,h2):not(.v79-tw),
+html body :is(#main,.nhmix) :is(h1,h2):not(.v79-tw) :is(span,b,strong,em,i){font-family:'TCCC Unity Headline','TCCC Headline',"Noto Sans Devanagari","Noto Sans Kannada","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Malayalam","Noto Sans Gujarati","Nirmala UI",system-ui,sans-serif!important}
+html body :is(#main,.nhmix) :is(h1,h2):not(.v79-tw){font-weight:500!important}
+html body .nhmix .hs47 h1.hs47-t{font-size:60px!important;font-weight:500!important;line-height:1.28!important}
+html body .hs47 .hs47-t .hs70-w{font-weight:500!important}
+html body .hs47 .hs47-t .v79-g{display:block;font-size:40px!important;font-weight:500!important;line-height:1.35!important;margin-top:10px}
+@media (min-width:701px){
+ html body .hs47 .hs47-in{bottom:calc(24px + clamp(28px,5vh,64px))!important}
+}
+@media (max-width:700px){
+ html body .nhmix .hs47 h1.hs47-t{font-size:32px!important;line-height:1.12!important}
+ html body .hs47 .hs47-t .v79-g{font-size:22px!important}
+}
+@media (max-width:420px){
+ html body .nhmix .hs47 h1.hs47-t{font-size:min(2.6rem,10.7vw)!important}
+ html body .hs47 .hs47-t .v79-g{font-size:1em!important}
+}
 """

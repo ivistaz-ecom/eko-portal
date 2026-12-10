@@ -2132,7 +2132,7 @@ document.addEventListener('input', (e) => { const el = e.target; if (el.dataset 
 
 /* ---------- header: Toolkit joins the task bar ---------- */
 NAVX.forEach((n) => { if (n.id === 'our') n.items[0].d = 'Our story, corporate video, journey and milestones'; if (n.id === 'lead') n.items[0].d = 'The full branch tree, CEO to every team'; });
-NAVX.push({ id: 'kit', t: 'Toolkit', route: 'toolkit', d: 'Everything from your induction, and the guides you need after.', items: [
+NAVX.push({ id: 'kit', t: 'Employee Toolkit', route: 'toolkit', d: 'Everything from your induction, and the guides you need after.', items: [
   { t: 'Induction videos', go: '/toolkit?s=videos', icon: 'play', d: 'Watch the induction call again' },
   { t: 'Induction documents and assets', go: '/toolkit?s=docs', icon: 'doc', d: 'Handbook, policies, templates and checklists' },
   { t: 'Welcome message', go: '/toolkit?s=welcome', icon: 'mega', d: 'A welcome from our CEO and CHRO' },
