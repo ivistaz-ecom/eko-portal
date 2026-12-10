@@ -70,7 +70,7 @@
         <span class="ab76-eyb">Who we are</span>
         <h2 id="ab78-who-h">We are the largest <em>pure-play non-alcoholic ready-to-drink beverage company</em> in India<sup>*</sup> and a key bottling partner within The Coca-Cola System</h2>
         <p>As the largest bottling partner within The Coca-Cola System in India, we bring refreshing moments to millions of consumers across Southern and Western India through a diverse portfolio of Sparkling, Hydration, &amp; Stills (Including Juices). Our portfolio includes iconic brands from The Coca-Cola Company and Monster</p>
-        <dl class="ab87-st">${[['1997', 'Incorporated', '#F50002'], ['37', 'Products', '#FD6310'], ['4', 'Beverage categories', '#F49900'], ['25+', 'Years in India', '#2F9E52']].map((x) => `<div style="--c:${x[2]}"><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
+        <dl class="ab87-st">${[['1997', 'Incorporated', '#F50002'], ['37', 'Products', '#FD6310'], ['4', 'Beverage categories', '#F49900'], ['29+', 'Years in India', '#2F9E52']].map((x) => `<div style="--c:${x[2]}"><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
         <button class="bt bt-o sm ab78-copy" data-act="copyText" data-txt="${(typeof BOILER !== 'undefined' ? BOILER : '').replace(/"/g, '&quot;')}" data-m="Boilerplate copied">${ic('link', 16)} Copy the HCC boilerplate</button>
       </div></div></section>`;
     return h.replace(/<section class="ab78-who ab76-sec"[\s\S]*?<\/section>/, who);

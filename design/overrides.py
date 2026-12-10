@@ -145,12 +145,12 @@ function parseHash() {
 WHO = data("who-we-are")
 _H = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 VALUES_JS = "const VALS = " + js([
-    {"k": v["word"], "c": v["colour"], "d": v["tagline"], "img": v["image"], "bh": [[b, ""] for b in v["behaviours"]]}
+    {"k": v["word"], "c": v["colour"], "d": v["tagline"], "img": v["image"], "t": v.get("tint", ""), "n": v.get("numberColour", v["colour"]), "bh": [[b, ""] for b in v["behaviours"]]}
     for v in WHO["values"]]) + r""";
   function valDetail(i) {
     const v = VALS[i];
-    const bh = v.bh.map((b, j) => { const w = b[0].split(' '); return `<li style="--j:${j}"><b>${j + 1}</b><span><em>${H(w[0])}</em> ${H(w.slice(1).join(' '))}</span></li>`; }).join('');
-    return `<div class="eko-vstage" style="--c:${v.c}"><span class="eko-vnum" aria-hidden="true">${i + 1}</span><div class="eko-vhead"><div class="eko-vword" role="heading" aria-level="3">${v.k.toUpperCase()}</div><svg class="eko-smile" viewBox="0 0 320 70" aria-hidden="true"><path d="M14 12 Q160 96 306 12"/></svg><p class="eko-vtag">${H(v.d)}</p></div><div class="eko-vbh"><span class="eko-vbh-k">Behaviours</span><ol>${bh}</ol></div></div>`;
+    const bh = v.bh.map((b, j) => `<li style="--j:${j}"><b>${j + 1}</b><span>${H(b[0])}</span></li>`).join('');
+    return `<div class="eko-vstage eko-vslide" style="--c:${v.c};--n:${v.n};--t:${v.t}"><figure class="eko-vph"><img src="${v.img}" alt="" loading="lazy"><span class="eko-vtint" aria-hidden="true"></span><figcaption class="eko-vhead"><div class="eko-vword" role="heading" aria-level="3">${v.k.toUpperCase()}</div><p class="eko-vtag">${H(v.d)}</p></figcaption></figure><div class="eko-vbh"><span class="eko-vbh-k">Behaviours</span><ol>${bh}</ol></div></div>`;
   }"""
 _W, _P = WHO["whyNow"], WHO["purposes"]
 WHO_EXTRA = (
@@ -209,14 +209,14 @@ NEWS_HTML = ('<section class="rv tk-sec" id="tk-newsletters">${secH(\'Newsletter
 # Who we are › Values in action (data/value-stories.json)
 _VSD = data("value-stories")
 _VS = _VSD["videoBase"]
-VALUE_STORIES = [(x["name"], x["file"], x["label"]) for x in _VSD["stories"]]
+VALUE_STORIES = [(x["name"], x["file"], x.get("designation", "")) for x in _VSD["stories"]]
 _PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
 _CHEV = lambda d: f'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{"M15 6l-6 6 6 6" if d < 0 else "M9 6l6 6-6 6"}"/></svg>'
 WHO_STORIES = ('<section class="eko-vs"><div class="ab76-in"><div class="eko-vs-h"><div><span class="ab76-eyb">Values in action</span><h2>Our people, our values</h2>'
-    f'<p>{len(VALUE_STORIES)} colleagues on what Own, Grow and Win look like in their work.</p></div>'
+    '</div>'
     f'<div class="eko-vs-nav"><button type="button" data-eko-scroll="-1" aria-label="Previous stories">{_CHEV(-1)}</button><button type="button" data-eko-scroll="1" aria-label="More stories">{_CHEV(1)}</button></div></div>'
     '<div class="eko-vs-row" data-eko-row>'
-    + "".join(f'<button type="button" class="eko-vs-c" data-eko-video="{_VS}{f}" data-eko-title="{n}’s story"><span class="eko-vs-im"><video src="{_VS}{f}#t=2" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video><span class="eko-vs-play">{_PLAY}</span></span><span class="eko-vs-n"><strong>{n}</strong><small>{k}</small></span></button>' for n, f, k in VALUE_STORIES)
+    + "".join(f'<button type="button" class="eko-vs-c" data-eko-video="{_VS}{f}" data-eko-title="{n}"><span class="eko-vs-im"><video src="{_VS}{f}#t=2" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video><span class="eko-vs-play">{_PLAY}</span></span><span class="eko-vs-n"><strong>{n}</strong>{f'<small>{k}</small>' if k else ''}</span></button>' for n, f, k in VALUE_STORIES)
     + '</div></div></section>')
 
 # Message from the leaders (data/leadership.json)
@@ -822,6 +822,7 @@ def _jy_fast(m):
     old = "acc+=Math.max(220, innerHeight*0.36)*(innerWidth<=760?2.6:1)*dt;"
     assert old in t, "journey autoplay pace not found"
     t = t.replace(old, "acc+=Math.max(500, innerHeight*0.8)*(innerWidth<=760?2.6:1)*dt;")
+    t = t.replace("<b>25+ years in India</b>", "<b>29+ years in India</b>")
     return 'jy:"' + _b64.b64encode(t.encode("utf-8")).decode("ascii") + '"'
 JS += [("journey: faster play", "47-v94-assets.js", r'jy:"([A-Za-z0-9+/=]{5000,})"', _jy_fast, 1)]
 
@@ -946,3 +947,125 @@ html body .nhj6 .nhj6-c .nhj6-ini{display:none!important}
 CSS += """
 @media (min-width:761px){html body section.nh-join .nhj6-st{padding-top:calc(var(--hdr-h,82px) + 20px)!important}}
 """
+
+# Leadership team: Bratin Roy in place of Himanshu Priyadarshi (photo: the New joiners one)
+_BR = {"n": "Bratin Roy", "dept": "Public Affairs, Communications and Sustainability", "desig": "Chief Public Affairs, Communications & Sustainability Officer",
+       "f": "enabling", "ini": "BR", "src": "/eko/content/joiners/bratin-roy.webp", "li": "",
+       "d": "Joins HCC to lead the PACS function, focusing on strengthening corporate reputation, shaping the public policy agenda and advancing sustainability priorities."}
+JS += [
+    ("leaders: Bratin Roy leads PACS", "25-app.js", r"  \{ id: 'pac', n: 'Himanshu Priyadarshi'[^\n]*\},\n",
+     lambda m: "  " + json.dumps(dict({"id": "pac"}, **_BR), ensure_ascii=False) + ",\n", 1),
+    ("leaders: Bratin Roy's photo stays", "46-v93.js", "LIT:try { LEAD.forEach((l) => { if (LP[l.id]) l.src = LP[l.id]; }); } catch (e) { /* ignore */ }",
+     "try { LEAD.forEach((l) => { if (LP[l.id]) l.src = LP[l.id]; }); } catch (e) { /* ignore */ }\n  try { const pac = LEAD.find((l) => l.id === 'pac'); if (pac) { pac.src = " + json.dumps(_BR["src"]) + "; pac.img = ''; } } catch (e) { /* ignore */ }", 1),
+]
+
+# 29+ years in India (was 25+), everywhere it is shown
+JS += [
+    ("29+ years in India", "*", r"'25\+', '(Years in India)'(, 25)?", lambda m: "'29+', '" + m.group(1) + "'" + (", 29" if m.group(2) else ""), 6),
+    ("29+ years in India (about film)", "36-v81.js", "LIT:{ value: '25+', label: 'Years in India' }", "{ value: '29+', label: 'Years in India' }", 1),
+]
+
+# What we do: banner without the paragraph under "Serving consumers across India"
+JS += [("what we do: banner without the paragraph", "*", r"'We are one of India’s leading non-alcoholic[^']*'", "''", 5)]
+CSS += """
+html body .bn p:empty,html body .bn .bn-s:empty{display:none!important}
+"""
+
+# On the Shelves & Screens: arrows only (no drag, no "Drag" cursor, no progress line)
+JS += [
+    ("films: no drag", "25-app.js", "LIT:sl.addEventListener('pointerdown', (e) => { if (e.button !== 0) return;", "sl.addEventListener('pointerdown', (e) => { if (e.button !== 0 || sl.id === 'bs') return;", 1),
+    ("films: no Drag cursor", "25-app.js", "LIT:  if (dc) {\n    sl.addEventListener('pointerenter'", "  if (dc && sl.id !== 'bs') {\n    sl.addEventListener('pointerenter'", 1),
+]
+CSS += """
+html body .f-brands .sl-prog{display:none!important}
+html body .f-brands .sl{cursor:default!important}
+"""
+
+# Own / Grow / Win: the slide layout from the values deck (photo with the value's tint, word and tagline; numbered behaviours), no smile
+CSS += """
+html body .eko-vstage.eko-vslide{display:grid!important;grid-template-columns:minmax(0,42%) minmax(0,1fr)!important;gap:0!important;padding:0!important;background:#fff!important;box-shadow:0 30px 70px -36px rgba(40,20,10,.35)!important;align-items:stretch!important}
+html body .eko-vslide .eko-vnum,html body .eko-vslide .eko-smile{display:none!important}
+html body .eko-vph{position:relative;margin:0;overflow:hidden;min-height:clamp(360px,38vw,560px)}
+html body .eko-vph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+html body .eko-vtint{position:absolute;inset:0;background:var(--t,transparent)}
+html body .eko-vslide .eko-vhead{position:absolute!important;left:clamp(20px,3vw,44px);right:16px;bottom:clamp(28px,5vw,72px);text-align:left!important;justify-self:auto!important;translate:none!important}
+html body .eko-vslide .eko-vword{color:#fff!important;font-size:clamp(64px,8.5vw,140px)!important;font-weight:800!important;line-height:.86!important;letter-spacing:-.01em!important;text-shadow:0 4px 30px rgba(0,0,0,.15)}
+html body .eko-vslide .eko-vtag{color:#fff!important;margin:10px 0 0!important;font-size:clamp(20px,2.2vw,34px)!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+html body .eko-vslide .eko-vbh{align-self:center;padding:clamp(28px,4.5vw,72px)}
+html body .eko-vslide .eko-vbh-k{display:none}
+html body .eko-vslide .eko-vbh li{grid-template-columns:clamp(40px,4vw,64px) 1fr!important;align-items:center!important;padding:clamp(22px,3vw,40px) 0!important;border-top:0!important;border-bottom:1px solid #E6E3E0}
+html body .eko-vslide .eko-vbh li:last-child{border-bottom:0}
+html body .eko-vslide .eko-vbh li b{font-size:clamp(24px,2.4vw,36px)!important;font-weight:700!important;color:var(--n)!important}
+html body .eko-vslide .eko-vbh li span{font-size:clamp(20px,2.1vw,32px)!important;font-weight:500!important;text-transform:none!important;letter-spacing:0!important;color:#16120F!important;line-height:1.25}
+@media (max-width:900px){
+ html body .eko-vstage.eko-vslide{grid-template-columns:1fr!important}
+ html body .eko-vph{min-height:0;aspect-ratio:4/3.4}
+}
+"""
+
+# Leadership team: the red CEO feature looks the same on the very first paint (it no longer waits for the
+# script that marks it "own colour", which on a slow first load left it as a cream panel until a refresh)
+CSS += """
+html body main.pg4>section.lf48{position:relative;z-index:1;margin:calc(-1 * var(--hdr-h,82px)) calc(50% - 50vw) 0!important;width:auto!important;max-width:none!important;border-radius:0!important;padding-top:0!important;padding-left:max(var(--gut,24px),calc(50vw - 592px))!important;padding-right:max(var(--gut,24px),calc(50vw - 592px))!important;box-shadow:none!important;background-color:#F50002!important;opacity:1!important;transform:none!important;isolation:isolate}
+html body main.pg4>section.lf48::before{content:none!important;display:none!important}
+"""
+
+# Preloader: the Swiss Modern intro brings its own Skip; the portal's skip and bar are not shown, and the
+# backdrop is the intro's red so nothing pale flashes before it paints
+CSS += """
+html body .eko-pre,html body .eko-pre iframe{background:#C8200A!important}
+html body .eko-pre .eko-pre-skip,html body .eko-pre .eko-pre-bar{display:none!important}
+"""
+CSS += """
+html body a[href=""][target="_blank"]{display:none!important}
+html body .eko-vslide .eko-vword{font-size:clamp(52px,6.4vw,112px)!important}
+"""
+
+# Home › Employee Tool Kit: the welcome message, in the "Message from the leaders" layout, brand colours only
+# (Teal #6AC6CD to Green #6BCE7F with black text, Gold disc, Red accents) - data/welcome-message.json
+_WM = data("welcome-message")
+_e = lambda t: _html.escape(t, quote=True)
+_WM_HTML = (f'<section class="nh-sec eko-wl" id="nh-kit" aria-label="{_e(_WM["kicker"])}: {_e(_WM["label"])}"><div class="eko-wl-in">'
+    f'<div class="eko-wl-tx"><span class="eko-wl-k">{_e(_WM["kicker"])}</span><h2 class="eko-wl-h">{_e(_WM["title"])}<b aria-hidden="true">.</b></h2>'
+    f'<span class="eko-wl-m">{_e(_WM["label"])}</span>'
+    f'<blockquote class="eko-wl-bq"><span class="eko-wl-q" aria-hidden="true">“</span>'
+    + "".join(f'<p{" class=\"eko-wl-p1\"" if i == 0 else ""}>{_e(p)}</p>' for i, p in enumerate(_WM["paragraphs"]))
+    + f'</blockquote><div class="eko-wl-by"><b>{_e(_WM["name"])}</b><span>{_e(_WM["role"])}</span></div>'
+    f'<div class="eko-wl-ctas"><a class="eko-wl-b" href="{_e(_WM["link"])}">{_e(_WM["button"])} <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>'
+    f'<figure class="eko-wl-ph"><span class="eko-wl-disc" aria-hidden="true"></span><img src="{_e(_WM["photo"])}" alt="{_e(_WM["photoAlt"])}" loading="lazy"></figure>'
+    '</div></section>')
+JS += [("tool kit: welcome message section", "27-app.js", "LIT:  function kit7() {", lambda m: "  function kit7() { return " + json.dumps(_WM_HTML, ensure_ascii=False) + "; }\n  function kit7Before() {", 1)]
+CSS += """
+html body .nh-sec.eko-wl{position:relative;overflow:hidden;background:linear-gradient(135deg,#6AC6CD 0%,#6BCE7F 100%)!important;color:#000;padding:0!important}
+html body .eko-wl-in{max-width:1240px;margin:0 auto;padding:clamp(64px,7vw,110px) 28px 0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,4vw,64px);align-items:end}
+html body .eko-wl-tx{padding-bottom:clamp(56px,6vw,96px)}
+html body .eko-wl-k,html body .eko-wl-m{display:block;font:700 13px/1.2 var(--fh,inherit);letter-spacing:.22em;text-transform:uppercase;color:#000}
+html body .eko-wl-h{margin:clamp(18px,2vw,28px) 0 clamp(28px,3vw,44px)!important;font-size:clamp(44px,6vw,96px)!important;line-height:.98!important;font-weight:700!important;color:#000!important;letter-spacing:-.02em}
+html body .eko-wl-h b{color:#F50002}
+html body .eko-wl-bq{position:relative;margin:14px 0 0;padding:0}
+html body .eko-wl-q{position:absolute;left:clamp(-44px,-3vw,-30px);top:-.18em;font:700 clamp(56px,5vw,84px)/1 Georgia,serif;color:#F50002}
+html body .eko-wl-bq p{margin:0 0 14px!important;font-size:clamp(16px,1.25vw,19px)!important;line-height:1.65!important;font-weight:500!important;color:#000!important;max-width:60ch}
+html body .eko-wl-bq p.eko-wl-p1{font-size:clamp(24px,2.3vw,36px)!important;line-height:1.25!important;font-weight:700!important;margin-bottom:18px!important}
+html body .eko-wl-by{margin-top:22px;display:flex;flex-direction:column;gap:2px}
+html body .eko-wl-by b{font-size:clamp(18px,1.6vw,24px);font-weight:700}
+html body .eko-wl-by span{font-size:clamp(15px,1.2vw,18px);color:#343434}
+html body .eko-wl-ctas{margin-top:clamp(22px,2.4vw,34px)}
+html body .eko-wl-b{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 30px;border-radius:999px;background:#000;color:#fff!important;font:700 16px/1 var(--fh,inherit);text-decoration:none;transition:transform .2s,background .2s}
+html body .eko-wl-b:hover{background:#343434;transform:translateY(-2px)}
+html body .eko-wl-ph{position:relative;margin:0;align-self:end;display:flex;justify-content:center;min-height:clamp(420px,44vw,640px)}
+html body .eko-wl-disc{position:absolute;left:50%;bottom:-8%;width:min(100%,560px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#D7B959}
+html body .eko-wl-ph img{position:relative;display:block;width:min(92%,470px);height:auto;align-self:end}
+@media (max-width:860px){
+ html body .eko-wl-in{grid-template-columns:1fr;padding-top:56px}
+ html body .eko-wl-tx{padding-bottom:12px}
+ html body .eko-wl-q{position:static;display:block;height:.5em}
+ html body .eko-wl-ph{min-height:0;padding-top:24px}
+ html body .eko-wl-ph img{width:min(78%,360px)}
+ html body .eko-wl-disc{width:min(92%,420px)}
+}
+"""
+
+# Menu: no "Message from the leaders" under Our Leadership
+JS += [("menu: no Message from the leaders", "25-app.js",
+        "LIT:    { t: 'Leadership team', go: '/leadTeam', icon: 'users', d: 'Photo, name and designation' },\n    { t: 'Message from the leaders', go: '/leadMsg', icon: 'mega', d: 'The monthly message' }] },",
+        "    { t: 'Leadership team', go: '/leadTeam', icon: 'users', d: 'Photo, name and designation' }] },", 1)]

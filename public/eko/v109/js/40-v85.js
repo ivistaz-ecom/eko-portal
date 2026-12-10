@@ -146,7 +146,7 @@
     return `<div class="v85-wd-panel" style="--c:${x[4]}" aria-live="polite"><span class="v85-wd-step">Step 0${i + 1} of 0${VC.length}</span><span class="v85-wd-k">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p><div class="v85-wd-nav"><button class="v85-wd-b" data-v85-wd="${(i + VC.length - 1) % VC.length}" aria-label="Previous step">${ic('arrow', 18)}</button><button class="v85-wd-b nx" data-v85-wd="${(i + 1) % VC.length}" aria-label="Next step">${ic('arrow', 18)}</button></div></div>`;
   }
   ROUTES.what = function () {
-    return `${crumbs('Our HCC', 'What we do')}${pageHero('factory', 'Diet Coke cans moving along the production line', 'Our business', 'Serving consumers across India', 'We are one of India’s leading non-alcoholic ready-to-drink beverage companies and a key bottling partner within The Coca-Cola System, serving consumers across Southern and Western India through a strong manufacturing and distribution network.')}
+    return `${crumbs('Our HCC', 'What we do')}${pageHero('factory', 'Diet Coke cans moving along the production line', 'Our business', 'Serving consumers across India', '')}
     <section class="wd85" aria-labelledby="wd85-h"><div class="ab76-in">
       <div class="wd85-h"><span class="ab76-eyb">Strategic core drivers</span><h2 id="wd85-h">How we deliver across the value chain</h2><p>Our integrated approach brings together manufacturing, distribution, customer service and in-market execution to ensure our beverages are always within easy reach of consumers across the markets we serve.</p></div>
       <div class="wd85-g" data-v85-wheel data-i="0">

@@ -12,6 +12,7 @@
   /* ---------- leaders: the uploaded portraits, not the compressed ones ---------- */
   const LP = window.EKO_LP || {};
   try { LEAD.forEach((l) => { if (LP[l.id]) l.src = LP[l.id]; }); } catch (e) { /* ignore */ }
+  try { const pac = LEAD.find((l) => l.id === 'pac'); if (pac) { pac.src = "/eko/content/joiners/bratin-roy.webp"; pac.img = ''; } } catch (e) { /* ignore */ }
   if (LP.ceo) { window.LEAD_G9 = LP.ceo; try { (window.EKO_V77 = window.EKO_V77 || {}).ceo = LP.ceo; } catch (e) { /* ignore */ } }
 
   /* =================================================================

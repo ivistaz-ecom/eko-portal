@@ -20,7 +20,7 @@
           <button class="bt bt-k sm ab78-copy" data-act="copyText" data-txt="${bp}" data-m="Boilerplate copied">${ic('link', 16)} Copy the HCC boilerplate</button>
         </div>
       </div>
-      <dl class="ab89-st">${[['1997', 'Incorporated', '#F50002'], ['37', 'Products', '#FD6310'], ['4', 'Beverage categories', '#F49900'], ['25+', 'Years in India', '#2F9E52']].map((x) => `<div style="--c:${x[2]}"><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
+      <dl class="ab89-st">${[['1997', 'Incorporated', '#F50002'], ['37', 'Products', '#FD6310'], ['4', 'Beverage categories', '#F49900'], ['29+', 'Years in India', '#2F9E52']].map((x) => `<div style="--c:${x[2]}"><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
     </div></section>`;
     return h.replace(/<section class="ab78-who ab76-sec ab88-who"[\s\S]*?<\/section>/, who);
   };

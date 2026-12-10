@@ -8683,3 +8683,64 @@ html body .nhj6 .nhj6-c figcaption{line-height:1.35}
 html body .nhj6 .nhj6-c .nhj6-ini{display:none!important}
 
 @media (min-width:761px){html body section.nh-join .nhj6-st{padding-top:calc(var(--hdr-h,82px) + 20px)!important}}
+
+html body .bn p:empty,html body .bn .bn-s:empty{display:none!important}
+
+html body .f-brands .sl-prog{display:none!important}
+html body .f-brands .sl{cursor:default!important}
+
+html body .eko-vstage.eko-vslide{display:grid!important;grid-template-columns:minmax(0,42%) minmax(0,1fr)!important;gap:0!important;padding:0!important;background:#fff!important;box-shadow:0 30px 70px -36px rgba(40,20,10,.35)!important;align-items:stretch!important}
+html body .eko-vslide .eko-vnum,html body .eko-vslide .eko-smile{display:none!important}
+html body .eko-vph{position:relative;margin:0;overflow:hidden;min-height:clamp(360px,38vw,560px)}
+html body .eko-vph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+html body .eko-vtint{position:absolute;inset:0;background:var(--t,transparent)}
+html body .eko-vslide .eko-vhead{position:absolute!important;left:clamp(20px,3vw,44px);right:16px;bottom:clamp(28px,5vw,72px);text-align:left!important;justify-self:auto!important;translate:none!important}
+html body .eko-vslide .eko-vword{color:#fff!important;font-size:clamp(64px,8.5vw,140px)!important;font-weight:800!important;line-height:.86!important;letter-spacing:-.01em!important;text-shadow:0 4px 30px rgba(0,0,0,.15)}
+html body .eko-vslide .eko-vtag{color:#fff!important;margin:10px 0 0!important;font-size:clamp(20px,2.2vw,34px)!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+html body .eko-vslide .eko-vbh{align-self:center;padding:clamp(28px,4.5vw,72px)}
+html body .eko-vslide .eko-vbh-k{display:none}
+html body .eko-vslide .eko-vbh li{grid-template-columns:clamp(40px,4vw,64px) 1fr!important;align-items:center!important;padding:clamp(22px,3vw,40px) 0!important;border-top:0!important;border-bottom:1px solid #E6E3E0}
+html body .eko-vslide .eko-vbh li:last-child{border-bottom:0}
+html body .eko-vslide .eko-vbh li b{font-size:clamp(24px,2.4vw,36px)!important;font-weight:700!important;color:var(--n)!important}
+html body .eko-vslide .eko-vbh li span{font-size:clamp(20px,2.1vw,32px)!important;font-weight:500!important;text-transform:none!important;letter-spacing:0!important;color:#16120F!important;line-height:1.25}
+@media (max-width:900px){
+ html body .eko-vstage.eko-vslide{grid-template-columns:1fr!important}
+ html body .eko-vph{min-height:0;aspect-ratio:4/3.4}
+}
+
+html body main.pg4>section.lf48{position:relative;z-index:1;margin:calc(-1 * var(--hdr-h,82px)) calc(50% - 50vw) 0!important;width:auto!important;max-width:none!important;border-radius:0!important;padding-top:0!important;padding-left:max(var(--gut,24px),calc(50vw - 592px))!important;padding-right:max(var(--gut,24px),calc(50vw - 592px))!important;box-shadow:none!important;background-color:#F50002!important;opacity:1!important;transform:none!important;isolation:isolate}
+html body main.pg4>section.lf48::before{content:none!important;display:none!important}
+
+html body .eko-pre,html body .eko-pre iframe{background:#C8200A!important}
+html body .eko-pre .eko-pre-skip,html body .eko-pre .eko-pre-bar{display:none!important}
+
+html body a[href=""][target="_blank"]{display:none!important}
+html body .eko-vslide .eko-vword{font-size:clamp(52px,6.4vw,112px)!important}
+
+html body .nh-sec.eko-wl{position:relative;overflow:hidden;background:linear-gradient(135deg,#6AC6CD 0%,#6BCE7F 100%)!important;color:#000;padding:0!important}
+html body .eko-wl-in{max-width:1240px;margin:0 auto;padding:clamp(64px,7vw,110px) 28px 0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,4vw,64px);align-items:end}
+html body .eko-wl-tx{padding-bottom:clamp(56px,6vw,96px)}
+html body .eko-wl-k,html body .eko-wl-m{display:block;font:700 13px/1.2 var(--fh,inherit);letter-spacing:.22em;text-transform:uppercase;color:#000}
+html body .eko-wl-h{margin:clamp(18px,2vw,28px) 0 clamp(28px,3vw,44px)!important;font-size:clamp(44px,6vw,96px)!important;line-height:.98!important;font-weight:700!important;color:#000!important;letter-spacing:-.02em}
+html body .eko-wl-h b{color:#F50002}
+html body .eko-wl-bq{position:relative;margin:14px 0 0;padding:0}
+html body .eko-wl-q{position:absolute;left:clamp(-44px,-3vw,-30px);top:-.18em;font:700 clamp(56px,5vw,84px)/1 Georgia,serif;color:#F50002}
+html body .eko-wl-bq p{margin:0 0 14px!important;font-size:clamp(16px,1.25vw,19px)!important;line-height:1.65!important;font-weight:500!important;color:#000!important;max-width:60ch}
+html body .eko-wl-bq p.eko-wl-p1{font-size:clamp(24px,2.3vw,36px)!important;line-height:1.25!important;font-weight:700!important;margin-bottom:18px!important}
+html body .eko-wl-by{margin-top:22px;display:flex;flex-direction:column;gap:2px}
+html body .eko-wl-by b{font-size:clamp(18px,1.6vw,24px);font-weight:700}
+html body .eko-wl-by span{font-size:clamp(15px,1.2vw,18px);color:#343434}
+html body .eko-wl-ctas{margin-top:clamp(22px,2.4vw,34px)}
+html body .eko-wl-b{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 30px;border-radius:999px;background:#000;color:#fff!important;font:700 16px/1 var(--fh,inherit);text-decoration:none;transition:transform .2s,background .2s}
+html body .eko-wl-b:hover{background:#343434;transform:translateY(-2px)}
+html body .eko-wl-ph{position:relative;margin:0;align-self:end;display:flex;justify-content:center;min-height:clamp(420px,44vw,640px)}
+html body .eko-wl-disc{position:absolute;left:50%;bottom:-8%;width:min(100%,560px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#D7B959}
+html body .eko-wl-ph img{position:relative;display:block;width:min(92%,470px);height:auto;align-self:end}
+@media (max-width:860px){
+ html body .eko-wl-in{grid-template-columns:1fr;padding-top:56px}
+ html body .eko-wl-tx{padding-bottom:12px}
+ html body .eko-wl-q{position:static;display:block;height:.5em}
+ html body .eko-wl-ph{min-height:0;padding-top:24px}
+ html body .eko-wl-ph img{width:min(78%,360px)}
+ html body .eko-wl-disc{width:min(92%,420px)}
+}

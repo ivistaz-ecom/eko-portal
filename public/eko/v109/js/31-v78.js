@@ -81,7 +81,7 @@
         <div class="ab78-who-r"><p>As the largest bottling partner within The Coca-Cola System in India, we bring refreshing moments to millions of consumers across Southern and Western India through a diverse portfolio of Sparkling, Hydration, Juice and Energy beverages. Our portfolio includes iconic brands from The Coca-Cola Company and Monster.</p>
           <button class="bt bt-o sm ab78-copy" data-act="copyText" data-txt="${H(bp)}" data-m="Boilerplate copied">${ic('link', 16)} Copy the HCC boilerplate</button></div>
       </div>
-      <dl class="ab76-in ab78-st">${[['1997', 'Incorporated'], ['37', 'Products'], ['4', 'Beverage categories'], ['25+', 'Years in India']].map((x) => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
+      <dl class="ab76-in ab78-st">${[['1997', 'Incorporated'], ['37', 'Products'], ['4', 'Beverage categories'], ['29+', 'Years in India']].map((x) => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
       <div class="ab76-in"><button class="ab76-film ab78-film" data-act="modal" data-type="video" aria-label="Play the corporate video">${im('video', 'A leader speaking in an interview')}<span class="ab76-pl" aria-hidden="true">${ic('play', 28)}</span><span class="ab76-ft"><span>Corporate video</span><strong>Hindustan Coca-Cola, the corporate film</strong></span></button></div>
     </section>
 

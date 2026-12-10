@@ -23,7 +23,7 @@
   function hwData() {
     const out = MILES81.map((m, i) => { const z = 940 + i * 980; return { id: m[0], year: m[0], title: m[1], shortDesc: m[2], extendedDesc: m[2], metric: m[3], side: i % 2 ? 'right' : 'left', z, idealCamZ: z - 305, imageUrl: V7['m' + m[0]] || '', illustrationType: ['foundation', 'scale', 'distribution', 'sustainability', 'digital', 'scale', 'digital', 'distribution'][i] }; });
     const z = 940 + MILES81.length * 980 + 60;
-    out.push({ id: 'today', year: 'TODAY', title: 'Today', subtitle: 'Hindustan Coca-Cola', shortDesc: 'Still on the road to making what’s next possible.', extendedDesc: 'Still on the road to making what’s next possible.', metric: 'Today', stats: [{ value: '37', label: 'Products' }, { value: '4', label: 'Beverage categories' }, { value: '25+', label: 'Years in India' }], side: 'overhead', z, idealCamZ: z - 420, isFinale: true, imageUrl: '', illustrationType: 'finale' });
+    out.push({ id: 'today', year: 'TODAY', title: 'Today', subtitle: 'Hindustan Coca-Cola', shortDesc: 'Still on the road to making what’s next possible.', extendedDesc: 'Still on the road to making what’s next possible.', metric: 'Today', stats: [{ value: '37', label: 'Products' }, { value: '4', label: 'Beverage categories' }, { value: '29+', label: 'Years in India' }], side: 'overhead', z, idealCamZ: z - 420, isFinale: true, imageUrl: '', illustrationType: 'finale' });
     return out;
   }
   let TPL = null;
@@ -70,7 +70,7 @@
 
   /* ---------- What we do: the value chain as one open flow ---------- */
   ROUTES.what = function () {
-    return `${crumbs('Our HCC', 'What we do')}${pageHero('factory', 'Employees outside the HCC plant', 'Our business', 'Serving consumers across India', 'We are one of India’s leading non-alcoholic ready-to-drink beverage companies and a key bottling partner within The Coca-Cola System, serving consumers across Southern and Western India through a strong manufacturing and distribution network.')}
+    return `${crumbs('Our HCC', 'What we do')}${pageHero('factory', 'Employees outside the HCC plant', 'Our business', 'Serving consumers across India', '')}
     <section class="wd81" aria-labelledby="wd81-h"><div class="ab76-in">
       <div class="wd81-h"><div><span class="ab76-eyb">Strategic core drivers</span><h2 id="wd81-h">How we deliver across the value chain</h2></div><p>Our integrated approach brings together manufacturing, distribution, customer service and in-market execution to ensure our beverages are always within easy reach of consumers across the markets we serve.</p></div>
       <ol class="wd81-flow">${VC.map((x, i) => `<li style="--c:${x[4]};--i:${i}"><div class="wd81-top"><span class="wd81-ic">${ic(x[3], 24)}</span><span class="wd81-n">0${i + 1}</span></div><span class="wd81-k">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p></li>`).join('')}</ol>

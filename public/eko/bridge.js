@@ -342,7 +342,7 @@
   var ht; new MutationObserver(function () { clearTimeout(ht); ht = setTimeout(hideDupes, 400); }).observe(document.body, { childList: true, subtree: true });
   hideDupes();
 
-  /* ---------- preloader: the eKO trucks animation (design/content/preloader) ---------- */
+  /* ---------- preloader: the eKO intro (design/content/preloader, 01_Swiss_Modern) ---------- */
   // Replaces the design's fizz screen everywhere it is used. The animation runs in its own frame
   // so its full-screen styles never touch the portal. It plays to "Celebrates" and the smile,
   // then lifts away; Skip (or Esc) ends it straight away.
@@ -358,7 +358,7 @@
       '<button class="eko-pre-skip" type="button">Skip <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>');
     if (!boot) document.body.appendChild(ov);
     var prevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
-    var HOLD = 9600, ended = false, tm, safety;
+    var HOLD = 7800, ended = false, tm, safety;
     if (!boot) ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out', fill: 'forwards' });
     ov.querySelector('.eko-pre-bar span').animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: HOLD, fill: 'both' });
     setTimeout(function () { try { mid && mid(); } catch (e) { /* ignore */ } }, 400);
@@ -658,7 +658,7 @@
 
 
   /* ---- section headings: the last word in the brand gradient ---- */
-  var GW_SKIP = '.bn,.lf48,.ld-tx,.ld,.modal,.side,.eko-pop,.pop,[class*="hero"],.login,footer';
+  var GW_SKIP = '.bn,.lf48,.eko-wl,.ld-tx,.ld,.modal,.side,.eko-pop,.pop,[class*="hero"],.login,footer';
   function bgTone(el) {
     for (var e = el; e && e !== document.body; e = e.parentElement) {
       var cs = getComputedStyle(e), c = cs.backgroundColor, im = cs.backgroundImage, m = null, hex = false;

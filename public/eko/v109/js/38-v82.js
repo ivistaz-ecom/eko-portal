@@ -47,7 +47,7 @@
 
   /* ---------- What we do: the value chain on a conveyor ---------- */
   ROUTES.what = function () {
-    return `${crumbs('Our HCC', 'What we do')}${pageHero('factory', 'Employees outside the HCC plant', 'Our business', 'Serving consumers across India', 'We are one of India’s leading non-alcoholic ready-to-drink beverage companies and a key bottling partner within The Coca-Cola System, serving consumers across Southern and Western India through a strong manufacturing and distribution network.')}
+    return `${crumbs('Our HCC', 'What we do')}${pageHero('factory', 'Employees outside the HCC plant', 'Our business', 'Serving consumers across India', '')}
     <section class="wd82" aria-labelledby="wd82-h"><div class="ab76-in">
       <div class="wd82-h"><span class="ab76-eyb">Strategic core drivers</span><h2 id="wd82-h">How we deliver across the value chain</h2><p>Our integrated approach brings together manufacturing, distribution, customer service and in-market execution to ensure our beverages are always within easy reach of consumers across the markets we serve.</p></div>
       <div class="wd82-belt" aria-hidden="true"><i class="wd82-track"></i>${VC.map((x, i) => `<span class="wd82-stop" style="--c:${x[4]};--i:${i}"><b>0${i + 1}</b></span>`).join('')}</div>
