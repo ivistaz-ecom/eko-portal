@@ -3,24 +3,24 @@
   "videoBase": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/values/",
   "stories": [
     {
-      "name": "Avinash Kant Kumar",
-      "designation": "Head of Integrated Supply Chain",
-      "file": "HCCB_Avinash_Leaders%20Story.mp4"
-    },
-    {
       "name": "Hemant Rupani",
       "designation": "Chief Executive Officer",
       "file": "HCCB_Hemant_Story_v1.mp4"
     },
     {
-      "name": "Ritesh Pratap Singh",
-      "designation": "Chief Human Resources Officer",
-      "file": "HCCB_Ritesh_Story_v1.mp4"
+      "name": "Avinash Kant Kumar",
+      "designation": "Head of Integrated Supply Chain",
+      "file": "HCCB_Avinash_Leaders%20Story.mp4"
     },
     {
       "name": "Bratin Roy",
       "designation": "Chief Public Affairs, Communications & Sustainability Officer",
       "file": "HCCB_Bratin_Story_v1.mp4"
+    },
+    {
+      "name": "Ritesh Pratap Singh",
+      "designation": "Chief Human Resources Officer",
+      "file": "HCCB_Ritesh_Story_v1.mp4"
     },
     {
       "name": "Harsh Bhutani",
