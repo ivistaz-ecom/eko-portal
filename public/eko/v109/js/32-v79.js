@@ -5,7 +5,7 @@
 (function () {
   const T = (el, txt) => { if (el && el.textContent !== txt) el.textContent = txt; };
   const Q = (s, r) => (r || document).querySelector(s);
-  const greet = () => { const h = new Date().getHours(); return h < 12 ? 'good morning' : h < 17 ? 'good afternoon' : 'good evening'; };
+  const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Good Morning' : h < 17 ? 'Good Afternoon' : 'Good Evening'; };
   const sub = (after, cls, txt) => { if (!after) return; let p = after.parentElement.querySelector(':scope > .' + cls); if (!p) { p = document.createElement('p'); p.className = cls; after.insertAdjacentElement('afterend', p); } T(p, txt); };
 
   /* Across the Map: the map headline no longer rotates through other wordings */
@@ -13,7 +13,7 @@
 
   function home79() {
     if (typeof S === 'undefined' || S.route !== 'home') return;
-    /* hero: Hello (rotating language) Name, good morning! */
+    /* hero: Hello (rotating language) Name, Good Morning! */
     const h1 = Q('.hs47 .hs47-t');
     if (h1) {
       const w = h1.querySelector('.hs70-w'); const name = ((h1.getAttribute('aria-label') || '').match(/,\s*([^.,!]+)/) || [])[1] || EKO_ME.first;
