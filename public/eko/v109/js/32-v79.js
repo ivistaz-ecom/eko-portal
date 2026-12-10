@@ -13,7 +13,7 @@
 
   function home79() {
     if (typeof S === 'undefined' || S.route !== 'home') return;
-    /* hero: Hello (rotating language) Name, Good Morning! */
+    /* hero: Hello (rotating language) Name, good morning! */
     const h1 = Q('.hs47 .hs47-t');
     if (h1) {
       const w = h1.querySelector('.hs70-w'); const name = ((h1.getAttribute('aria-label') || '').match(/,\s*([^.,!]+)/) || [])[1] || EKO_ME.first;

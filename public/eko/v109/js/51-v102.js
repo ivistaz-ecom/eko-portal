@@ -13,7 +13,7 @@
       if (!Q('.v102-q', tx)) { const role = Q('.ld-role', tx); if (role) role.insertAdjacentHTML('afterend', `<p class="v102-q">“${LENS_Q}”</p>`); }
     }
     const vg = Q('.wh76-vis .wh76-vis-g');
-    if (vg && !Q('.v102-q', vg)) vg.insertAdjacentHTML('beforeend', `<p class="v102-q">“${VIS_Q}”</p><span class="v102-by">Hemant Rupani, Chief Executive Officer</span>`);
+    /* vision quote removed */
   }
   function journey() { /* v106 handles this */ }
   const pass = () => { quotes(); journey(); };

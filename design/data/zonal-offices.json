@@ -1,0 +1,15 @@
+{
+  "_about": "Home > Presence in India map › Zonal offices (addresses from Location_Address.pdf). x/y: pin position on the map in %. photoFrom: the HCC plant in the same state whose photo the card shows.",
+  "items": [
+    { "name": "Bhubaneswar zonal office", "place": "Bhubaneswar, Odisha", "x": 61.6, "y": 57.2, "photoFrom": "Khurda plant",
+      "address": "HCCB, Room 425, 4th Floor, DLF Cybercity, Patia, Bhubaneswar, Odisha – 751031" },
+    { "name": "Ahmedabad zonal office", "place": "Ahmedabad, Gujarat", "x": 18.9, "y": 47.6, "photoFrom": "Goblej plant",
+      "address": "16, Amul Society, opp. Municipal Garden, Nr. Sharda Nagar Post Office, Sukhipura, Paldi, Ahmedabad – 380007" },
+    { "name": "Mumbai zonal office", "place": "Mumbai, Maharashtra", "x": 20.3, "y": 61.8, "photoFrom": "Wada plant",
+      "address": "HCCB, Kanakia Wall Street, A Wing, Unit No. 814, 8th Floor, Andheri Kurla Road, Chakala, Andheri, Mumbai – 400093" },
+    { "name": "Hyderabad zonal office", "place": "Hyderabad, Telangana", "x": 38.6, "y": 66.6, "photoFrom": "Ameenpur plant",
+      "address": "HCCB, 44-69, Moula Ali, Hyderabad – 500040" },
+    { "name": "Chennai zonal office", "place": "Chennai, Tamil Nadu", "x": 44.3, "y": 81.6, "photoFrom": "Nemam plant",
+      "address": "HCCB, SKCL Harmony Square, New No. 48 & 50, Old No. 17 & 18, 6th Floor, Prakasam Street, T. Nagar, Chennai – 600017" }
+  ]
+}

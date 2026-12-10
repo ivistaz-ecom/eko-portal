@@ -1,6 +1,12 @@
 {
-  "_about": "Home > On the Shelves & Screens. Thumbnail = design/content/films/<name>.webp",
+  "_about": "Home > On the Shelves & Screens, in this order. Thumbnail = design/content/films/<name>.webp. 'video' plays in the page (an .mp4); 'link' opens a page in a new tab instead (e.g. a Frame.io share).",
   "items": [
+    {
+      "title": "Uncap the story",
+      "label": "Third episode",
+      "link": "https://next.frame.io/share/b7d12e85-d3ab-45d2-82b6-c08b9c3d87db/view/40523e68-1966-4ea7-a2c6-8ff27179006c",
+      "thumbnail": "uncap-the-story"
+    },
     {
       "title": "Mysuru 2026 Finale",
       "label": "HCC film",

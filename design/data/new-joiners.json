@@ -1,0 +1,29 @@
+{
+  "_about": "Home > New joiners deck, in this order (from 'Latest Org announcements' for the new intranet). photo: design/content/joiners/. strip: the line in the scrolling band under the section.",
+  "items": [
+    {
+      "name": "Anil Kumar Singh",
+      "role": "Factory Manager – Vijayawada",
+      "text": "Takes on the role of Factory Manager at Vijayawada, leading the plant team with a focus on operational excellence and strengthening manufacturing performance.",
+      "photo": "/eko/content/joiners/anil-kumar-singh.webp",
+      "colour": "#F49900",
+      "strip": "Welcome, Anil Kumar Singh · Factory Manager, Vijayawada"
+    },
+    {
+      "name": "Bratin Roy",
+      "role": "Chief Public Affairs, Communications & Sustainability Officer",
+      "text": "Joins HCC to lead the PACS function, focusing on strengthening corporate reputation, shaping the public policy agenda and advancing sustainability priorities.",
+      "photo": "/eko/content/joiners/bratin-roy.webp",
+      "colour": "#F50002",
+      "strip": "Welcome, Bratin Roy · Chief Public Affairs, Communications & Sustainability Officer"
+    },
+    {
+      "name": "Ankita Bagga",
+      "role": "Head of Demand Planning – HCC (Former Role)",
+      "text": "Transitions to a new role within the Coca-Cola Operating Unit (OU) – TISC, focusing on IBP and NPD implementation.",
+      "photo": "/eko/content/joiners/ankita-bagga.webp",
+      "colour": "#6AC6CD",
+      "strip": "All the best, Ankita Bagga · new role in the Coca-Cola Operating Unit – TISC"
+    }
+  ]
+}

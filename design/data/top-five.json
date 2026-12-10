@@ -1,10 +1,21 @@
 {
-  "_about": "Home > Top Five. 'article' is an id in design/content/articles.json (headline and full story); the picture is design/content/top-news-0N.webp in this order.",
+  "_about": "Home > Top Five, in this order. 'article' is a story id in design/content/articles.json (or data/articles-extra.json); its 'image' is the card picture. 'tab' is the label under the deck.",
   "items": [
     {
       "article": "news-1",
-      "tab": "From our leaders",
+      "tab": "OWN. GROW. WIN.",
       "description": "For this edition of OWN. GROW. WIN., we asked HCC leaders who their role models were growing up, and why."
+    },
+    {
+      "article": "know-your-leader-sasidhar",
+      "tab": "Know Your Leader",
+      "description": "N Sasidhar, VP – Capex, Engineering & Packaging, Supply Chain: “Safety, quality, and integrity are not targets – they are our foundation.”"
+    },
+    {
+      "article": "news-4",
+      "tab": "Beyond the Desk",
+      "description": "Meet Bhawani Shankar Sharma, a committed runner, long-distance cyclist and finance professional for whom discipline extends far beyond the workplace.",
+      "_note": "Placeholder until the 'Unsung Hero on the ground' story arrives: set article, tab ('Unsung Hero on the Ground') and description."
     },
     {
       "article": "news-2",
@@ -13,18 +24,8 @@
     },
     {
       "article": "news-3",
-      "tab": "NextGen Quorum",
+      "tab": "NextGen Story",
       "description": "Following the footsteps of her heroes to new heights: meet Ansu Varghese, Team Lead, Quality Assurance at HCCB Greenfield."
-    },
-    {
-      "article": "news-4",
-      "tab": "Beyond the Desk",
-      "description": "Meet Bhawani Shankar Sharma, a committed runner, long-distance cyclist and finance professional for whom discipline extends far beyond the workplace."
-    },
-    {
-      "article": "news-5",
-      "tab": "Beyond the Desk",
-      "description": "Sukrutha Gowda, our Quality Executive in Chittoor, recently had the honour of representing India in indoor hockey."
     }
   ]
 }

@@ -32,6 +32,12 @@ def js(v) -> str:
 
 _json = json
 ART = json.loads((HERE / "content" / "articles.json").read_text(encoding="utf-8"))
+# Stories written in data/articles-extra.json join the ones built from Word documents
+_extra = {x["id"]: x for x in data("articles-extra")}
+if _extra:
+    if isinstance(ART, dict):
+        ART.update(_extra)
+    (HERE / "content" / "articles.json").write_text(json.dumps(ART, ensure_ascii=False, indent=1), encoding="utf-8")
 HOME = data("home")
 CDN, HOME_VIDEO = HOME["cdn"], HOME["heroVideo"]
 L = data("links")
@@ -40,7 +46,7 @@ L = data("links")
 TOP_FIVE = [(x["article"], x["tab"], x["description"]) for x in data("top-five")]
 MEDIA_JS = "const MEDIA = [\n" + ",\n".join(
     f"    {{ id: 'm{i}', tag: {js(tag)}, date: '', t: {js(ART[a]['title'])}, s: {js(desc)}, "
-    f"src: '/eko/content/top-news-0{i}.webp', fb: 'clip', art: '{a}' }}"
+    f"src: '{ART[a].get('image') or f'/eko/content/top-news-0{i}.webp'}', fb: 'clip', art: '{a}' }}"
     for i, (a, tag, desc) in enumerate(TOP_FIVE, 1)) + "\n  ];"
 
 # Home › On the Conveyor (data/awards.json)
@@ -103,11 +109,14 @@ TOOLKIT_PLAYER = (
     '</div></div></article>')
 
 # Home › On the Shelves & Screens (data/brand-films.json)
-BRAND_FILMS_JS = "".join(
-    f'<button class="bc4 bcv eko-bv" data-eko-video="{f["video"]}" data-eko-title="{f["title"]}" draggable="false" aria-label="Play {f["label"]}: {f["title"]}">'
-    f'<img class="im" src="/eko/content/films/{f["thumbnail"]}.webp" alt="" draggable="false">'
-    f'<span class="bcv-pl" aria-hidden="true"><svg class="nh-ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span>'
-    f'<span class="bc-l"><span>{f["label"]}</span><strong>{f["title"]}</strong></span></button>' for f in data("brand-films"))
+def _film(f):
+    inner = (f'<img class="im" src="/eko/content/films/{f["thumbnail"]}.webp" alt="" draggable="false">'
+             f'<span class="bcv-pl" aria-hidden="true"><svg class="nh-ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span>'
+             f'<span class="bc-l"><span>{f["label"]}</span><strong>{f["title"]}</strong></span>')
+    if f.get("link"):  # a page (Frame.io share), opens in a new tab
+        return f'<a class="bc4 bcv eko-bv" href="{f["link"]}" target="_blank" rel="noopener" draggable="false" aria-label="Watch {f["label"]}: {f["title"]} (opens in a new tab)">{inner}</a>'
+    return f'<button class="bc4 bcv eko-bv" data-eko-video="{f["video"]}" data-eko-title="{f["title"]}" draggable="false" aria-label="Play {f["label"]}: {f["title"]}">{inner}</button>'
+BRAND_FILMS_JS = "".join(_film(f) for f in data("brand-films"))
 
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>'
 
@@ -816,7 +825,7 @@ def _jy_fast(m):
     return 'jy:"' + _b64.b64encode(t.encode("utf-8")).decode("ascii") + '"'
 JS += [("journey: faster play", "47-v94-assets.js", r'jy:"([A-Za-z0-9+/=]{5000,})"', _jy_fast, 1)]
 
-JS += [("menu: Toolkit is Employee Toolkit", "25-app.js", "NAVX.push({ id: 'kit', t: 'Toolkit',", "NAVX.push({ id: 'kit', t: 'Employee Toolkit',", 1)]
+JS += [("menu: Toolkit is Employee Toolkit", "25-app.js", "LIT:NAVX.push({ id: 'kit', t: 'Toolkit',", "NAVX.push({ id: 'kit', t: 'Employee Toolkit',", 1)]
 
 # Heading end words: colours and weight as HCC set them in the browser
 CSS += """
@@ -846,4 +855,94 @@ html body .hs47 .hs47-t .v79-g{display:block;font-size:40px!important;font-weigh
  html body .nhmix .hs47 h1.hs47-t{font-size:min(2.6rem,10.7vw)!important}
  html body .hs47 .hs47-t .v79-g{font-size:1em!important}
 }
+"""
+
+# Greetings in title case (HCC edited these straight into the generated scripts; kept here so an import keeps them)
+JS += [
+    ("greeting: title case (header)", "25-app.js", r"'Good (morning|afternoon|evening)'", lambda m: "'Good " + m.group(1).capitalize() + "'", 6),
+    ("greeting: title case (hero)", "32-v79.js", r"'good (morning|afternoon|evening)'", lambda m: "'Good " + m.group(1).capitalize() + "'", 3),
+]
+
+# Announcement bar (data/announcements.json)
+_ANN = [[x["label"], x["text"]] for x in data("announcements")]
+JS += [("announcements from data", "25-app.js", r"const ANN = \[\n.*?\n\];", lambda m: "const ANN = " + json.dumps(_ANN, ensure_ascii=False) + ";", 1)]
+
+# Home: no "Explore Life at HCC" link (Looking for someone? / Find your people) and no "Open feed" (On the Conveyor)
+JS += [
+    ("life: no Explore Life at HCC (nh)", "27-app.js", "LIT:lnk('#/life', 'Explore Life at HCC')", "''", 1),
+    ("life: no Explore Life at HCC (v4)", "25-app.js", "LIT:right: `<a class=\"lnk\" href=\"#/life\">Explore Life at HCC ${ic('arrow', 16)}</a>`", "right: ''", 1),
+    ("conveyor: no Open feed (v4)", "25-app.js", "LIT:right: `<a class=\"lnk l\" href=\"#/community\">Open feed ${ic('arrow', 16)}</a>`", "right: ''", 1),
+    ("conveyor: no Open feed (secH)", "25-app.js", "LIT:, more: ['Open feed', '/community']", "", 1),
+]
+
+# Home › New joiners (data/new-joiners.json): real people, no month, no numbers, no "Become a buddy"
+_NJ = data("new-joiners")
+_NJ_JS = "const JOINERS = " + json.dumps([{"n": x["name"], "r": x["role"], "l": "", "d": "", "c": x["colour"], "q": x["text"], "p": x["photo"]} for x in _NJ], ensure_ascii=False) + ";"
+_NJ_STRIP = "const names = " + json.dumps([x["strip"] for x in _NJ], ensure_ascii=False) + ";"
+JS += [
+    ("joiners: data", "27-app.js", r"const JOINERS = \[\n.*?\n  \];", lambda m: _NJ_JS, 1),
+    ("joiners: strip names", "27-app.js", r"const names = \['Ananya, Commercial[^\n]*\];", lambda m: _NJ_STRIP, 2),
+    ("joiners: strip has its own wording", "27-app.js", "LIT:'aria-hidden=\"true\"' : ''}>Welcome, ${x}</span>`).join('<i aria-hidden=\"true\">✦</i>');", "'aria-hidden=\"true\"' : ''}>${x}</span>`).join('<i aria-hidden=\"true\">✦</i>');", 2),
+    ("joiners: no month", "27-app.js", "LIT:New joiners · October", "New joiners", 2),
+    ("joiners: no numbers", "27-app.js", r'\s*<div class="nhj-st"[^>]*>(?:<div><b>\d+</b><span>[^<]*</span></div>){3}</div>', "", 2),
+    ("joiners: no Become a buddy", "27-app.js", "LIT:<button class=\"nh-btn gh\" data-act=\"toast\" data-m=\"Thanks. HR will pair you with a new joiner\">Become a buddy</button>", "", 2),
+    ("joiners: sub without the buddy offer", "27-app.js", "LIT:Send a welcome, offer to be a buddy, or ask them about their first week.", "Send a welcome, or ask them about their first week.", 2),
+    ("joiners: no sample note", "27-app.js", r'\s*<p class="nhj-note">Sample profiles\. Real stories come from the monthly joiner survey\.</p>', "", 2),
+    ("joiners6: people as they are", "27-app.js", r"const J6 = JOINERS\.map\([^\n]*\n", "const J6 = JOINERS;\n", 1),
+    ("joiners6: their photo", "27-app.js", "LIT:<img src=\"${IM(JP[i])}\" alt=\"\">", "<img src=\"${j.p}\" alt=\"\">", 1),
+    ("joiners6: announcement, not a quote", "27-app.js", "LIT:<blockquote>&ldquo;${esc(j.q)}&rdquo;</blockquote><figcaption><b>${esc(j.n)}</b>${esc(j.r)}<small>${esc(j.l)} · Joined ${j.d}</small></figcaption>",
+     "<blockquote class=\"eko-nj-t\">${esc(j.q)}</blockquote><figcaption><b>${esc(j.n)}</b>${esc(j.r)}</figcaption>", 1),
+]
+CSS += """
+html body .nhj6 .eko-nj-t{font-style:normal}
+html body .nhj6 .nhj6-ph img{object-fit:cover;object-position:center 20%}
+"""
+
+# On the Shelves & Screens: bigger thumbnails (wider row, still 3 per view on desktop, 1 on phones)
+CSS += """
+html body .f-brands .sl{width:min(100% - 56px,1560px)!important}
+html body .f-brands .sl-prog{width:min(100% - 56px,1560px)!important}
+html body .f-brands a.bc4{display:block;color:inherit;text-decoration:none}
+@media (min-width:761px){html body .f-brands .fw{max-width:min(100% - 0px,1616px)!important}}
+@media (max-width:760px){html body .f-brands .sl{width:calc(100% - 32px)!important}}
+"""
+
+# Presence in India map: zonal offices (data/zonal-offices.json) as their own type, filters Plants / Offices / Zonal offices (no "All")
+_ZO = data("zonal-offices")
+_ZO_JS = ("\n" + "".join(f"HCCB_LOCS.push({json.dumps([z['name'], z['place'], z['x'], z['y'], 'z'], ensure_ascii=False)}); " for z in _ZO)
+          + "".join(f"SITE_ADDR[{json.dumps(z['name'])}] = {json.dumps(z['address'], ensure_ascii=False)}; " for z in _ZO)
+          + "try { " + "".join(f"if (window.PLANT_IMG && PLANT_IMG[{json.dumps(z['photoFrom'])}]) PLANT_IMG[{json.dumps(z['name'])}] = PLANT_IMG[{json.dumps(z['photoFrom'])}]; " for z in _ZO) + "} catch (e) { /* ignore */ }\n")
+JS += [
+    ("map: zonal offices", "25-app.js", "LIT:const SITE_ADDR = { 'Head office': 'Brigade Magnum, B-Wing, 7th–9th Floor, Bellary Road, Kodigehalli Gate, Bengaluru, Karnataka 560092' };",
+     "const SITE_ADDR = { 'Head office': 'Brigade Magnum, B-Wing, 7th–9th Floor, Bellary Road, Kodigehalli Gate, Bengaluru, Karnataka 560092' };" + _ZO_JS, 1),
+    ("map: starts on Plants", "25-app.js", "LIT:S.im = { sel: -1, type: 'all',", "S.im = { sel: -1, type: 'p',", 1),
+    ("map: filters without All", "25-app.js", "LIT:  const L = HCCB_LOCS, s = S.im; const nP = L.filter((l) => l[4] === 'p').length, nO = L.length - nP;\n  const seg = [['all', 'All', L.length], ['p', 'Plants', nP], ['o', 'Offices', nO]];",
+     "  const L = HCCB_LOCS, s = S.im; const nP = L.filter((l) => l[4] === 'p').length, nO = L.filter((l) => l[4] === 'o').length, nZ = L.filter((l) => l[4] === 'z').length;\n  const seg = [['p', 'Plants', nP], ['o', 'Offices', nO], ['z', 'Zonal offices', nZ]];", 1),
+    ("map: zonal pins look like offices", "25-app.js", "LIT:<button class=\"impin ${l[4]} ${imVis(i)", "<button class=\"impin ${l[4] === 'z' ? 'o z' : l[4]} ${imVis(i)", 1),
+    ("map: zonal office label on the card", "25-app.js", "LIT:<span class=\"chip ${l[4] === 'p' ? 't-yellow' : 't-red'}\">${l[4] === 'p' ? 'Plant' : 'Office'}</span>",
+     "<span class=\"chip ${l[4] === 'p' ? 't-yellow' : 't-red'}\">${l[4] === 'p' ? 'Plant' : l[4] === 'z' ? 'Zonal office' : 'Office'}</span>", 1),
+    ("map: zonal office in the legend", "25-app.js", "LIT:<span><i class=\"o\"></i>Office</span>", "<span><i class=\"o\"></i>Office</span><span><i class=\"z\"></i>Zonal office</span>", 1),
+    ("map: office count without zonal", "25-app.js", "LIT:const L = HCCB_LOCS; const nP = L.filter((l) => l[4] === 'p').length, nO = L.length - nP; const nS",
+     "const L = HCCB_LOCS; const nP = L.filter((l) => l[4] === 'p').length, nO = L.filter((l) => l[4] !== 'p').length; const nS", 1),
+]
+CSS += """
+html body .impin.z i{background:#00A19A!important}
+html body .impin.z u{border-color:#00A19A!important}
+html body .imw-leg i.z,html body .imw-seg i.z,html body .imli i.z{background:#00A19A!important}
+"""
+
+# Who we are: no CEO quote under the vision, no "Video bytes" (Hear it from our people) section
+JS += [("who: no vision quote", "51-v102.js",
+        "LIT:if (vg && !Q('.v102-q', vg)) vg.insertAdjacentHTML('beforeend', `<p class=\"v102-q\">“${VIS_Q}”</p><span class=\"v102-by\">Hemant Rupani, Chief Executive Officer</span>`);",
+        "/* vision quote removed */", 1),
+       ("who: no Video bytes section", "31-v78.js", r'\n    <section class="wh76-vb">.*?</section>', "", 1)]
+CSS += """
+html body .nhj6 .nhj6-c blockquote.eko-nj-t{font-size:clamp(1rem,1.2vw,1.2rem)!important;line-height:1.5!important;letter-spacing:0!important}
+html body .nhj6 .nhj6-c figcaption{line-height:1.35}
+"""
+CSS += """
+html body .nhj6 .nhj6-c .nhj6-ini{display:none!important}
+"""
+CSS += """
+@media (min-width:761px){html body section.nh-join .nhj6-st{padding-top:calc(var(--hdr-h,82px) + 20px)!important}}
 """

@@ -268,7 +268,7 @@ const APPS = [
 ];
 
 function homeConveyor() {
-  return `<div>${secH('On the conveyor', { sub: 'Shoutouts, milestones and moments from the eKO community', more: ['Open feed', '/community'] })}<div class="conv" tabindex="0" aria-label="Community shoutouts, scroll sideways">${SHOUTS.map((s) => `<article class="shout sh-${s.col}"><span class="avatar ${s.col}" aria-hidden="true">${s.ini || ic(s.icon2, 22)}</span><div><p>${s.html}</p><span class="tg">${ic(s.icon, 16)} ${s.tag}</span></div></article>`).join('')}</div></div>`;
+  return `<div>${secH('On the conveyor', { sub: 'Shoutouts, milestones and moments from the eKO community' })}<div class="conv" tabindex="0" aria-label="Community shoutouts, scroll sideways">${SHOUTS.map((s) => `<article class="shout sh-${s.col}"><span class="avatar ${s.col}" aria-hidden="true">${s.ini || ic(s.icon2, 22)}</span><div><p>${s.html}</p><span class="tg">${ic(s.icon, 16)} ${s.tag}</span></div></article>`).join('')}</div></div>`;
 }
 function homeLearnUp() {
   const up = EVENTS.filter((e) => e.up).slice(0, 3);
@@ -702,7 +702,7 @@ function v4Say() {
 function v4Conveyor() {
   const row = (arr) => arr.concat(arr).map((s, i) => `<div class="sp" ${i >= arr.length ? 'aria-hidden="true"' : ''}><span class="avatar ${s.col}">${s.ini || ic(s.icon2, 20)}</span><p>${s.html}</p><span class="tg">${ic(s.icon, 14)} ${s.tag}</span></div>`).join('');
   return `<section class="fold f-conv rv" aria-label="On the conveyor">
-    <div class="fw">${fhead('Shoutouts &amp; Milestones', 'On the Conveyor.', { light: 1, sub: 'Moments from the eKO community, rolling past.', right: `<a class="lnk l" href="#/community">Open feed ${ic('arrow', 16)}</a>` })}</div>
+    <div class="fw">${fhead('Shoutouts &amp; Milestones', 'On the Conveyor.', { light: 1, sub: 'Moments from the eKO community, rolling past.', right: '' })}</div>
     <div class="belts ${S.beltPaused ? 'paused' : ''}" id="belts">
       <div class="belt"><div class="bt-tr">${row([{ ini: '', icon2: 'award', col: 'lt-red', tag: 'Award', icon: 'award', html: "<strong>Top Employer 2026</strong> Our people practices, now recognised globally <button class=\"eko-rm\" data-eko-read=\"award-top-employer\">Read more</button>" }, { ini: '', icon2: 'award', col: 'lt-teal', tag: 'Award', icon: 'award', html: "<strong>ET BrandEquity Shark Awards 2026</strong> GreenSweep: Driving Sustainability Through Community Engagement <button class=\"eko-rm\" data-eko-read=\"award-et-shark\">Read more</button>" }, { ini: '', icon2: 'award', col: 'lt-ochre', tag: 'Award', icon: 'award', html: "<strong>Pro MFG Manufacturing Confluence 2026</strong> Leading with Safety, Winning with Purpose <button class=\"eko-rm\" data-eko-read=\"award-pro-mfg\">Read more</button>" }, { ini: '', icon2: 'award', col: 'lt-red', tag: 'Award', icon: 'award', html: "<strong>Best Boiler Award</strong> Bidadi factory wins Best Boiler Award <button class=\"eko-rm\" data-eko-read=\"award-bidadi-boiler\">Read more</button>" }])}</div></div>
       <div class="belt rev"><div class="bt-tr">${row([{ ini: '', icon2: 'award', col: 'lt-red', tag: 'Award', icon: 'award', html: "<strong>Top Employer 2026</strong> Our people practices, now recognised globally <button class=\"eko-rm\" data-eko-read=\"award-top-employer\">Read more</button>" }, { ini: '', icon2: 'award', col: 'lt-teal', tag: 'Award', icon: 'award', html: "<strong>ET BrandEquity Shark Awards 2026</strong> GreenSweep: Driving Sustainability Through Community Engagement <button class=\"eko-rm\" data-eko-read=\"award-et-shark\">Read more</button>" }, { ini: '', icon2: 'award', col: 'lt-ochre', tag: 'Award', icon: 'award', html: "<strong>Pro MFG Manufacturing Confluence 2026</strong> Leading with Safety, Winning with Purpose <button class=\"eko-rm\" data-eko-read=\"award-pro-mfg\">Read more</button>" }, { ini: '', icon2: 'award', col: 'lt-red', tag: 'Award', icon: 'award', html: "<strong>Best Boiler Award</strong> Bidadi factory wins Best Boiler Award <button class=\"eko-rm\" data-eko-read=\"award-bidadi-boiler\">Read more</button>" }].slice().reverse())}</div></div>
@@ -776,6 +776,8 @@ const HCCB_LOCS = [
 /* Kerala is marked on the map only, with no card */
 const KERALA_PT = ['Kerala', 'Kerala', 31.3, 90.9, 'k'];
 const SITE_ADDR = { 'Head office': 'Brigade Magnum, B-Wing, 7th–9th Floor, Bellary Road, Kodigehalli Gate, Bengaluru, Karnataka 560092' };
+HCCB_LOCS.push(["Bhubaneswar zonal office", "Bhubaneswar, Odisha", 61.6, 57.2, "z"]); HCCB_LOCS.push(["Ahmedabad zonal office", "Ahmedabad, Gujarat", 18.9, 47.6, "z"]); HCCB_LOCS.push(["Mumbai zonal office", "Mumbai, Maharashtra", 20.3, 61.8, "z"]); HCCB_LOCS.push(["Hyderabad zonal office", "Hyderabad, Telangana", 38.6, 66.6, "z"]); HCCB_LOCS.push(["Chennai zonal office", "Chennai, Tamil Nadu", 44.3, 81.6, "z"]); SITE_ADDR["Bhubaneswar zonal office"] = "HCCB, Room 425, 4th Floor, DLF Cybercity, Patia, Bhubaneswar, Odisha – 751031"; SITE_ADDR["Ahmedabad zonal office"] = "16, Amul Society, opp. Municipal Garden, Nr. Sharda Nagar Post Office, Sukhipura, Paldi, Ahmedabad – 380007"; SITE_ADDR["Mumbai zonal office"] = "HCCB, Kanakia Wall Street, A Wing, Unit No. 814, 8th Floor, Andheri Kurla Road, Chakala, Andheri, Mumbai – 400093"; SITE_ADDR["Hyderabad zonal office"] = "HCCB, 44-69, Moula Ali, Hyderabad – 500040"; SITE_ADDR["Chennai zonal office"] = "HCCB, SKCL Harmony Square, New No. 48 & 50, Old No. 17 & 18, 6th Floor, Prakasam Street, T. Nagar, Chennai – 600017"; try { if (window.PLANT_IMG && PLANT_IMG["Khurda plant"]) PLANT_IMG["Bhubaneswar zonal office"] = PLANT_IMG["Khurda plant"]; if (window.PLANT_IMG && PLANT_IMG["Goblej plant"]) PLANT_IMG["Ahmedabad zonal office"] = PLANT_IMG["Goblej plant"]; if (window.PLANT_IMG && PLANT_IMG["Wada plant"]) PLANT_IMG["Mumbai zonal office"] = PLANT_IMG["Wada plant"]; if (window.PLANT_IMG && PLANT_IMG["Ameenpur plant"]) PLANT_IMG["Hyderabad zonal office"] = PLANT_IMG["Ameenpur plant"]; if (window.PLANT_IMG && PLANT_IMG["Nemam plant"]) PLANT_IMG["Chennai zonal office"] = PLANT_IMG["Nemam plant"]; } catch (e) { /* ignore */ }
+
 /* figures from hindustancoca-cola.com/our-business */
 const HCC_FOOT = [['14', 'Manufacturing plants'], ['10', 'States'], ['8', 'Co-packers'], ['2000+', 'Distributors'], ['1200+', 'Towns'], ['1.7M+', 'Outlets served']];
 function v4India() {
@@ -1688,7 +1690,7 @@ function lifeRes() {
 function v4Life() {
   const tiles = [['team', 'Colleagues laughing together at a colorful tiled wall', 'Book Club', 'go:/community'], ['factory', 'Employees outside the HCC plant', 'People behind every bottle', 'story:n5'], ['sustain', 'Colleagues planting saplings', 'Green Team', 'story:n2'], ['diverse', 'Disabilities are diverse campaign poster', 'Inclusion', 'story:n3'], ['gptw', 'Colleagues celebrating, Great Place To Work Certified', 'A Great Place To Work', 'story:n4'], ['qupid', 'HCC team on stage at the QuPID Manufacturing Confluence', 'On stage together', 'story:n1']];
   return `<section class="fold f-life rv" id="life-f" aria-label="Life at HCC"><div class="fw">
-    ${fhead('Life at HCC', 'Find your <em>people.</em>', { sub: 'Meet colleagues across plants, functions and communities.', right: `<a class="lnk" href="#/life">Explore Life at HCC ${ic('arrow', 16)}</a>` })}
+    ${fhead('Life at HCC', 'Find your <em>people.</em>', { sub: 'Meet colleagues across plants, functions and communities.', right: '' })}
     <div class="life4"><div class="lf-find up"><h3>Find your people</h3><form data-form="lifeq" role="search" class="lf-form"><label class="sr" for="lq">Find a colleague, a group or a team</label><span>${ic('search', 18)}</span><input id="lq" data-in2="life" type="search" placeholder="A name, a function, a group" value="${esc(S.lifeQ)}"></form>
       <div class="lf-chips">${['By function', 'By location', 'By interest', 'Groups'].map((c) => `<button class="pill" data-act="qsearch" data-v="${c.replace('By ', '')}">${c}</button>`).join('')}</div><div id="life-res" class="lf-res">${lifeRes()}</div></div>
       <div class="lf-mos">${tiles.map((x, i) => { const [k, a] = x[3].split(':'); return `<button class="lf-t up${x[0] === 'diverse' ? ' art' : ''}" style="--d:${i}" ${k === 'story' ? `data-act="story" data-id="${a}"` : `data-act="go" data-to="${a}"`} aria-label="${esc(x[2])}">${im(x[0], x[1])}<span class="lf-c">${esc(x[2])}</span></button>`; }).join('')}</div></div>
@@ -2048,12 +2050,7 @@ function paletteResults() {
 }
 
 /* ---------- announcements: important items only ---------- */
-const ANN = [
-  ['Action required', 'Complete the mandatory COBC and POSH training by 30 November'],
-  ['Important', 'The new leave and attendance policy is live from 1 November'],
-  ['Action required', 'Update your emergency contact in SuccessFactors by 15 November'],
-  ['Important', 'Quality and safety town hall with the leadership team on 3 December']
-];
+const ANN = [["Action required", "Complete the mandatory COBC and POSH training by 30 November"]];
 function renderTicker() {
   const m = ANN.map((a) => `<b class="an-l ${a[0] === 'Action required' ? 'ar' : 'imp'}">${a[0]}</b>${a[1]}`);
   $('#ticker').innerHTML = `<span class="chip-live">Announcement</span><div class="roll"><div class="track" id="track" style="animation-play-state:${S.paused ? 'paused' : 'running'}">${m.concat(m).map((x, i) => `<span ${i >= m.length ? 'aria-hidden="true"' : ''}>${x}</span>`).join('')}</div></div><button class="pause" data-act="pause" aria-label="${S.paused ? 'Play' : 'Pause'}">${ic(S.paused ? 'play' : 'pause', 16)}</button>`;
@@ -2987,7 +2984,7 @@ const stOf = (p) => p.split(',').pop().trim();
 const regOf = (p) => { const s = stOf(p); return /Haryana/.test(s) ? 'North' : /West Bengal|Odisha|Orissa/.test(s) ? 'East' : /Madhya/.test(s) ? 'Central' : /Maharashtra|Goa|Gujarat/.test(s) ? 'West' : 'South'; };
 const ST_ID = {}; IN_ST.forEach((s) => { ST_ID[s.n] = s.id; }); ST_ID.Orissa = ST_ID.Odisha;
 const locPos = (l) => { const g = GEO[l[0]]; const xy = g ? geoXY(g[0], g[1]) : [l[2] / 100 * IM_W, l[3] / 100 * IM_H]; return [(xy[0] + IM_P) / IM_VW * 100, (xy[1] + IM_P) / IM_VH * 100]; };
-S.im = { sel: -1, type: 'all', reg: 'all', st: '', q: '', z: 1, tx: 0, ty: 0, net: false };
+S.im = { sel: -1, type: 'p', reg: 'all', st: '', q: '', z: 1, tx: 0, ty: 0, net: false };
 const imVis = (i) => {
   const l = HCCB_LOCS[i], s = S.im;
   return (s.type === 'all' || l[4] === s.type) && (s.reg === 'all' || regOf(l[1]) === s.reg) && (!s.st || ST_ID[stOf(l[1])] === s.st) && (!s.q || (l[0] + ' ' + l[1]).toLowerCase().includes(s.q.toLowerCase()));
@@ -3005,7 +3002,7 @@ function imNet() {
 const IC52_FAC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/></svg>';
 const IC52_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h10v4h4v13h-5v-4h-4v4zM8 7h2v2H8zm4 0h2v2h-2zM8 11h2v2H8zm4 0h2v2h-2zm4 1h2v2h-2z"/></svg>';
 function imPins(plain) {
-  return HCCB_LOCS.map((l, i) => { const p = locPos(l); return `<button class="impin ${l[4]} ${imVis(i) ? '' : 'dim'} ${S.im.sel === i ? 'sel' : ''}" style="left:${p[0].toFixed(2)}%;top:${p[1].toFixed(2)}%;--i:${i}" ${plain ? 'tabindex="-1" aria-hidden="true"' : `data-act="imSel" data-v="${i}" data-hl="${i}" aria-pressed="${S.im.sel === i}" aria-label="${esc(l[0])}, ${esc(l[1])}"`}><u></u><i>${l[4] === 'p' ? IC52_FAC : IC52_OFF}</i>${plain ? '' : `<em>${esc(l[0])}<small>${esc(l[1])}</small></em>`}</button>`; }).join('');
+  return HCCB_LOCS.map((l, i) => { const p = locPos(l); return `<button class="impin ${l[4] === 'z' ? 'o z' : l[4]} ${imVis(i) ? '' : 'dim'} ${S.im.sel === i ? 'sel' : ''}" style="left:${p[0].toFixed(2)}%;top:${p[1].toFixed(2)}%;--i:${i}" ${plain ? 'tabindex="-1" aria-hidden="true"' : `data-act="imSel" data-v="${i}" data-hl="${i}" aria-pressed="${S.im.sel === i}" aria-label="${esc(l[0])}, ${esc(l[1])}"`}><u></u><i>${l[4] === 'p' ? IC52_FAC : IC52_OFF}</i>${plain ? '' : `<em>${esc(l[0])}<small>${esc(l[1])}</small></em>`}</button>`; }).join('');
 }
 /* a small, static version used inside the Tool Kit card */
 function miniMap() { return `<div class="imw-mini" role="img" aria-label="Map of India with the HCC locations"><svg class="imw-svg" viewBox="${-IM_P} ${-IM_P} ${IM_VW} ${IM_VH}" aria-hidden="true">${imStates(true)}</svg>${imPins(true)}</div>`; }
@@ -3014,7 +3011,7 @@ function imSide() {
   let top;
   if (s.sel >= 0) {
     const l = L[s.sel];
-    top = `<article class="imd"><div class="imd-h"><span class="chip ${l[4] === 'p' ? 't-yellow' : 't-red'}">${l[4] === 'p' ? 'Plant' : 'Office'}</span><span class="chip">${regOf(l[1])} region</span><button class="imd-x" data-act="imClose" aria-label="Close details">${ic('x', 16)}</button></div>
+    top = `<article class="imd"><div class="imd-h"><span class="chip ${l[4] === 'p' ? 't-yellow' : 't-red'}">${l[4] === 'p' ? 'Plant' : l[4] === 'z' ? 'Zonal office' : 'Office'}</span><span class="chip">${regOf(l[1])} region</span><button class="imd-x" data-act="imClose" aria-label="Close details">${ic('x', 16)}</button></div>
       ${(window.PLANT_IMG || {})[l[0]] ? `<figure class="imd57-ph"><img src="${PLANT_IMG[l[0]]}" alt="${esc(l[0])}, ${esc(l[1])}"></figure>` : ''}<h3>${esc(l[0])}</h3><p class="imd-p">${ic('pin', 15)} ${esc(l[1])}</p>${SITE_ADDR[l[0]] ? `<p class="imd68-ad"><b>Address</b>${esc(SITE_ADDR[l[0]])}</p>` : ''}
       <dl><dt>State</dt><dd>${esc(stOf(l[1]))}</dd>${l[5] ? `<dt>Since</dt><dd>${l[5]}</dd>` : ''}</dl>
       <div class="imd-a"><button data-act="imStep" data-v="-1" aria-label="Previous location">${ic('left', 16)}</button><button data-act="imStep" data-v="1" aria-label="Next location">${ic('right', 16)}</button>${S.route !== 'locations' ? `<button class="imd-o" data-act="imOpen">Open the factsheet ${ic('arrow', 14)}</button>` : '<span class="imd-n">Factsheet</span>'}</div></article>`;
@@ -3029,8 +3026,8 @@ function imSide() {
   return `<div class="imw-sidein">${top}<div class="imw-cnt">${n === L.length ? 'All ' + n + ' locations' : n + ' of ' + L.length + ' locations'}</div><div class="imw-list" role="list">${list || '<p class="imw-none">No location matches. Clear the filters to see all.</p>'}</div></div>`;
 }
 function indiaMap(id) {
-  const L = HCCB_LOCS, s = S.im; const nP = L.filter((l) => l[4] === 'p').length, nO = L.length - nP;
-  const seg = [['all', 'All', L.length], ['p', 'Plants', nP], ['o', 'Offices', nO]];
+  const L = HCCB_LOCS, s = S.im; const nP = L.filter((l) => l[4] === 'p').length, nO = L.filter((l) => l[4] === 'o').length, nZ = L.filter((l) => l[4] === 'z').length;
+  const seg = [['p', 'Plants', nP], ['o', 'Offices', nO], ['z', 'Zonal offices', nZ]];
   const stn = s.st ? (IN_ST.find((x) => x.id === s.st) || {}).n : '';
   return `<div class="imw ${s.net ? 'net-on' : ''}" id="imw" data-id="${id}">
     <div class="imw-bar"><div class="imw-seg" role="group" aria-label="Show">${seg.map((x) => `<button data-act="imType" data-v="${x[0]}" aria-pressed="${s.type === x[0]}"><i class="${x[0] === 'all' ? 'a' : x[0]}"></i>${x[1]}<b>${x[2]}</b></button>`).join('')}</div>
@@ -3042,7 +3039,7 @@ function indiaMap(id) {
           <svg class="imw-net" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${imNet()}</svg>${imPins()}${(() => { const p = locPos(KERALA_PT); return `<span class="kp64" style="left:${p[0].toFixed(2)}%;top:${p[1].toFixed(2)}%" aria-hidden="true"></span>`; })()}</div></div>
       <div class="imw-tip" id="imw-tip" hidden></div>
       <div class="imw-ctl" role="group" aria-label="Map controls"><div class="im71-s${s.q ? ' open' : ''}"><button type="button" class="im71-sb" data-im71-s aria-label="Find a plant or state" aria-expanded="${!!s.q}" data-tip="Find a plant or state">${ic('search', 18)}</button><label class="imw-q im71-q"><span>${ic('search', 16)}</span><input data-in2="imq" type="search" placeholder="Find a plant or state" aria-label="Find a plant or state" value="${esc(s.q)}"></label></div><button data-act="imZoom" data-v="1" aria-label="Zoom in">${ic('plus', 18)}</button><button data-act="imZoom" data-v="-1" aria-label="Zoom out"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button data-act="imReset" aria-label="Reset the map">${ic('target', 18)}</button><button data-act="imNet" aria-pressed="${s.net}" aria-label="Show the network from the head office" title="Network from the head office">${ic('share', 18)}</button></div>
-      <div class="imw-leg"><span><i class="p"></i>Plant</span><span><i class="o"></i>Office</span><span><i class="g"></i>State with HCC</span><small>Tap a state. Drag to move. Ctrl and scroll to zoom.</small></div></div>
+      <div class="imw-leg"><span><i class="p"></i>Plant</span><span><i class="o"></i>Office</span><span><i class="z"></i>Zonal office</span><span><i class="g"></i>State with HCC</span><small>Tap a state. Drag to move. Ctrl and scroll to zoom.</small></div></div>
       <aside class="imw-side" id="imw-side" aria-live="polite">${imSide()}</aside></div>
 </div>`;
 }
@@ -3098,7 +3095,7 @@ document.addEventListener('mouseout', (e) => { if (e.target.closest && e.target.
 })();
 function locGuide() { return indiaMap('guide'); }
 function v4India() {
-  const L = HCCB_LOCS; const nP = L.filter((l) => l[4] === 'p').length, nO = L.length - nP; const nS = new Set(L.map((l) => stOf(l[1]))).size;
+  const L = HCCB_LOCS; const nP = L.filter((l) => l[4] === 'p').length, nO = L.filter((l) => l[4] !== 'p').length; const nS = new Set(L.map((l) => stOf(l[1]))).size;
   return `<section class="fold f-india rv" aria-label="${t('india')}"><div class="fw">
     <div class="in-head"><div class="in-tx">${fhead(t('india'), '<span class="in71-h" data-in71-h>Our people,<br><span class="in-hl">our plants.</span></span>', { sub: 'Find a factory or a zonal office. Tap a state or a pin, or drag the map.' })}</div>
       <div class="in-side"><div class="in-stats up" style="--d:3"><div><b>${nP}</b><span><i class="lg-p"></i>Plants</span></div><div><b>${nO}</b><span><i class="lg-o"></i>Offices</span></div><div><b>${nS}</b><span><i class="lg-s"></i>States</span></div></div>

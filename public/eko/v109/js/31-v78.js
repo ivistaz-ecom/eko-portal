@@ -190,8 +190,6 @@
       <ol class="wh76-vl">${vals.map((v, i) => `<li style="--c:${v[2]}"><span class="wh76-n">0${i + 1}</span><b>${v[0]}<i>.</i></b><p>${v[1]}</p></li>`).join('')}</ol></div></section>
     <section class="wh76-bh"><div class="ab76-in wh76-bh-g"><div class="wh76-bh-h"><span class="ab76-eyb">Our behaviours</span><h2>What it looks like, day to day</h2></div>
       <ol class="wh76-bl">${bh.map((b, i) => `<li><span class="wh76-n">0${i + 1}</span><h3>${b[0]}</h3><p><span>What it looks like</span>${b[1]}</p></li>`).join('')}</ol></div></section>
-    <section class="wh76-vb"><div class="ab76-in"><span class="ab76-eyb">Video bytes</span><h2>Hear it from our people</h2>
-      <div class="wh76-vg">${(window.V103_VB || []).map((v) => `<a class="wh76-v" href="${v.href}" target="_blank" rel="noopener noreferrer" aria-label="Open in a new tab: ${v.t}"><span class="wh76-vi"><img src="${v.img}" alt="${v.t}" data-v81="1" style="object-position:${v.pos}" loading="lazy"><i>${ic('play', 22)}</i></span><strong>${v.t}</strong></a>`).join('')}</div></div></section>
     <section class="wh76-cta"><div class="ab76-in wh76-cta-g"><div><span class="ab76-eyb">Assets for associates</span><h3>Every collateral on our values and behaviours, in one place.</h3></div><a class="bt bt-k" href="#/assets">Open Brand Assets ${ic('arrow', 16)}</a></div></section>`;
   }
   ROUTES.who = pageWho76;

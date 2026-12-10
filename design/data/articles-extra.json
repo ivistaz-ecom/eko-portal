@@ -1,0 +1,16 @@
+{
+  "_about": "Stories written here (not from a Word document). Merged into content/articles.json on every import, replacing any story with the same id.",
+  "items": [
+    {
+      "id": "know-your-leader-sasidhar",
+      "kicker": "Know Your Leader",
+      "title": "N Sasidhar",
+      "sub": "VP – Capex, Engineering & Packaging, Supply Chain",
+      "summary": "For Sasidhar, the impact lies in building something that lasts, getting the details right and creating shared value.",
+      "image": "/eko/content/top-news-sasidhar.webp",
+      "imageDesktop": "/eko/content/top-news-d-sasidhar.webp",
+      "ref": "",
+      "html": "<blockquote><p>“Safety, quality, and integrity are not targets – they are our foundation. Do it right, every single time.”</p></blockquote><p>For Sasidhar, the impact lies in building something that lasts, getting the details right and creating shared value. And away from work, running keeps him grounded, disciplined and energised.</p><p><em>Stay tuned for the next edition of Know Your Leader, as we bring you another story from the people who lead us!</em></p>"
+    }
+  ]
+}

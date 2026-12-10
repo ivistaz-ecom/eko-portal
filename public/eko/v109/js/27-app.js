@@ -210,7 +210,7 @@
   function life() {
     const L0 = LEAD[0];
     return `<section class="nh-sec nh-life" id="nh-life" aria-label="Life at HCC"><div class="nh-in">
-      ${head('Life at HCC · Find your people', 'Find your people', lnk('#/life', 'Explore Life at HCC'))}
+      ${head('Life at HCC · Find your people', 'Find your people', '')}
       
       <form class="nhf-f" role="search" onsubmit="return false">
         <label><span>Function</span><select id="nhpf" data-nh-p="f"><option value="">All functions</option>${ORG.fns.map((f, i) => `<option value="${i}">${f.t}</option>`).join('')}</select></label>
@@ -375,29 +375,22 @@
     if (h && cw * TREE.s > W) { const r = h.offsetLeft + h.offsetWidth / 2; let n = h.offsetParent; let off = r; while (n && n !== cv) { off += n.offsetLeft; n = n.offsetParent; } TREE.x = W / 2 - off * TREE.s; }
     treeApply();
   }
-  const JOINERS = [
-    { n: 'Ananya Rao', r: 'Management Trainee, Commercial', l: 'Bengaluru head office', d: '27 Oct', c: '#F50002', q: 'Week one was a crash course in route to market. I spent two days on the road with our sales officers and came back with a notebook full of questions.' },
-    { n: 'Imran Shaikh', r: 'Shift Engineer, Manufacturing', l: 'Wada plant, Maharashtra', d: '20 Oct', c: '#6AC6CD', q: 'The safety induction was the most thorough I have had anywhere. My buddy walked me through every line before I touched a single panel.' },
-    { n: 'Meghna Iyer', r: 'HR Business Partner', l: 'Gurugram corporate office', d: '13 Oct', c: '#6BCE7F', q: 'Everyone told me HCC moves fast. What I did not expect was how quickly people make time to explain the why behind it.' },
-    { n: 'Rohit Verma', r: 'Quality Analyst', l: 'Ameenpur plant, Telangana', d: '6 Oct', c: '#F49900', q: 'I ran my first water treatment audit in week two. The lab team made it feel like a team sport, not a test.' }
-  ];
+  const JOINERS = [{"n": "Anil Kumar Singh", "r": "Factory Manager – Vijayawada", "l": "", "d": "", "c": "#F49900", "q": "Takes on the role of Factory Manager at Vijayawada, leading the plant team with a focus on operational excellence and strengthening manufacturing performance.", "p": "/eko/content/joiners/anil-kumar-singh.webp"}, {"n": "Bratin Roy", "r": "Chief Public Affairs, Communications & Sustainability Officer", "l": "", "d": "", "c": "#F50002", "q": "Joins HCC to lead the PACS function, focusing on strengthening corporate reputation, shaping the public policy agenda and advancing sustainability priorities.", "p": "/eko/content/joiners/bratin-roy.webp"}, {"n": "Ankita Bagga", "r": "Head of Demand Planning – HCC (Former Role)", "l": "", "d": "", "c": "#6AC6CD", "q": "Transitions to a new role within the Coca-Cola Operating Unit (OU) – TISC, focusing on IBP and NPD implementation.", "p": "/eko/content/joiners/ankita-bagga.webp"}];
   const JN = { i: 0 };
   function joiners() {
-    const names = ['Ananya, Commercial · Bengaluru', 'Imran, Manufacturing · Wada', 'Meghna, HR · Gurugram', 'Rohit, Quality · Ameenpur', 'Sneha, Finance · Bengaluru', 'Arjun, Logistics · Bhiwandi', 'Fatima, Digital · Gurugram', 'Karan, Sales · Pune', 'Lakshmi, Key Accounts · Chennai', 'Vikram, Engineering · Bidadi'];
-    const tr = names.concat(names).map((x, i) => `<span ${i >= names.length ? 'aria-hidden="true"' : ''}>Welcome, ${x}</span>`).join('<i aria-hidden="true">✦</i>');
+    const names = ["Welcome, Anil Kumar Singh · Factory Manager, Vijayawada", "Welcome, Bratin Roy · Chief Public Affairs, Communications & Sustainability Officer", "All the best, Ankita Bagga · new role in the Coca-Cola Operating Unit – TISC"];
+    const tr = names.concat(names).map((x, i) => `<span ${i >= names.length ? 'aria-hidden="true"' : ''}>${x}</span>`).join('<i aria-hidden="true">✦</i>');
     return `<section class="nh-sec nh-join" id="nh-join" aria-label="New joiners"><div class="nh-in nhj-g">
       <div class="nhj-l">
-        <span class="nh-eyb" data-nh-rev>New joiners · October</span>
+        <span class="nh-eyb" data-nh-rev>New joiners</span>
         <h2 class="nh-h2" data-nh-split>Say hello to our newest faces</h2>
-        <p class="nh-sub" data-nh-rev>Every month new colleagues join our plants, zone offices and teams. Send a welcome, offer to be a buddy, or ask them about their first week.</p>
-        <div class="nhj-st" data-nh-rev><div><b>38</b><span>Joined in October</span></div><div><b>9</b><span>Locations</span></div><div><b>6</b><span>Functions</span></div></div>
-        <div class="nh-ctas" data-nh-rev><button class="nh-btn" data-act="toast" data-m="Your welcome note opens in Viva Engage">Send a welcome ${ARW}</button><button class="nh-btn gh" data-act="toast" data-m="Thanks. HR will pair you with a new joiner">Become a buddy</button></div>
+        <p class="nh-sub" data-nh-rev>Every month new colleagues join our plants, zone offices and teams. Send a welcome, or ask them about their first week.</p>
+        <div class="nh-ctas" data-nh-rev><button class="nh-btn" data-act="toast" data-m="Your welcome note opens in Viva Engage">Send a welcome ${ARW}</button></div>
       </div>
       <div class="nhj-r" data-nh-jr>
         <span class="nhj-qm" aria-hidden="true">&ldquo;</span>
         <div class="nhj-qs">${JOINERS.map((j, i) => `<figure class="nhj-q${i ? '' : ' on'}" data-i="${i}"><blockquote>${esc(j.q)}</blockquote><figcaption><b>${esc(j.n)}</b>${esc(j.r)} · ${esc(j.l)} · Joined ${j.d}</figcaption></figure>`).join('')}</div>
         <div class="nhj-av" role="tablist" aria-label="Choose a new joiner">${JOINERS.map((j, i) => `<button role="tab" aria-selected="${!i}" data-nh-jn="${i}" style="--c:${j.c}" aria-label="${esc(j.n)}"><span>${j.n.split(' ').map((x) => x[0]).join('')}</span></button>`).join('')}<span class="nhj-bar"><i data-nh-jbar></i></span></div>
-        <p class="nhj-note">Sample profiles. Real stories come from the monthly joiner survey.</p>
       </div></div>
       <div class="nhj-mq" aria-label="This month's new joiners"><div class="nhj-mq-t">${tr}</div></div>
     </section>`;
@@ -505,11 +498,11 @@
   }
   /* ---- Lens Daylight content ---- */
   const MEDIA = [
-    { id: 'm1', tag: "From our leaders", date: '', t: "The people who shaped the way we own", s: "For this edition of OWN. GROW. WIN., we asked HCC leaders who their role models were growing up, and why.", src: '/eko/content/top-news-01.webp', fb: 'clip', art: 'news-1' },
-    { id: 'm2', tag: "Beyond the Desk", date: '', t: "The courage to keep growing, no matter the odds", s: "Meet Prashant Kumar, National Manager – Strategy, whose journey back to sport is one of patience, determination and an ambition he never gave up on.", src: '/eko/content/top-news-02.webp', fb: 'clip', art: 'news-2' },
-    { id: 'm3', tag: "NextGen Quorum", date: '', t: "Meet Ansu – a Quality Assurance Team Lead committed to continuous learning and growth", s: "Following the footsteps of her heroes to new heights: meet Ansu Varghese, Team Lead, Quality Assurance at HCCB Greenfield.", src: '/eko/content/top-news-03.webp', fb: 'clip', art: 'news-3' },
-    { id: 'm4', tag: "Beyond the Desk", date: '', t: "How running became a way of life for Bhawani", s: "Meet Bhawani Shankar Sharma, a committed runner, long-distance cyclist and finance professional for whom discipline extends far beyond the workplace.", src: '/eko/content/top-news-04.webp', fb: 'clip', art: 'news-4' },
-    { id: 'm5', tag: "Beyond the Desk", date: '', t: "The story behind her India Jersey: Sukrutha Gowda", s: "Sukrutha Gowda, our Quality Executive in Chittoor, recently had the honour of representing India in indoor hockey.", src: '/eko/content/top-news-05.webp', fb: 'clip', art: 'news-5' }
+    { id: 'm1', tag: "OWN. GROW. WIN.", date: '', t: "The people who shaped the way we own", s: "For this edition of OWN. GROW. WIN., we asked HCC leaders who their role models were growing up, and why.", src: '/eko/content/top-news-01.webp', fb: 'clip', art: 'news-1' },
+    { id: 'm2', tag: "Know Your Leader", date: '', t: "N Sasidhar", s: "N Sasidhar, VP – Capex, Engineering & Packaging, Supply Chain: “Safety, quality, and integrity are not targets – they are our foundation.”", src: '/eko/content/top-news-sasidhar.webp', fb: 'clip', art: 'know-your-leader-sasidhar' },
+    { id: 'm3', tag: "Beyond the Desk", date: '', t: "How running became a way of life for Bhawani", s: "Meet Bhawani Shankar Sharma, a committed runner, long-distance cyclist and finance professional for whom discipline extends far beyond the workplace.", src: '/eko/content/top-news-04.webp', fb: 'clip', art: 'news-4' },
+    { id: 'm4', tag: "Beyond the Desk", date: '', t: "The courage to keep growing, no matter the odds", s: "Meet Prashant Kumar, National Manager – Strategy, whose journey back to sport is one of patience, determination and an ambition he never gave up on.", src: '/eko/content/top-news-02.webp', fb: 'clip', art: 'news-2' },
+    { id: 'm5', tag: "NextGen Story", date: '', t: "Meet Ansu – a Quality Assurance Team Lead committed to continuous learning and growth", s: "Following the footsteps of her heroes to new heights: meet Ansu Varghese, Team Lead, Quality Assurance at HCCB Greenfield.", src: '/eko/content/top-news-03.webp', fb: 'clip', art: 'news-3' }
   ];
   const HERO_VIDS = [
     { src: 'https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/home/Home%20page.mp4', poster: 'hero2', t: 'Inside HCC, on film', k: 'Featured video 01' }
@@ -651,24 +644,22 @@
     if (open) { const x = card.querySelector('.nhs-x'); setTimeout(() => x && x.focus({ preventScroll: true }), 700); }
   }
   function joiners6() {
-    const names = ['Ananya, Commercial · Bengaluru', 'Imran, Manufacturing · Wada', 'Meghna, HR · Gurugram', 'Rohit, Quality · Ameenpur', 'Sneha, Finance · Bengaluru', 'Arjun, Logistics · Bhiwandi', 'Fatima, Digital · Gurugram', 'Karan, Sales · Pune', 'Lakshmi, Key Accounts · Chennai', 'Vikram, Engineering · Bidadi'];
-    const tr = names.concat(names).map((x, i) => `<span ${i >= names.length ? 'aria-hidden="true"' : ''}>Welcome, ${x}</span>`).join('<i aria-hidden="true">✦</i>');
+    const names = ["Welcome, Anil Kumar Singh · Factory Manager, Vijayawada", "Welcome, Bratin Roy · Chief Public Affairs, Communications & Sustainability Officer", "All the best, Ankita Bagga · new role in the Coca-Cola Operating Unit – TISC"];
+    const tr = names.concat(names).map((x, i) => `<span ${i >= names.length ? 'aria-hidden="true"' : ''}>${x}</span>`).join('<i aria-hidden="true">✦</i>');
     const cols = ['#F49900', '#F50002', '#6AC6CD', '#6BCE7F'];
     const JP = ['z2T3A9137', 'zDSC03133', 'zDSC07029', 'zDSC06950'];
-    const J6 = JOINERS.map((j, i) => i === 1 ? Object.assign({}, j, { l: 'Avinya plant, Telangana' }) : i === 3 ? Object.assign({}, j, { n: 'Ritika Verma' }) : j);
+    const J6 = JOINERS;
     return `<section class="nh-sec nh-join nhj6" id="nh-join" aria-label="New joiners" style="--n:${JOINERS.length}" data-nh-jdeck>
       <div class="nhj6-pin"><div class="nhj6-st"><div class="nh-in nhj-g">
         <div class="nhj-l">
-          <span class="nh-eyb">New joiners · October</span>
+          <span class="nh-eyb">New joiners</span>
           <h2 class="nh-h2">Say hello to our newest faces</h2>
-          <p class="nh-sub">Every month new colleagues join our plants, zone offices and teams. Send a welcome, offer to be a buddy, or ask them about their first week.</p>
-          <div class="nhj-st"><div><b>38</b><span>Joined in October</span></div><div><b>9</b><span>Locations</span></div><div><b>6</b><span>Functions</span></div></div>
-          <div class="nh-ctas"><button class="nh-btn" data-act="toast" data-m="Your welcome note opens in Viva Engage">Send a welcome ${ARW}</button><button class="nh-btn gh" data-act="toast" data-m="Thanks. HR will pair you with a new joiner">Become a buddy</button></div>
+          <p class="nh-sub">Every month new colleagues join our plants, zone offices and teams. Send a welcome, or ask them about their first week.</p>
+          <div class="nh-ctas"><button class="nh-btn" data-act="toast" data-m="Your welcome note opens in Viva Engage">Send a welcome ${ARW}</button></div>
         </div>
         <div class="nhj6-r">
-          <div class="nhj6-deck">${J6.map((j, i) => `<figure class="nhj6-c" style="--jc:${cols[i % cols.length]}" data-i="${i}"><span class="nhj6-ini" aria-hidden="true">${j.n[0]}</span><span class="nhj6-ph has" aria-hidden="true"><img src="${IM(JP[i])}" alt=""></span><blockquote>&ldquo;${esc(j.q)}&rdquo;</blockquote><figcaption><b>${esc(j.n)}</b>${esc(j.r)}<small>${esc(j.l)} · Joined ${j.d}</small></figcaption></figure>`).join('')}</div>
+          <div class="nhj6-deck">${J6.map((j, i) => `<figure class="nhj6-c" style="--jc:${cols[i % cols.length]}" data-i="${i}"><span class="nhj6-ini" aria-hidden="true">${j.n[0]}</span><span class="nhj6-ph has" aria-hidden="true"><img src="${j.p}" alt=""></span><blockquote class="eko-nj-t">${esc(j.q)}</blockquote><figcaption><b>${esc(j.n)}</b>${esc(j.r)}</figcaption></figure>`).join('')}</div>
           <div class="nhj6-ctl"><button data-nh-jgo="-1" aria-label="Previous new joiner"><svg class="nh-ic" viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="nhj6-dots">${J6.map((j, i) => `<button data-nh-jto="${i}" aria-label="${esc(j.n)}" aria-current="${!i}"></button>`).join('')}</span><button data-nh-jgo="1" aria-label="Next new joiner">${ARW}</button><span class="nhj6-cnt" data-nh-jcnt>01 / 0${JOINERS.length}</span></div>
-          <p class="nhj-note">Sample profiles. Real stories come from the monthly joiner survey.</p>
         </div>
       </div></div></div>
       <div class="nhj-mq" aria-label="This month's new joiners"><div class="nhj-mq-t">${tr}</div></div>
@@ -699,7 +690,7 @@
     return `<section class="fold f-brands rv" id="nh-brands" aria-label="Our brands in the market">
       <div class="mq" aria-hidden="true"><div class="mq-tr">${words.concat(words).map((w, i) => `<span class="${i % 2 ? 'o' : ''}">${w}</span><i>✦</i>`).join('')}</div></div>
       <div class="fw">${fhead('Our brands in the market', 'On shelves, screens and the street.', { light: 1, right: slNav('bs') })}</div>
-      <div class="sl" data-slider id="bs" tabindex="0" aria-label="Brand films. Drag, or use the arrow keys"><div class="sl-track"><button class="bc4 bcv eko-bv" data-eko-video="https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/home/MYSURU%202026%20Finale.mp4" data-eko-title="Mysuru 2026 Finale" draggable="false" aria-label="Play HCC film: Mysuru 2026 Finale"><img class="im" src="/eko/content/films/mysuru-2026-finale.webp" alt="" draggable="false"><span class="bcv-pl" aria-hidden="true"><svg class="nh-ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="bc-l"><span>HCC film</span><strong>Mysuru 2026 Finale</strong></span></button><button class="bc4 bcv eko-bv" data-eko-video="https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/home/Project%20SHINE.mp4" data-eko-title="Project SHINE" draggable="false" aria-label="Play HCC film: Project SHINE"><img class="im" src="/eko/content/films/project-shine.webp" alt="" draggable="false"><span class="bcv-pl" aria-hidden="true"><svg class="nh-ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="bc-l"><span>HCC film</span><strong>Project SHINE</strong></span></button><button class="bc4 bcv eko-bv" data-eko-video="https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/home/Velankanni.mp4" data-eko-title="Velankanni" draggable="false" aria-label="Play HCC film: Velankanni"><img class="im" src="/eko/content/films/velankanni.webp" alt="" draggable="false"><span class="bcv-pl" aria-hidden="true"><svg class="nh-ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="bc-l"><span>HCC film</span><strong>Velankanni</strong></span></button></div></div>
+      <div class="sl" data-slider id="bs" tabindex="0" aria-label="Brand films. Drag, or use the arrow keys"><div class="sl-track"><a class="bc4 bcv eko-bv" href="https://next.frame.io/share/b7d12e85-d3ab-45d2-82b6-c08b9c3d87db/view/40523e68-1966-4ea7-a2c6-8ff27179006c" target="_blank" rel="noopener" draggable="false" aria-label="Watch Third episode: Uncap the story (opens in a new tab)"><img class="im" src="/eko/content/films/uncap-the-story.webp" alt="" draggable="false"><span class="bcv-pl" aria-hidden="true"><svg class="nh-ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="bc-l"><span>Third episode</span><strong>Uncap the story</strong></span></a><button class="bc4 bcv eko-bv" data-eko-video="https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/home/MYSURU%202026%20Finale.mp4" data-eko-title="Mysuru 2026 Finale" draggable="false" aria-label="Play HCC film: Mysuru 2026 Finale"><img class="im" src="/eko/content/films/mysuru-2026-finale.webp" alt="" draggable="false"><span class="bcv-pl" aria-hidden="true"><svg class="nh-ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="bc-l"><span>HCC film</span><strong>Mysuru 2026 Finale</strong></span></button><button class="bc4 bcv eko-bv" data-eko-video="https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/home/Project%20SHINE.mp4" data-eko-title="Project SHINE" draggable="false" aria-label="Play HCC film: Project SHINE"><img class="im" src="/eko/content/films/project-shine.webp" alt="" draggable="false"><span class="bcv-pl" aria-hidden="true"><svg class="nh-ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="bc-l"><span>HCC film</span><strong>Project SHINE</strong></span></button><button class="bc4 bcv eko-bv" data-eko-video="https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/home/Velankanni.mp4" data-eko-title="Velankanni" draggable="false" aria-label="Play HCC film: Velankanni"><img class="im" src="/eko/content/films/velankanni.webp" alt="" draggable="false"><span class="bcv-pl" aria-hidden="true"><svg class="nh-ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="bc-l"><span>HCC film</span><strong>Velankanni</strong></span></button></div></div>
       <div class="fw"><div class="sl-prog l" data-for="bs"><i></i></div></div>
     </section>`;
   }

@@ -1,0 +1,6 @@
+{
+  "_about": "Announcement bar at the top of every page. label: 'Action required' (red) or 'Important'. Add more lines to make it scroll through them.",
+  "items": [
+    { "label": "Action required", "text": "Complete the mandatory COBC and POSH training by 30 November" }
+  ]
+}
