@@ -23,14 +23,9 @@
           "link": "successfactors"
         },
         {
-          "title": "Payroll (Dayforce)",
+          "title": "Payroll (Dayforce/HGS)",
           "icon": "rupee",
           "link": "dayforce"
-        },
-        {
-          "title": "Payroll ESS (HGS)",
-          "icon": "rupee",
-          "link": "hgs"
         },
         {
           "title": "Attendance (Beeforce)",

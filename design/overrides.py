@@ -499,15 +499,6 @@ html body .eko-nl-b strong{font-size:16px;line-height:1.35;font-weight:600}
 html body .eko-nl-go{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
 
 
-/* Preloader: eKO trucks animation */
-.eko-pre{position:fixed;inset:0;z-index:2147483000;background:#F3EFE5;overflow:hidden;will-change:transform}
-.eko-pre iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#F3EFE5}
-.eko-pre-skip{position:absolute;right:clamp(16px,3vw,36px);bottom:clamp(18px,4vh,40px);z-index:2;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:1px solid rgba(210,0,0,.35);background:rgba(255,255,255,.82);backdrop-filter:blur(6px);color:#D20000;font:600 15px/1 inherit;cursor:pointer;transition:background .2s}
-.eko-pre-skip:hover,.eko-pre-skip:focus-visible{background:#fff;outline:2px solid #D20000;outline-offset:2px}
-.eko-pre-bar{position:absolute;left:0;right:0;top:0;height:4px;z-index:2;background:rgba(210,0,0,.12)}
-.eko-pre-bar span{display:block;height:100%;background:#D20000;transform-origin:0 50%}
-
-
 /* Who we are: values stories */
 html body .eko-vs{padding:clamp(48px,6vw,96px) 0;background:#16120F;color:#fff}
 html body .eko-vs-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px}
@@ -823,6 +814,16 @@ def _jy_fast(m):
     assert old in t, "journey autoplay pace not found"
     t = t.replace(old, "acc+=Math.max(500, innerHeight*0.8)*(innerWidth<=760?2.6:1)*dt;")
     t = t.replace("<b>25+ years in India</b>", "<b>29+ years in India</b>")
+    # 14 Dec: boards without a product show only the text (no colour band); the state monuments are
+    # softer; the Today board's text is sized to the board, so it never runs off on short screens
+    css = (".hd.np .poster{grid-template-columns:1fr !important}.hd.np .slot{display:none !important}"
+           ".panels .pn img{opacity:.38}"
+           ".main .bb .poster{container-type:size}"
+           ".pa .msg small{font-size:clamp(.5rem,min(1.15cqw,3.6cqh),1rem) !important}"
+           ".pa .msg b{font-size:clamp(1.1rem,min(4.8cqw,20cqh),4.2rem) !important}"
+           ".pa .msg span{font-size:clamp(.5rem,min(1.45cqw,5cqh),1.15rem) !important;max-width:34ch}")
+    i = t.rindex("</style>")
+    t = t[:i] + "\n/* eKO 14 Dec */\n" + css + "\n" + t[i:]
     return 'jy:"' + _b64.b64encode(t.encode("utf-8")).decode("ascii") + '"'
 JS += [("journey: faster play", "47-v94-assets.js", r'jy:"([A-Za-z0-9+/=]{5000,})"', _jy_fast, 1)]
 
@@ -1010,12 +1011,6 @@ html body main.pg4>section.lf48{position:relative;z-index:1;margin:calc(-1 * var
 html body main.pg4>section.lf48::before{content:none!important;display:none!important}
 """
 
-# Preloader: the Swiss Modern intro brings its own Skip; the portal's skip and bar are not shown, and the
-# backdrop is the intro's red so nothing pale flashes before it paints
-CSS += """
-html body .eko-pre,html body .eko-pre iframe{background:#C8200A!important}
-html body .eko-pre .eko-pre-skip,html body .eko-pre .eko-pre-bar{display:none!important}
-"""
 CSS += """
 html body a[href=""][target="_blank"]{display:none!important}
 html body .eko-vslide .eko-vword{font-size:clamp(52px,6.4vw,112px)!important}
@@ -1069,3 +1064,90 @@ html body .eko-wl-ph img{position:relative;display:block;width:min(92%,470px);he
 JS += [("menu: no Message from the leaders", "25-app.js",
         "LIT:    { t: 'Leadership team', go: '/leadTeam', icon: 'users', d: 'Photo, name and designation' },\n    { t: 'Message from the leaders', go: '/leadMsg', icon: 'mega', d: 'The monthly message' }] },",
         "    { t: 'Leadership team', go: '/leadTeam', icon: 'users', d: 'Photo, name and designation' }] },", 1)]
+
+
+# =====================================================================================================
+# Design v146 (14 Dec). v146 already carries many of the changes above (Top Five stories, new joiners,
+# zonal offices, film row, conveyor awards, ERG cards, weekly quiz, Employee Tool Kit welcome message),
+# so those overrides are not applied any more. Its own designs win for: preloader, Top Five, At a glimpse,
+# dates, Employee Tool Kit, communities, conveyor, Brand Assets and Toolkit pages.
+# =====================================================================================================
+_V146_HAS = {
+    "top five: hold the last story", "top five: hold time in the timeline", "top five: tabs jump to the right story",
+    "top-five stories", "top-five card opens the story", "top-five read more",
+    "top-five desktop deck (cards)", "top-five desktop deck (height)",
+    "home dates: holiday list link", "home calendar: holiday list link",
+    "weekly brand quiz", "weekly quiz label", "erg groups", "erg card image", "erg card text",
+    "banner video counter", "banner video dots", "conveyor awards (row 1)", "conveyor awards (row 2)", "conveyor subtitle",
+    "menu links keep href", "menu coming soon tag", "shortcut labels", "brand films: only the three HCC films",
+    "toolkit file icons (home)", "memory game: repaint only the cards", "memory game: flip uses the repaint", "memory game: last repaint",
+    "home carousel: HCC banners", "tool kit: welcome card on the left", "tool kit: no video-progress ring",
+    "tool kit: welcome message section", "greeting: title case (hero)", "conveyor: no Open feed (v4)",
+    "joiners: data", "joiners: strip names", "joiners: strip has its own wording", "joiners: no month", "joiners: no numbers",
+    "joiners: no Become a buddy", "joiners: sub without the buddy offer", "joiners: no sample note",
+    "joiners6: people as they are", "joiners6: their photo", "joiners6: announcement, not a quote",
+    "map: zonal offices", "map: filters without All", "map: zonal pins look like offices",
+    "map: zonal office label on the card", "map: office count without zonal",
+}
+JS = [o for o in JS if o[0] not in _V146_HAS]
+JS = [(n, f, p, r, 1) if n == "old banner film" else (n, f, p, r, e) for (n, f, p, r, e) in JS]
+
+# Side menu: no "Make eKO yours" card at the foot
+JS += [("menu: no Make eKO yours card", "25-app.js",
+        r'<div class="side-foot"><div class="fzcard"><strong>Make eKO yours</strong>.*?</button></div></div></div>', "", 1)]
+
+# Employee resource groups: no "All groups" link
+JS += [
+    ("erg: no All groups (v85)", "40-v85.js", r"\n      <a class=\"v85-lnk\" href=\"#/community\">All groups \$\{ic\('arrow', 16\)\}</a>", "", 1),
+    ("erg: no All groups (nh)", "27-app.js", "LIT:lnk('#/community', 'All groups')", "''", 1),
+    ("erg: no All groups (fold)", "25-app.js", "LIT:right: slNav('es') + `<a class=\"lnk\" href=\"#/community\">All groups ${ic('arrow', 16)}</a>`", "right: slNav('es')", 1),
+]
+
+# The welcome animation's colours from the very first paint (EkoApp draws #eko-pre-boot after sign-in)
+CSS += """
+.eko-boot{position:fixed;inset:0;z-index:2147482999;background-color:#2A0806;background-image:linear-gradient(160deg,rgba(245,0,2,.62) 0%,rgba(253,99,16,.5) 36%,rgba(255,182,85,.38) 60%,rgba(107,206,127,.42) 84%,rgba(106,198,205,.5) 100%),linear-gradient(135deg,#F50002,#FD6310)}
+"""
+
+# At a glimpse: the brand magnet keeps its place and tilt on hover (it used to jump sideways)
+CSS += """
+html body .hl52 a.it:hover .pin74{transform:rotate(calc(var(--rt,0deg) * -1)) scale(1.08)!important}
+html body .hl52 .pin74{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+html body .hl52 .pin74 img{border-radius:50%;object-fit:cover!important}
+"""
+
+# At a glimpse: Maaza magnet in Maaza's mango colours (Tango #EB6424 to Pizazz #FA9500), not Coca-Cola red
+JS += [("glimpse: Maaza magnet colour", "21-app.js", r'"maaza": "/eko/img/[0-9a-f]+\.webp"', '"maaza": "/eko/content/img/pin-maaza.webp"', 1)]
+
+# Home section names, headings and subheadings (14 Dec list)
+JS += [
+    ("headings: Looking for someone?", "32-v79.js",
+     "LIT:T(Q('.nh-eyb', life), 'Looking for someone?'); const lh = Q('h2.nh-h2', life); T(lh, 'Find your people');",
+     "const ey = Q('.nh-eyb', life); if (ey) ey.classList.add('v79-hide'); const lh = Q('h2.nh-h2', life); T(lh, 'Looking for someone?');", 1),
+    ("headings: On the Conveyor sub", "32-v79.js", "LIT:T(Q('.f-conv .fsub'), 'Awards and recognition from across HCC');",
+     "T(Q('.f-conv .fsub'), 'Birthdays, work anniversaries, events and more');", 1),
+    ("headings: The Leader's Lens", "27-app.js", 'LIT:<span class="eko-kw-k">Employee Tool Kit</span>', '<span class="eko-kw-k">The Leader’s Lens</span>', 1),
+    ("headings: The Leader's Lens (label)", "27-app.js", 'LIT:aria-label="Employee Tool Kit: A message for new joiners"', 'aria-label="The Leader’s Lens: A message for new joiners"', 1),
+    ("headings: Employee Resource Groups", "40-v85.js",
+     'LIT:<span class="v85-eyb">Want to join a new community?</span><h2 id="v85-erg-h">Employee Resource Groups</h2>',
+     '<span class="v85-eyb">Employee Resource Groups</span><h2 id="v85-erg-h">Find your people</h2>', 1),
+]
+CSS += """
+html body .nh-life .nh-eyb.v79-hide{display:none!important}
+"""
+
+# Back-to-top bottle: mute button for its sound (bridge.js adds it)
+CSS += """
+html body .btlw .eko-mute{position:absolute;right:calc(100% + 4px);bottom:6px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;padding:0;border:0;cursor:pointer;background:#FFFFFF;color:#343434;box-shadow:0 6px 16px -6px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.08);pointer-events:auto;transition:background .2s,color .2s}
+html body .btlw .eko-mute svg{width:17px;height:17px}
+html body .btlw .eko-mute[aria-pressed="true"]{background:#343434;color:#FFFFFF}
+html body .btlw .eko-mute:hover{background:#F50002;color:#FFFFFF}
+html body .btlw .eko-mute:focus-visible{outline:3px solid #F50002;outline-offset:2px}
+"""
+
+# At a glimpse (data/glimpse.json): the list is ready before Home first draws (v146 set it in a script
+# that loads after Home, so the cards were missing until something redrew the page)
+_GL5 = data("glimpse")
+JS += [
+    ("glimpse: data first", "02-v93-data.js", r"\A", lambda m: "window.EKO_GL5 = " + json.dumps(_GL5, ensure_ascii=False) + ";\n", 1),
+    ("glimpse: no late copy", "59-eko-articles.js", r"window\.EKO_GL5=\[.*?\];", "", 1),
+]

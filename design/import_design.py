@@ -19,6 +19,7 @@ What it does (standard library only, safe to re-run for every new design version
 import base64
 import hashlib
 import json
+import os
 import re
 import shutil
 import sys
@@ -59,7 +60,12 @@ def save_blob(mime: str, b64: str) -> str:
 
 def externalise(text: str) -> str:
     """Replace data URIs with file URLs, and recurse into embedded base64 HTML documents."""
-    text = DATA_URI.sub(lambda m: save_blob(m.group(1), m.group(2)), text)
+    def blob(m: re.Match) -> str:
+        try:
+            return save_blob(m.group(1), m.group(2))
+        except Exception:  # broken or partial data URI (e.g. built up in code): leave it alone
+            return m.group(0)
+    text = DATA_URI.sub(blob, text)
     # GSAP from our own server (also inside embedded sub-pages), no CDN dependency
     text = re.sub(r"https://cdnjs\.cloudflare\.com/ajax/libs/gsap/[\d.]+/(gsap|ScrollTrigger)\.min\.js", r"/eko/vendor/\1.min.js", text)
 
@@ -142,6 +148,8 @@ def apply_overrides(out: Path) -> None:
             if n:
                 total += n
                 changed[f] = text
+        if os.environ.get("EKO_REPORT") and total:
+            print(f"  ok {total:>3}  {name}  [{', '.join(f.name for f in changed)}]")
         if total != expected:
             print(f"WARNING: override '{name}' matched {total} time(s), expected {expected}")
             if total == 0:

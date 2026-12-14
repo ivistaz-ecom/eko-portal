@@ -280,9 +280,9 @@
     e.preventDefault(); e.stopPropagation();
     if (r.dataset.ekoRead) showArticle(r.dataset.ekoRead); else showVideo(r.dataset.ekoVideo, r.dataset.ekoTitle);
   }
-  // capture phase, so the design's own click handlers (deck, belts) don't also react
-  document.addEventListener('click', trigger, true);
-  document.addEventListener('keydown', function (e) { if (e.target.matches && e.target.matches('[data-eko-read][role="button"], [data-eko-video][role="button"]')) trigger(e); }, true);
+  // "Read more" (story pages) and film clicks are handled by the design itself since v146
+  // (script eko-home-port-js), so they are not bound here as well.
+  void trigger;
   /* ---------- Employee Resource Groups: "Join the group" sends a request to the moderator ---------- */
   var ERG_REQ = {}; // group id -> pending | approved | declined
   function ergLabel(st) { return st === 'approved' ? 'Member' : st === 'declined' ? 'Request declined' : 'Request sent'; }
@@ -298,85 +298,29 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) { (j && j.requests || []).forEach(function (x) { ERG_REQ[x.groupId] = x.status; }); ergPaint(); })
     .catch(function () { /* backend without the ERG module yet */ });
-  if (ACT.join) {
-    var baseJoin = ACT.join;
-    ACT.join = function (el) {
-      var card = el && el.closest && el.closest('.v85-ec');
-      if (!card) return baseJoin.apply(this, arguments); // other "join" buttons (e.g. brand ambassador) unchanged
-      var id = el.dataset.id, h = card.querySelector('h3'), name = h ? h.textContent.trim() : 'this group';
-      var about = (card.querySelector('.v85-ec-b p:not(.v85-ec-tg)') || card.querySelector('.v85-ec-b p') || {}).textContent || '';
-      if (ERG_REQ[id]) { toast(ERG_REQ[id] === 'approved' ? 'You’re already a member of ' + name : 'Your request to join ' + name + ' is with the moderator'); return; }
-      var p = openPop('form', 'Request to join ' + name,
-        '<form class="eko-form" novalidate><div class="eko-pop-scroll"><div class="eko-pop-head"><span class="eko-pop-k">Employee Resource Group</span><h2>Join ' + esc2(name) + '</h2>' +
-        (about ? '<p class="eko-pop-sub">' + esc2(about) + '</p>' : '') + '</div><div class="eko-pop-body">' +
-        '<p class="eko-note">Every group has a moderator who approves new members. You’ll hear back by email.</p>' +
-        '<dl class="eko-who"><div><dt>Name</dt><dd>' + esc2(ME.name) + '</dd></div><div><dt>Email</dt><dd>' + esc2(ME.email) + '</dd></div>' +
-        (ME.department ? '<div><dt>Department</dt><dd>' + esc2(ME.department) + '</dd></div>' : '') + '</dl>' +
-        '<label class="eko-lbl" for="eko-msg">Why would you like to join? <span>(optional)</span></label>' +
-        '<textarea id="eko-msg" maxlength="500" rows="4" placeholder="A line about what you’d like to get from, or bring to, the group"></textarea>' +
-        '<p class="eko-err" role="alert" hidden></p></div></div>' +
-        '<div class="eko-pop-foot"><button type="button" class="eko-pop-btn" data-eko-close>Cancel</button><button type="submit" class="eko-pop-btn pri">Send request</button></div></form>');
-      var form = p.querySelector('form');
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var btn = form.querySelector('[type=submit]'), err = form.querySelector('.eko-err');
-        btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
-        api('/api/erg/requests', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ groupId: id, groupName: name, message: form.querySelector('textarea').value.trim() }) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-          .then(function (j) {
-            ERG_REQ[id] = (j && j.status) || 'pending'; ergPaint();
-            form.innerHTML = '<div class="eko-pop-scroll"><div class="eko-pop-head eko-done"><span class="eko-tick" aria-hidden="true">✓</span><h2>Request sent</h2>' +
-              '<p class="eko-pop-sub">The ' + esc2(name) + ' moderator will review it. You’ll get an email once you’re in.</p></div></div>' +
-              '<div class="eko-pop-foot"><button type="button" class="eko-pop-btn pri" data-eko-close>Done</button></div>';
-            var d = form.querySelector('[data-eko-close]'); if (d) d.focus();
-          })
-          .catch(function () { btn.disabled = false; btn.textContent = 'Send request'; err.textContent = 'We couldn’t send your request. Please try again in a minute.'; err.hidden = false; });
-      });
-      setTimeout(function () { var t = form.querySelector('textarea'); if (t) t.focus(); }, 60);
-    };
-  }
+  // v146 opens "Join the group" on its own page (#/erg-join, form #ej-form). The request goes to the
+  // backend here (window capture runs before the design's own handler, which then shows "Request sent").
+  window.addEventListener('submit', function (e) {
+    var f = e.target; if (!f || f.id !== 'ej-form') return;
+    var id = String((S.q && S.q.id) || ''), g = window.__ekoErg && window.__ekoErg.id === id ? window.__ekoErg : (typeof ERGS !== 'undefined' && ERGS.filter(function (x) { return x.id === id; })[0]) || {};
+    var m = f.querySelector('#ej-m');
+    ERG_REQ[id] = 'pending';
+    api('/api/erg/requests', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ groupId: id, groupName: g.t || id, message: m ? m.value.trim() : '' }) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.status) ERG_REQ[id] = j.status; ergPaint(); })
+      .catch(function () { /* the request is kept in this browser; the moderator list catches up */ });
+  }, true);
 
   // duplicated (hidden) copies on the moving conveyor shouldn't be tab stops
   var hideDupes = function () { document.querySelectorAll('[aria-hidden="true"] [data-eko-read]').forEach(function (b) { b.tabIndex = -1; }); ergPaint(); };
   var ht; new MutationObserver(function () { clearTimeout(ht); ht = setTimeout(hideDupes, 400); }).observe(document.body, { childList: true, subtree: true });
   hideDupes();
 
-  /* ---------- preloader: the eKO intro (design/content/preloader, 01_Swiss_Modern) ---------- */
-  // Replaces the design's fizz screen everywhere it is used. The animation runs in its own frame
-  // so its full-screen styles never touch the portal. It plays to "Celebrates" and the smile,
-  // then lifts away; Skip (or Esc) ends it straight away.
-  window.fizzTransition = fizzTransition = function (x, y, mid, done) {
-    var boot = document.getElementById('eko-pre-boot');   // already on screen since the first paint
-    var ov = boot || document.createElement('div');
-    if (!boot) {
-      ov.className = 'eko-pre'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Welcome to eKO');
-      ov.innerHTML = '<iframe src="/eko/content/preloader/index.html" title="eKO: where HCC learns, connects and celebrates" tabindex="-1"></iframe>';
-    }
-    ov.removeAttribute('id');
-    ov.insertAdjacentHTML('beforeend', '<div class="eko-pre-bar" aria-hidden="true"><span></span></div>' +
-      '<button class="eko-pre-skip" type="button">Skip <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>');
-    if (!boot) document.body.appendChild(ov);
-    var prevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
-    var HOLD = 7800, ended = false, tm, safety;
-    if (!boot) ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out', fill: 'forwards' });
-    ov.querySelector('.eko-pre-bar span').animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: HOLD, fill: 'both' });
-    setTimeout(function () { try { mid && mid(); } catch (e) { /* ignore */ } }, 400);
-    function onMsg(e) { if (e.origin === location.origin && e.data && e.data.eko === 'preloader:done') end(); }
-    function onKey(e) { if (e.key === 'Escape') end(); }
-    function end() {
-      if (ended) return; ended = true; clearTimeout(tm); clearTimeout(safety);
-      removeEventListener('message', onMsg); removeEventListener('keydown', onKey);
-      var a = ov.animate([{ transform: 'translateY(0)', borderRadius: '0 0 0 0 / 0 0 0 0' }, { transform: 'translateY(-112%)', borderRadius: '0 0 50% 50% / 0 0 180px 180px' }], { duration: 820, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
-      a.onfinish = function () { ov.remove(); document.documentElement.style.overflow = prevOverflow; try { done && done(); } catch (e) { /* ignore */ } };
-    }
-    addEventListener('message', onMsg); addEventListener('keydown', onKey);
-    ov.querySelector('.eko-pre-skip').addEventListener('click', end);
-    ov.querySelector('.eko-pre-skip').focus({ preventScroll: true });
-    tm = setTimeout(end, HOLD + 400);          // the frame normally ends it when the smile is up
-    try { if (ov.querySelector('iframe').contentWindow.__ekoDone) setTimeout(end, 300); } catch (e) { /* ignore */ }
-    safety = setTimeout(function () { if (!ov.querySelector('iframe').contentDocument) end(); }, 6000);
-  };
+  /* ---------- preloader: the design's own eKO intro (v146, script eko-intro-js) ---------- */
+  // The server draws a plain cover in the intro's colours from the first paint (#eko-pre-boot),
+  // so Home never flashes between sign-in and the intro. It is removed once the intro covers the screen.
+  function dropBoot(ms) { var b = document.getElementById('eko-pre-boot'); if (b) setTimeout(function () { b.remove(); }, ms || 0); }
 
   /* ---------- scroll rows with ‹ › buttons (values stories) ---------- */
   document.addEventListener('click', function (e) {
@@ -433,6 +377,7 @@
     fizzTransition(innerWidth / 2, innerHeight / 2, function () { window.scrollTo(0, 0); }, function () {
       if (realOnb) { onbMaybe = realOnb; setTimeout(function () { onbMaybe(true); }, 400); }
     });
+    dropBoot(480); // the intro's opening circle has filled the screen by then
   }
   // No animation (reduced motion) or not a fresh sign-in: drop the cover the server drew.
   var bootLeft = document.getElementById('eko-pre-boot'); if (bootLeft) bootLeft.remove();
@@ -603,6 +548,28 @@
   if (S.route === 'holidays' || (typeof parseHash === 'function' && parseHash().p === 'holidays')) { try { route(); } catch (e) { /* ignore */ } }
 
 
+  /* ---- back-to-top bottle: a mute button for its pop and fizz sound (remembered in this browser) ---- */
+  var SND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  var SND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l6 6M22 9l-6 6"/></svg>';
+  try { S.mute = localStorage.getItem('eko_mute') === '1'; } catch (e) { /* private mode */ }
+  function mutePaint(b) {
+    b.innerHTML = S.mute ? SND_OFF : SND_ON;
+    b.setAttribute('aria-pressed', String(!!S.mute));
+    b.setAttribute('aria-label', S.mute ? 'Turn the bottle sound on' : 'Mute the bottle sound');
+    b.title = S.mute ? 'Sound off' : 'Sound on';
+  }
+  function muteBtn() {
+    var w = document.getElementById('btlw'); if (!w || w.querySelector('.eko-mute')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'eko-mute'; mutePaint(b);
+    b.addEventListener('click', function (e) {
+      e.stopPropagation(); S.mute = !S.mute;
+      try { localStorage.setItem('eko_mute', S.mute ? '1' : '0'); } catch (x) { /* ignore */ }
+      mutePaint(b); if (typeof toast === 'function') toast(S.mute ? 'Bottle sound off' : 'Bottle sound on');
+    });
+    w.appendChild(b);
+  }
+  muteBtn(); setTimeout(muteBtn, 1500);
+
   /* ---- header height (mobile header is shorter, so banners must not slide over the ticker) ---- */
   function hdrSync() {
     var h = document.querySelector('header.hdr'); if (!h) return;
@@ -714,7 +681,12 @@
   var topGuard = 0, userMoved = false;
   function armTop() { if (/[?&]s=/.test(location.search) || location.hash.length > 1 && !/^#\//.test(location.hash)) return; topGuard = performance.now() + 3000; userMoved = false; }
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { window.addEventListener(t, function () { userMoved = true; }, { capture: true, passive: true }); });
-  window.addEventListener('hashchange', function () { armTop(); });
+  // capture phase: runs before the design's own listener, which puts Home back where it was after a story
+  window.addEventListener('hashchange', function () {
+    var st = window.__ekoStory, home = routeOf(location.pathname) === 'home' || /^#\/?home/.test(location.hash);
+    if (st && st.y && home) { topGuard = 0; return; }
+    armTop();
+  }, true);
   // input inside an embedded page (the Journey of Happiness frame) counts as the person moving too
   function hookFrames() {
     document.querySelectorAll('iframe').forEach(function (f) {

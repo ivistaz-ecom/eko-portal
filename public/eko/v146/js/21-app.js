@@ -1,0 +1,1 @@
+window.PIN_LOGOS={"coke": "/eko/img/ea0f27abb2.webp", "tu": "/eko/img/ba278d8421.webp", "sprite": "/eko/img/b39a9ba625.webp", "maaza": "/eko/content/img/pin-maaza.webp", "fanta": "/eko/img/4080cc2425.webp", "limca": "/eko/img/99ac04c578.webp"};
