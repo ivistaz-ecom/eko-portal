@@ -569,6 +569,7 @@
     w.appendChild(b);
   }
   muteBtn(); setTimeout(muteBtn, 1500);
+  new MutationObserver(muteBtn).observe(document.body, { childList: true }); // the bottle is added or redrawn later
 
   /* ---- header height (mobile header is shorter, so banners must not slide over the ticker) ---- */
   function hdrSync() {

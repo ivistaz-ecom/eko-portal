@@ -817,7 +817,7 @@ def _jy_fast(m):
     # 14 Dec: boards without a product show only the text (no colour band); the state monuments are
     # softer; the Today board's text is sized to the board, so it never runs off on short screens
     css = (".hd.np .poster{grid-template-columns:1fr !important}.hd.np .slot{display:none !important}"
-           ".panels .pn img{opacity:.38}"
+           ".panels .pn img{opacity:.2}"
            ".main .bb .poster{container-type:size}"
            ".pa .msg small{font-size:clamp(.5rem,min(1.15cqw,3.6cqh),1rem) !important}"
            ".pa .msg b{font-size:clamp(1.1rem,min(4.8cqw,20cqh),4.2rem) !important}"
@@ -1137,7 +1137,7 @@ html body .nh-life .nh-eyb.v79-hide{display:none!important}
 
 # Back-to-top bottle: mute button for its sound (bridge.js adds it)
 CSS += """
-html body .btlw .eko-mute{position:absolute;right:calc(100% + 4px);bottom:6px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;padding:0;border:0;cursor:pointer;background:#FFFFFF;color:#343434;box-shadow:0 6px 16px -6px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.08);pointer-events:auto;transition:background .2s,color .2s}
+html body .btlw .eko-mute{position:absolute;z-index:20;right:calc(100% + 6px);bottom:58%;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;padding:0;border:0;cursor:pointer;background:#FFFFFF;color:#343434;box-shadow:0 6px 16px -6px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.08);pointer-events:auto;transition:background .2s,color .2s}
 html body .btlw .eko-mute svg{width:17px;height:17px}
 html body .btlw .eko-mute[aria-pressed="true"]{background:#343434;color:#FFFFFF}
 html body .btlw .eko-mute:hover{background:#F50002;color:#FFFFFF}
@@ -1151,3 +1151,15 @@ JS += [
     ("glimpse: data first", "02-v93-data.js", r"\A", lambda m: "window.EKO_GL5 = " + json.dumps(_GL5, ensure_ascii=False) + ";\n", 1),
     ("glimpse: no late copy", "59-eko-articles.js", r"window\.EKO_GL5=\[.*?\];", "", 1),
 ]
+
+# Across the Map: no "A network built to reach far and wide" paragraph
+CSS += """
+html body .f-india .in94-net{display:none!important}
+"""
+
+# Menu icons (v146 eko-d-js) find their item by its link; the portal shows clean links (/about-us), so look up both
+JS += [("menu icons: clean links", "61-eko-d-js.js", "LIT:var k=MH[a.getAttribute('href')];if(!k)continue;",
+        "var hr=a.getAttribute('href')||'',sl=hr.replace(/^[#\\/]+/,'').split('?')[0];var k=MH[hr]||MH['#/'+((window.EKO_ROUTE&&EKO_ROUTE[sl])||sl)];if(!k)continue;", 1)]
+
+# New joiners keeps its warm gold background (v146 turns pale sections white)
+JS += [("joiners: keep warm gold", "61-eko-d-js.js", "LIT:if(e.dataset.lbg)continue;", "if(e.dataset.lbg||e.classList.contains('nhj6'))continue;", 1)]
