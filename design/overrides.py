@@ -818,6 +818,8 @@ def _jy_fast(m):
     # softer; the Today board's text is sized to the board, so it never runs off on short screens
     css = (".hd.np .poster{grid-template-columns:1fr !important}.hd.np .slot{display:none !important}"
            ".panels .pn img{opacity:.2}"
+           ".city.far>g,.city.mid>g,.city.farlit>*,.city.midlit>*{opacity:.2}"
+           ".route{display:none !important}"
            ".main .bb .poster{container-type:size}"
            ".pa .msg small{font-size:clamp(.5rem,min(1.15cqw,3.6cqh),1rem) !important}"
            ".pa .msg b{font-size:clamp(1.1rem,min(4.8cqw,20cqh),4.2rem) !important}"
@@ -1163,3 +1165,16 @@ JS += [("menu icons: clean links", "61-eko-d-js.js", "LIT:var k=MH[a.getAttribut
 
 # New joiners keeps its warm gold background (v146 turns pale sections white)
 JS += [("joiners: keep warm gold", "61-eko-d-js.js", "LIT:if(e.dataset.lbg)continue;", "if(e.dataset.lbg||e.classList.contains('nhj6'))continue;", 1)]
+
+# 14 Dec (2): New joiners tighter at top and bottom; On the Conveyor more room below
+CSS += """
+html body #nh-join.nhj6{padding-top:24px!important;padding-bottom:24px!important}
+@media (min-width:901px){html body #nh-join .nhj6-st{padding-top:calc(var(--hdr-h,84px) + 4px)!important}}
+html body .f-conv{padding-bottom:140px!important}
+"""
+
+# Who we are, Own / Grow / Win: a clear gap between the three words and the card
+CSS += """
+html body .eko-vpin>.v86-pick+*{margin-top:clamp(28px,3vw,44px)!important;translate:none!important}
+html body .eko-vpin .eko-vstage{min-height:min(530px,calc(100vh - var(--hh,84px) - 230px))!important}
+"""

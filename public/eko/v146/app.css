@@ -10359,3 +10359,10 @@ html body .btlw .eko-mute:hover{background:#F50002;color:#FFFFFF}
 html body .btlw .eko-mute:focus-visible{outline:3px solid #F50002;outline-offset:2px}
 
 html body .f-india .in94-net{display:none!important}
+
+html body #nh-join.nhj6{padding-top:24px!important;padding-bottom:24px!important}
+@media (min-width:901px){html body #nh-join .nhj6-st{padding-top:calc(var(--hdr-h,84px) + 4px)!important}}
+html body .f-conv{padding-bottom:140px!important}
+
+html body .eko-vpin>.v86-pick+*{margin-top:clamp(28px,3vw,44px)!important;translate:none!important}
+html body .eko-vpin .eko-vstage{min-height:min(530px,calc(100vh - var(--hh,84px) - 230px))!important}
