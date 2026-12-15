@@ -1164,7 +1164,7 @@ JS += [("menu icons: clean links", "62-eko-d-js.js", "LIT:var k=MH[a.getAttribut
         "var hr=a.getAttribute('href')||'',sl=hr.replace(/^[#\\/]+/,'').split('?')[0];var k=MH[hr]||MH['#/'+((window.EKO_ROUTE&&EKO_ROUTE[sl])||sl)];if(!k)continue;", 1)]
 
 # New joiners keeps its warm gold background (v146 turns pale sections white)
-JS += [("joiners: keep warm gold", "62-eko-d-js.js", "LIT:if(e.dataset.lbg)continue;", "if(e.dataset.lbg||e.classList.contains('nhj6'))continue;", 1)]
+JS += [("joiners: keep warm gold", "62-eko-d-js.js", "LIT:if(e.dataset.lbg)continue;", "if(e.dataset.lbg||e.classList.contains('nhj6')||e.classList.contains('nhk7'))continue;", 1)]
 
 # 14 Dec (2): New joiners tighter at top and bottom; On the Conveyor more room below
 CSS += """
@@ -1225,4 +1225,106 @@ html body .ba7 .b7-bs{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-e
 html body .ba7 .b7-bs .b7-b.b7-x{height:34px;padding:0 12px;font-size:.8rem}
 html body .ba7 .fl .fr p{position:relative;padding-right:76px!important}
 html body .ba7 .fl .fr p .fr-dl{position:absolute;right:0;top:50%;transform:translateY(-50%);height:28px;padding:0 10px;font-size:.7rem;font-family:var(--fb)!important;font-weight:600!important;letter-spacing:0}
+"""
+
+
+# =====================================================================================================
+# 15 Dec (2): Home and menu changes
+# =====================================================================================================
+# Announcement bar hidden (and not offered in Settings)
+CSS += """
+html body .ticker,html body #ticker{display:none!important}
+"""
+JS += [("settings: no announcement ticker toggle", "25-app.js", "LIT:['ticker', 'Announcement ticker'], ", "", 1)]
+
+# Top Five: no tag on the card images
+CSS += """
+html body .nhn-card .nhn-tag{display:none!important}
+"""
+
+# Dates That Matter: no holiday-list button; the calendar steps from 3 months back to 12 months ahead
+JS += [("calendar: month navigation", "25-app.js", r"function v4Cal\(\) \{.*?\n\}\n(?=function v4Comm)", lambda m: r'''function v4Cal() {
+  const off = Math.max(-3, Math.min(12, S.calOff || 0));
+  const cm = new Date(TODAY.getFullYear(), TODAY.getMonth() + off, 1), y = cm.getFullYear(), m = cm.getMonth();
+  const mk = y + '-' + String(m + 1).padStart(2, '0');
+  const evs = eventsOn(S.day);
+  const up = off === 0 ? EVENTS.filter((e) => e.d >= iso(TODAY)).slice(0, 5) : EVENTS.filter((e) => e.d.slice(0, 7) === mk).slice(0, 8);
+  const title = MON[m] + ' ' + y;
+  const nav = `<button class="eko-calnav" data-act="calMo" data-v="-1" aria-label="Previous month"${off <= -3 ? ' disabled' : ''}>${ic('left', 18)}</button><button class="eko-calnav" data-act="calMo" data-v="1" aria-label="Next month"${off >= 12 ? ' disabled' : ''}>${ic('right', 18)}</button>`;
+  return `<section class="fold f-cal rv" id="cal" aria-label="${t('cal')}"><div class="fw">
+    ${fhead('Your Calendar · Upcoming holidays and events', 'Your <span style="color:var(--yellow)">Calendar.</span>', { light: 1, sub: 'Holidays shown for Bangalore Support Center, your office.', right: '' })}
+    <div class="cal4">
+      <div class="wk4 up"><div class="eko-calmo"><p class="mo" aria-live="polite">${title}</p>${nav}</div>
+        <div class="mg4" role="group" aria-label="${title}, pick a day">${DOW.map((d) => `<span class="hd">${d}</span>`).join('')}${(() => { const lead = dowOf(new Date(y, m, 1)); const dim = new Date(y, m + 1, 0).getDate(); let h = ''; for (let i = 0; i < lead; i++) h += '<span></span>'; for (let d = 1; d <= dim; d++) { const dt = new Date(y, m, d); const s = iso(dt); const e = eventsOn(s); h += `<button class="dd ${s === iso(TODAY) ? 'today' : ''} ${dt < TODAY ? 'past' : ''} ${e.length ? 'has' : ''}" data-act="day" data-d="${s}" data-fk="day${s}" aria-pressed="${s === S.day}" aria-label="${d} ${MON[m]}${e.length ? ', ' + e.length + (e.length > 1 ? ' events' : ' event') : ''}"><b>${d}</b><span class="dts">${e.slice(0, 3).map((x) => `<i style="background:${EV_KIND[x.k][2]}"></i>`).join('')}</span></button>`; } return h; })()}</div>
+        <div class="evd evd59" aria-live="polite">${evs.length ? evs.map((e) => `<p><span>On this day</span><b>${esc(e.t)}</b></p>`).join('') : (up[0] ? `<p><span>${off === 0 ? 'Coming up' : 'This month'}</span><b>${esc(up[0].t)}</b></p>` : '')}</div>
+      </div>
+      <ol class="up4">${up.length ? up.map((e, i) => { const d = parseISO(e.d); return `<li class="up" style="--d:${i}"><a href="#/calendar"><span class="ud"><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0, 3)}</small></span><span class="ut"><strong>${esc(e.t)}</strong><small>${EV_KIND[e.k][0]} · ${e.time}${e.place ? ' · ' + esc(e.place) : ''}</small></span><span class="ua" aria-hidden="true">${ic('ext', 20)}</span></a></li>`; }).join('') : `<li class="up eko-cal0"><span class="ut"><strong>No holidays or events in ${MON[m]}</strong></span></li>`}</ol>
+    </div>
+  </div></section>`;
+}
+''', 1)]
+CSS += """
+html body .f-cal .eko-calmo{display:flex;align-items:center;gap:8px}
+html body .f-cal .eko-calmo .mo{margin-right:auto!important}
+html body .f-cal .eko-calnav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(0,0,0,.6);background:transparent;color:#000;cursor:pointer;padding:0;transition:background .2s,color .2s}
+html body .f-cal .eko-calnav:hover:not([disabled]){background:#000;color:#fff}
+html body .f-cal .eko-calnav[disabled]{opacity:.3;cursor:default}
+html body .f-cal .eko-calnav:focus-visible{outline:3px solid #F50002;outline-offset:2px}
+html body .f-cal .eko-cal0{list-style:none;padding:22px 0;border-bottom:1px solid rgba(0,0,0,.14)}
+html body .f-cal .eko-cal0 strong{font-weight:600}
+"""
+
+# Employee resource groups: no note under the subheading, no taglines on the cards
+CSS += """
+html body .v85-erg .v85-note,html body .v85-erg .v85-ec-tg{display:none!important}
+"""
+
+# New joiners: "Say Hii"
+JS += [("joiners: Say Hii", "27-app.js", 'LIT:data-m="Your welcome note opens in Viva Engage">Send a welcome ${ARW}</button>',
+        'data-m="Your welcome note opens in Viva Engage">Say Hii ${ARW}</button>', 2)]
+
+# Menu: "Who we are" reads "Own Grow Win"; no descriptions and no "Explore …" links in the dropdowns
+JS += [("menu: Own Grow Win", "25-app.js", "LIT:t: 'Who we are', go: '/who'", "t: 'Own Grow Win', go: '/who'", 2)]
+CSS += """
+html body .ddm .ddm-d,html body .ddm .ddm-i div>span,html body .ddm .ddm-all{display:none!important}
+html body .ddm .ddm-i{align-items:center}
+"""
+
+# Home: Employee Tool Kit back in its earlier (v120) format, after Refresh corner; The Leader's Lens is its own
+# section where the toolkit was, in the style of the Message from the leaders page
+_LL = data("leaders-lens"); _CEO = data("leadership")["ceoMessage"]
+_LL_HTML = (
+    '<section class="nh-sec eko-ll" id="nh-lens" aria-labelledby="eko-ll-h"><div class="eko-ll-in">'
+    '<div class="eko-ll-l"><span class="eko-ll-k">' + _LL["eyebrow"] + '</span>'
+    '<h2 id="eko-ll-h">' + _LL["title"] + '<b aria-hidden="true">.</b></h2>'
+    '<div class="lm93-msg"><span class="lm93-eyb">' + _LL["label"] + '</span>'
+    '<blockquote><span class="lm93-q" aria-hidden="true">“</span>' + _CEO["text"] + '</blockquote>'
+    '<p class="lm93-by"><b>' + _CEO["name"] + '</b><span>' + _CEO["role"] + '</span></p>'
+    '<div class="lm93-act"><a class="bt bt-k" href="' + _LL["link"] + '">Read the full message ${ic(\'arrow\', 16)}</a>'
+    '<a class="bt bt-o" href="' + _LL["link"] + '">${ic(\'play\', 16)} Watch</a></div></div></div>'
+    '<figure class="eko-ll-ph"><img src="' + _LL["photo"] + '" alt="' + _LL["photoAlt"] + '" loading="lazy"></figure>'
+    '</div></section>'
+)
+_KIT7_V120 = (Path(__file__).parent / "kit7_v120.js").read_text(encoding="utf-8")
+JS += [
+    ("tool kit: v120 format", "27-app.js", r"function kit7\(\) \{\n    return `<section class=\"nh-sec eko-kw\".*?\n  \}\n(?=  function kit7Files\(\))",
+     lambda m: _KIT7_V120 + "\n  function leadersLens() {\n    return `" + _LL_HTML.replace("`", "\\`") + "`;\n  }\n", 1),
+    ("home: Leader's Lens where the tool kit was", "27-app.js", "LIT:      kit: () => seg('kit', kit7()),",
+     "      kit: () => seg('kit', leadersLens()),\n      tkit: () => seg('tkit', kit7()),", 1),
+    ("home: tool kit after Refresh corner", "27-app.js", "LIT:const MIX_KEYS = ['news', 'lead', 'cal', 'high', 'kit', 'life', 'join', 'conv', 'say', 'brands', 'india'];",
+     "const MIX_KEYS = ['news', 'lead', 'cal', 'high', 'kit', 'life', 'join', 'conv', 'say', 'tkit', 'brands', 'india'];", 1),
+    ("home: section names", "27-app.js", "LIT:kit: 'Employee Tool Kit', lead:", "kit: 'The Leader’s Lens', tkit: 'Employee Tool Kit', lead:", 1),
+]
+CSS += """
+html body .eko-ll{position:relative;overflow:hidden;color:#fff;background:radial-gradient(70% 90% at 75% 60%,rgba(255,210,90,.18),rgba(255,210,90,0) 60%),linear-gradient(120deg,#003D41 0%,#00A19A 100%)!important;padding:clamp(56px,7vw,110px) 0 0!important}
+html body .eko-ll-in{width:min(1240px,100% - 56px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+html body .eko-ll-l{padding-bottom:clamp(48px,6vw,96px)}
+html body .eko-ll-k{display:block;font:700 var(--t-eyb,.8rem)/1 var(--fb);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+html body .eko-ll h2{margin:clamp(22px,2.6vw,36px) 0 0;font:700 clamp(2.6rem,5.4vw,5.2rem)/1.02 var(--fd);letter-spacing:-.035em;color:#fff!important}
+html body .eko-ll h2 b{color:#F50002}
+html body .eko-ll .lm93-msg{margin-top:clamp(28px,3.4vw,48px)}
+html body .eko-ll .lm93-act a{text-decoration:none}
+html body .eko-ll-ph{margin:0;align-self:end;display:flex;justify-content:center}
+html body .eko-ll-ph img{display:block;width:min(100%,560px);height:auto}
+@media (max-width:900px){html body .eko-ll-in{grid-template-columns:1fr}html body .eko-ll-l{padding-bottom:12px}html body .eko-ll-ph img{width:min(86%,420px)}}
 """

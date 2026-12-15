@@ -138,7 +138,7 @@
   /* ---------- no light backgrounds: pale panels turn white ---------- */
   function lightBg(){
     var els=document.querySelectorAll('body > div, #main section, #main > div, #main article, #main .bx, #main .tk-sec, footer'),vw=innerWidth;
-    for(var i=0;i<els.length;i++){var e=els[i];if(e.dataset.lbg||e.classList.contains('nhj6'))continue;var r=e.getBoundingClientRect();if(r.width<vw*.5||r.height<140)continue;e.dataset.lbg='1';
+    for(var i=0;i<els.length;i++){var e=els[i];if(e.dataset.lbg||e.classList.contains('nhj6')||e.classList.contains('nhk7'))continue;var r=e.getBoundingClientRect();if(r.width<vw*.5||r.height<140)continue;e.dataset.lbg='1';
       var cs=getComputedStyle(e),m=cs.backgroundColor.match(/[\d.]+/g);
       if(m&&m.length>=3){var R=+m[0],G=+m[1],B=+m[2],A=m.length>3?+m[3]:1,L=.2126*R+.7152*G+.0722*B;if(A>.6&&L>205&&!(R>=253&&G>=253&&B>=253))e.style.setProperty('background-color','#fff','important')}
       var bi=cs.backgroundImage;if(bi&&bi.indexOf('gradient')>=0&&bi.indexOf('url(')<0){var st=(bi.match(/rgba?\([^)]*\)/g)||[]).map(function(c){return c.match(/[\d.]+/g).map(Number)}).filter(function(n){return n.length<4||n[3]>.05});

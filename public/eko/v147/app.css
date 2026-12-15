@@ -10492,3 +10492,33 @@ html body .ba7 .b7-bs{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-e
 html body .ba7 .b7-bs .b7-b.b7-x{height:34px;padding:0 12px;font-size:.8rem}
 html body .ba7 .fl .fr p{position:relative;padding-right:76px!important}
 html body .ba7 .fl .fr p .fr-dl{position:absolute;right:0;top:50%;transform:translateY(-50%);height:28px;padding:0 10px;font-size:.7rem;font-family:var(--fb)!important;font-weight:600!important;letter-spacing:0}
+
+html body .ticker,html body #ticker{display:none!important}
+
+html body .nhn-card .nhn-tag{display:none!important}
+
+html body .f-cal .eko-calmo{display:flex;align-items:center;gap:8px}
+html body .f-cal .eko-calmo .mo{margin-right:auto!important}
+html body .f-cal .eko-calnav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(0,0,0,.6);background:transparent;color:#000;cursor:pointer;padding:0;transition:background .2s,color .2s}
+html body .f-cal .eko-calnav:hover:not([disabled]){background:#000;color:#fff}
+html body .f-cal .eko-calnav[disabled]{opacity:.3;cursor:default}
+html body .f-cal .eko-calnav:focus-visible{outline:3px solid #F50002;outline-offset:2px}
+html body .f-cal .eko-cal0{list-style:none;padding:22px 0;border-bottom:1px solid rgba(0,0,0,.14)}
+html body .f-cal .eko-cal0 strong{font-weight:600}
+
+html body .v85-erg .v85-note,html body .v85-erg .v85-ec-tg{display:none!important}
+
+html body .ddm .ddm-d,html body .ddm .ddm-i div>span,html body .ddm .ddm-all{display:none!important}
+html body .ddm .ddm-i{align-items:center}
+
+html body .eko-ll{position:relative;overflow:hidden;color:#fff;background:radial-gradient(70% 90% at 75% 60%,rgba(255,210,90,.18),rgba(255,210,90,0) 60%),linear-gradient(120deg,#003D41 0%,#00A19A 100%)!important;padding:clamp(56px,7vw,110px) 0 0!important}
+html body .eko-ll-in{width:min(1240px,100% - 56px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+html body .eko-ll-l{padding-bottom:clamp(48px,6vw,96px)}
+html body .eko-ll-k{display:block;font:700 var(--t-eyb,.8rem)/1 var(--fb);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+html body .eko-ll h2{margin:clamp(22px,2.6vw,36px) 0 0;font:700 clamp(2.6rem,5.4vw,5.2rem)/1.02 var(--fd);letter-spacing:-.035em;color:#fff!important}
+html body .eko-ll h2 b{color:#F50002}
+html body .eko-ll .lm93-msg{margin-top:clamp(28px,3.4vw,48px)}
+html body .eko-ll .lm93-act a{text-decoration:none}
+html body .eko-ll-ph{margin:0;align-self:end;display:flex;justify-content:center}
+html body .eko-ll-ph img{display:block;width:min(100%,560px);height:auto}
+@media (max-width:900px){html body .eko-ll-in{grid-template-columns:1fr}html body .eko-ll-l{padding-bottom:12px}html body .eko-ll-ph img{width:min(86%,420px)}}

@@ -315,7 +315,7 @@ const PAGES = [
   { t: 'Home', go: '/home', icon: 'home', col: 'b-yellow', d: 'Your day at a glance' },
   { t: 'Our HCC', go: '/ourHccb', icon: 'building', col: 'b-orange', d: 'About us, Who we are, What we do' },
   { t: 'About us', go: '/about', icon: 'building', col: 'b-orange', d: 'Corporate video, Corporate PPT, HCC boilerplate' },
-  { t: 'Who we are', go: '/who', icon: 'target', col: 'b-orange', d: 'Mission, values and behaviours' },
+  { t: 'Own Grow Win', go: '/who', icon: 'target', col: 'b-orange', d: 'Mission, values and behaviours' },
   { t: 'What we do', go: '/what', icon: 'sparkle', col: 'b-orange', d: 'How we work, end to end' },
   { t: 'Our Leadership', go: '/leadership', icon: 'users', col: 'b-teal', d: 'Organisation structure, team and messages' },
   { t: 'Organisation structure', go: '/leadOrg', icon: 'grid', col: 'b-teal', d: 'Our Leadership' },
@@ -719,17 +719,21 @@ function v4Conveyor() {
   </section>`;
 }
 function v4Cal() {
-  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(TODAY); d.setDate(TODAY.getDate() + i); return d; });
-  const evs = eventsOn(S.day); const sd = parseISO(S.day);
-  const up = EVENTS.filter((e) => e.d >= iso(TODAY)).slice(0, 5);
+  const off = Math.max(-3, Math.min(12, S.calOff || 0));
+  const cm = new Date(TODAY.getFullYear(), TODAY.getMonth() + off, 1), y = cm.getFullYear(), m = cm.getMonth();
+  const mk = y + '-' + String(m + 1).padStart(2, '0');
+  const evs = eventsOn(S.day);
+  const up = off === 0 ? EVENTS.filter((e) => e.d >= iso(TODAY)).slice(0, 5) : EVENTS.filter((e) => e.d.slice(0, 7) === mk).slice(0, 8);
+  const title = MON[m] + ' ' + y;
+  const nav = `<button class="eko-calnav" data-act="calMo" data-v="-1" aria-label="Previous month"${off <= -3 ? ' disabled' : ''}>${ic('left', 18)}</button><button class="eko-calnav" data-act="calMo" data-v="1" aria-label="Next month"${off >= 12 ? ' disabled' : ''}>${ic('right', 18)}</button>`;
   return `<section class="fold f-cal rv" id="cal" aria-label="${t('cal')}"><div class="fw">
-    ${fhead('Your Calendar · Upcoming holidays and events', 'Your <span style="color:var(--yellow)">Calendar.</span>', { light: 1, sub: 'Holidays shown for Bangalore Support Center, your office.', right: `<a class="lnk" href="#/calendar">Bangalore Support Center holidays ${ic('arrow', 16)}</a>` })}
+    ${fhead('Your Calendar · Upcoming holidays and events', 'Your <span style="color:var(--yellow)">Calendar.</span>', { light: 1, sub: 'Holidays shown for Bangalore Support Center, your office.', right: '' })}
     <div class="cal4">
-      <div class="wk4 up"><p class="mo">${MON[TODAY.getMonth()]} ${TODAY.getFullYear()}</p>
-        <div class="mg4" role="group" aria-label="${MON[TODAY.getMonth()]} ${TODAY.getFullYear()}, pick a day">${DOW.map((d) => `<span class="hd">${d}</span>`).join('')}${(() => { const y = TODAY.getFullYear(), m = TODAY.getMonth(); const lead = dowOf(new Date(y, m, 1)); const dim = new Date(y, m + 1, 0).getDate(); let h = ''; for (let i = 0; i < lead; i++) h += '<span></span>'; for (let d = 1; d <= dim; d++) { const dt = new Date(y, m, d); const s = iso(dt); const e = eventsOn(s); h += `<button class="dd ${s === iso(TODAY) ? 'today' : ''} ${dt < TODAY ? 'past' : ''} ${e.length ? 'has' : ''}" data-act="day" data-d="${s}" data-fk="day${s}" aria-pressed="${s === S.day}" aria-label="${d} ${MON[m]}${e.length ? ', ' + e.length + (e.length > 1 ? ' events' : ' event') : ''}"><b>${d}</b><span class="dts">${e.slice(0, 3).map((x) => `<i style="background:${EV_KIND[x.k][2]}"></i>`).join('')}</span></button>`; } return h; })()}</div>
-        <div class="evd evd59" aria-live="polite">${evs.length ? evs.map((e) => `<p><span>On this day</span><b>${esc(e.t)}</b></p>`).join('') : (up[0] ? `<p><span>Coming up</span><b>${esc(up[0].t)}</b></p>` : '')}</div>
+      <div class="wk4 up"><div class="eko-calmo"><p class="mo" aria-live="polite">${title}</p>${nav}</div>
+        <div class="mg4" role="group" aria-label="${title}, pick a day">${DOW.map((d) => `<span class="hd">${d}</span>`).join('')}${(() => { const lead = dowOf(new Date(y, m, 1)); const dim = new Date(y, m + 1, 0).getDate(); let h = ''; for (let i = 0; i < lead; i++) h += '<span></span>'; for (let d = 1; d <= dim; d++) { const dt = new Date(y, m, d); const s = iso(dt); const e = eventsOn(s); h += `<button class="dd ${s === iso(TODAY) ? 'today' : ''} ${dt < TODAY ? 'past' : ''} ${e.length ? 'has' : ''}" data-act="day" data-d="${s}" data-fk="day${s}" aria-pressed="${s === S.day}" aria-label="${d} ${MON[m]}${e.length ? ', ' + e.length + (e.length > 1 ? ' events' : ' event') : ''}"><b>${d}</b><span class="dts">${e.slice(0, 3).map((x) => `<i style="background:${EV_KIND[x.k][2]}"></i>`).join('')}</span></button>`; } return h; })()}</div>
+        <div class="evd evd59" aria-live="polite">${evs.length ? evs.map((e) => `<p><span>On this day</span><b>${esc(e.t)}</b></p>`).join('') : (up[0] ? `<p><span>${off === 0 ? 'Coming up' : 'This month'}</span><b>${esc(up[0].t)}</b></p>` : '')}</div>
       </div>
-      <ol class="up4">${up.map((e, i) => { const d = parseISO(e.d); return `<li class="up" style="--d:${i}"><a href="#/calendar"><span class="ud"><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0, 3)}</small></span><span class="ut"><strong>${esc(e.t)}</strong><small>${EV_KIND[e.k][0]} · ${e.time}${e.place ? ' · ' + esc(e.place) : ''}</small></span><span class="ua" aria-hidden="true">${ic('ext', 20)}</span></a></li>`; }).join('')}</ol>
+      <ol class="up4">${up.length ? up.map((e, i) => { const d = parseISO(e.d); return `<li class="up" style="--d:${i}"><a href="#/calendar"><span class="ud"><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0, 3)}</small></span><span class="ut"><strong>${esc(e.t)}</strong><small>${EV_KIND[e.k][0]} · ${e.time}${e.place ? ' · ' + esc(e.place) : ''}</small></span><span class="ua" aria-hidden="true">${ic('ext', 20)}</span></a></li>`; }).join('') : `<li class="up eko-cal0"><span class="ut"><strong>No holidays or events in ${MON[m]}</strong></span></li>`}</ol>
     </div>
   </div></section>`;
 }
@@ -1454,7 +1458,7 @@ const NAVX = [
   { id: 'home', t: 'Home', route: 'home' },
   { id: 'our', t: 'Our HCC', route: 'ourHccb', d: 'Who we are, what we do and the story behind HCC.', items: [
     { t: 'About us', go: '/about', icon: 'building', d: 'Corporate video, Corporate PPT and boilerplate' },
-    { t: 'Who we are', go: '/who', icon: 'target', d: 'Mission, values and behaviours' },
+    { t: 'Own Grow Win', go: '/who', icon: 'target', d: 'Mission, values and behaviours' },
     { t: 'What we do', go: '/what', icon: 'sparkle', d: 'How we work, end to end' }] },
   { id: 'lead', t: 'Our Leadership', route: 'leadership', d: 'The people steering HCC.', items: [
     { t: 'Organisation structure', go: '/leadOrg', icon: 'grid', d: 'How leadership is organised' },
@@ -3119,7 +3123,7 @@ const SD_SECTIONS = [
   ['life', 'Find your people'], ['conv', 'Shoutouts & Milestones'], ['say', 'Quizzes & polls', null, 'When off, Games takes its place'], ['games', 'Games', 'say', 'Shown when Quizzes & polls is off'],
   ['kit', 'Employee Tool Kit'], ['comm', 'Employee resource groups'], ['brands', 'Our brands in the market'], ['india', 'Presence in India'],
 ];
-const SD_LAYOUT = [['ticker', 'Announcement ticker'], ['fab', 'Floating shortcuts button'], ['fbtab', 'Give feedback tab'], ['footer', 'Footer']];
+const SD_LAYOUT = [['fab', 'Floating shortcuts button'], ['fbtab', 'Give feedback tab'], ['footer', 'Footer']];
 function applyHide() {
   const b = document.body; if (!b) return;
   SD_LAYOUT.forEach((x) => b.classList.toggle('hide-' + x[0], !!S.hide[x[0]]));

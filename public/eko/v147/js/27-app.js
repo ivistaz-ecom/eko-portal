@@ -385,7 +385,7 @@
         <span class="nh-eyb" data-nh-rev>New joiners</span>
         <h2 class="nh-h2" data-nh-split>Say hello to our newest faces</h2>
         <p class="nh-sub" data-nh-rev>Every month new colleagues join our plants, zone offices and teams. Send a welcome, or ask them about their first week.</p>
-        <div class="nh-ctas" data-nh-rev><button class="nh-btn" data-act="toast" data-m="Your welcome note opens in Viva Engage">Send a welcome ${ARW}</button></div>
+        <div class="nh-ctas" data-nh-rev><button class="nh-btn" data-act="toast" data-m="Your welcome note opens in Viva Engage">Say Hii ${ARW}</button></div>
       </div>
       <div class="nhj-r" data-nh-jr>
         <span class="nhj-qm" aria-hidden="true">&ldquo;</span>
@@ -655,7 +655,7 @@
           <span class="nh-eyb">New joiners</span>
           <h2 class="nh-h2">Say hello to our newest faces</h2>
           <p class="nh-sub">Every month new colleagues join our plants, zone offices and teams. Send a welcome, or ask them about their first week.</p>
-          <div class="nh-ctas"><button class="nh-btn" data-act="toast" data-m="Your welcome note opens in Viva Engage">Send a welcome ${ARW}</button></div>
+          <div class="nh-ctas"><button class="nh-btn" data-act="toast" data-m="Your welcome note opens in Viva Engage">Say Hii ${ARW}</button></div>
         </div>
         <div class="nhj6-r">
           <div class="nhj6-deck">${J6.map((j, i) => `<figure class="nhj6-c" style="--jc:${cols[i % cols.length]}" data-i="${i}"><span class="nhj6-ini" aria-hidden="true">${j.n[0]}</span><span class="nhj6-ph has" aria-hidden="true"><img src="${j.p}" alt=""></span><blockquote class="eko-nj-t">${esc(j.q)}</blockquote><figcaption><b>${esc(j.n)}</b>${esc(j.r)}</figcaption></figure>`).join('')}</div>
@@ -694,8 +694,8 @@
       <div class="fw"><div class="sl-prog l" data-for="bs"><i></i></div></div>
     </section>`;
   }
-  const MIX_KEYS = ['news', 'lead', 'cal', 'high', 'kit', 'life', 'join', 'conv', 'say', 'brands', 'india'];
-  const MIX_NAMES = { news: 'Top five news', cal: 'Your calendar', high: 'Highlights', kit: 'Employee Tool Kit', lead: 'Leader in focus', life: 'Life at HCC', join: 'New joiners', conv: 'Shoutouts and milestones', say: 'Engagement zone', comm: 'Employee resource groups', brands: 'Our brands in the market', india: 'Presence in India' };
+  const MIX_KEYS = ['news', 'lead', 'cal', 'high', 'kit', 'life', 'join', 'conv', 'say', 'tkit', 'brands', 'india'];
+  const MIX_NAMES = { news: 'Top five news', cal: 'Your calendar', high: 'Highlights', kit: 'The Leader’s Lens', tkit: 'Employee Tool Kit', lead: 'Leader in focus', life: 'Life at HCC', join: 'New joiners', conv: 'Shoutouts and milestones', say: 'Engagement zone', comm: 'Employee resource groups', brands: 'Our brands in the market', india: 'Presence in India' };
   if (MIX) {
     /* the Arrange page and Settings panels list this page's own sections */
     HOME_KEYS.splice(0, HOME_KEYS.length, ...MIX_KEYS);
@@ -807,7 +807,8 @@
       news: () => seg('news', news()),
       cal: () => w('cal', F.cal(), DRILL),
       high: () => (leadFresh() ? seg('high', highlights52()) : ''),
-      kit: () => seg('kit', kit7()),
+      kit: () => seg('kit', leadersLens()),
+      tkit: () => seg('tkit', kit7()),
       lead: () => (leadFresh() ? w('lead', F.lead()) : seg('high', highlights52())),
       life: () => seg('life', life()),
       join: () => seg('join', joiners6()),
@@ -840,10 +841,24 @@
   /* Employee Tool Kit: a player with chapters and a shelf of documents */
   const K7 = { v: 0, tab: window.NH_TREE === 'drill' ? 'docs' : 'videos', seen: [0] };
   function kit7() {
-    return `<section class="nh-sec eko-kw" id="nh-kit" aria-label="The Leader’s Lens: A message for new joiners"><div class="eko-kw-in"><span class="eko-kw-k">The Leader’s Lens</span>
-      <div class="eko-kw-stage"><h2 class="eko-kw-h" data-t76="1" style="font-weight:900!important">Welcome <br class="eko-kw-br">to HCC<b data-t76="1" aria-hidden="true">.</b></h2><figure class="eko-kw-ph"><img src="/eko/img/573e6c03f0.webp" alt="Ritesh Pratap Singh, Chief Human Resources Officer, holding a can of Coca-Cola" loading="lazy"></figure>
-      <blockquote class="eko-kw-card"><span class="eko-kw-q" aria-hidden="true">“</span><h3 data-t76="1" style="font-weight:900!important">A very warm welcome to HCC!</h3><p>You are now part of a 29-year-old legacy and we look forward to the fresh perspectives, ideas and experiences you bring to our journey. At HCC, we’re people-centric at heart: every voice matters, and we achieve execution excellence by building on each other’s strengths.</p><p>I wish you a fulfilling and rewarding journey with us. Together, let’s achieve excellence!</p><div class="eko-kw-by"><b>Ritesh Pratap Singh</b><span>Chief Human Resources Officer</span></div>
-      <a class="eko-kw-b" href="#/toolkit">Open the Employee Toolkit <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></blockquote></div></div></section>`;
+    const fv = KIT_VIDEOS[K7.v], n = KIT_VIDEOS.length, pct = Math.round(K7.seen.length / n * 100);
+    const ring = `<span class="nhk7-ring" style="--p:${pct}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="v" cx="22" cy="22" r="19" pathLength="100"/></svg><b>${K7.seen.length}/${n}</b></span>`;
+    return `<section class="nh-sec nhk7" id="nh-tkit" aria-label="Employee Tool Kit"><div class="nh-in">
+      ${head('Employee Tool Kit', 'Everything from your induction', `<div class="nhk7-prog">${ring}<span><b>Your induction</b>${K7.seen.length} of ${n} videos watched</span></div>`)}
+      <div class="nhk7-g">
+        <div class="nhk7-pl">
+          ${true ? `<div class="nhk7-strip" role="tablist" aria-label="Induction videos"><button class="nav" data-nh-k7go="-1" aria-label="Previous video"><svg class="nh-ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="trk">${KIT_VIDEOS.map((x, i) => `<button role="tab" data-nh-k7ch="${i}" aria-selected="${i === K7.v}"><img src="${IM(x.img)}" alt="" style="object-position:${x.pos || 'center 25%'}"><span><small>0${i + 1} · ${x.d}</small>${esc(x.t)}</span><i class="pb" style="--w:${K7.seen.includes(i) ? 100 : 0}%"></i></button>`).join('')}</div><button class="nav" data-nh-k7go="1" aria-label="Next video"><svg class="nh-ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>` : ''}
+          <button class="nhk7-scr" data-act="modal" data-type="kvid" data-id="${K7.v}" aria-label="Play: ${esc(fv.t)}"><img src="${IM(fv.img)}" alt="${esc(fv.alt)}" style="object-position:${fv.pos || 'center 25%'}" data-nh-k7img><span class="nhk7-now">Now playing · 0${K7.v + 1} / 0${n}</span><span class="nhk7-play">${PLAY}</span><span class="nhk7-cap" data-nh-k7cap><b>${esc(fv.t)}</b>${fv.d} · From your induction call</span></button>
+        </div>
+        <div class="nhk7-sh">
+          <div class="nhk7-tabs" role="tablist" aria-label="Induction files">${true ? '' : `<button role="tab" data-nh-k7tab="videos" aria-selected="${K7.tab === 'videos'}">Induction videos <i>${KIT_VIDEOS.length}</i></button>`}<button role="tab" data-nh-k7tab="docs" aria-selected="${K7.tab === 'docs'}">Read and keep <i>${KIT_DOCS.length}</i></button><button role="tab" data-nh-k7tab="assets" aria-selected="${K7.tab === 'assets'}">Templates and guides <i>${KIT_ASSETS.length}</i></button></div>
+          <div class="nhk7-files" data-nh-k7files>${kit7Files()}</div>
+          ${lnk('#/toolkit', 'Access the complete Toolkit')}
+        </div>
+      </div></div></section>`;
+  }
+  function leadersLens() {
+    return `<section class="nh-sec eko-ll" id="nh-lens" aria-labelledby="eko-ll-h"><div class="eko-ll-in"><div class="eko-ll-l"><span class="eko-ll-k">The Leader’s Lens</span><h2 id="eko-ll-h">Message from the leaders<b aria-hidden="true">.</b></h2><div class="lm93-msg"><span class="lm93-eyb">Message of the month · October</span><blockquote><span class="lm93-q" aria-hidden="true">“</span>Every bottle we ship starts with someone on this team. Let’s keep raising the bar, together.</blockquote><p class="lm93-by"><b>Hemant Rupani</b><span>Chief Executive Officer</span></p><div class="lm93-act"><a class="bt bt-k" href="#/leadMsg">Read the full message ${ic('arrow', 16)}</a><a class="bt bt-o" href="#/leadMsg">${ic('play', 16)} Watch</a></div></div></div><figure class="eko-ll-ph"><img src="/eko/content/leaders/hemant-rupani-cutout.webp" alt="Hemant Rupani, Chief Executive Officer" loading="lazy"></figure></div></section>`;
   }
   function kit7Files() {
     if (K7.tab === 'videos') return KIT_VIDEOS.map((x, i) => `<button class="nhk7-v" data-nh-k7ch="${i}" aria-pressed="${i === K7.v}" style="--i:${i}"><span class="k7th"><img src="${IM(x.img)}" alt=""><i>${PLAY}</i></span><span class="k7tt"><small>Chapter 0${i + 1} · ${x.d}</small>${esc(x.t)}<span class="k7bar"><b style="width:${K7.seen.includes(i) ? 100 : 0}%"></b></span></span><span class="k7st">${i === K7.v ? 'Playing' : K7.seen.includes(i) ? 'Watched' : 'New'}</span></button>`).join('');

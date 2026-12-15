@@ -548,6 +548,12 @@
   if (S.route === 'holidays' || (typeof parseHash === 'function' && parseHash().p === 'holidays')) { try { route(); } catch (e) { /* ignore */ } }
 
 
+  /* ---- Dates That Matter: month arrows, from three months back to twelve months ahead ---- */
+  if (typeof ACT !== 'undefined') ACT.calMo = function (el) {
+    S.calOff = Math.max(-3, Math.min(12, (S.calOff || 0) + (+el.dataset.v || 0)));
+    if (typeof keep === 'function') keep(renderMain); else renderMain();
+  };
+
   /* ---- back-to-top bottle: a mute button for its pop and fizz sound (remembered in this browser) ---- */
   var SND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
   var SND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l6 6M22 9l-6 6"/></svg>';
@@ -626,7 +632,7 @@
 
 
   /* ---- section headings: the last word in the brand gradient ---- */
-  var GW_SKIP = '.bn,.lf48,.eko-wl,.ld-tx,.ld,.modal,.side,.eko-pop,.pop,[class*="hero"],.login,footer';
+  var GW_SKIP = '.eko-ll,.bn,.lf48,.eko-wl,.ld-tx,.ld,.modal,.side,.eko-pop,.pop,[class*="hero"],.login,footer';
   function bgTone(el) {
     for (var e = el; e && e !== document.body; e = e.parentElement) {
       var cs = getComputedStyle(e), c = cs.backgroundColor, im = cs.backgroundImage, m = null, hex = false;
