@@ -1,16 +1,16 @@
 {
-  "_about": "Home > Employee Tool Kit section: a welcome message for new joiners, in the 'Message from the leaders' layout. photo: a cut-out on a transparent background (design/content/toolkit/).",
+  "_about": "Home › Employee Tool Kit: the welcome card on the left (design from v147). photo: cut-out on a transparent background (design/content/toolkit/).",
   "kicker": "Employee Tool Kit",
-  "title": "Welcome to HCCB",
+  "title": "Welcome to HCC",
   "label": "A message for new joiners",
   "paragraphs": [
-    "A very warm welcome to HCCB!",
-    "You are now part of a 29-year-old legacy and we look forward to the fresh perspectives, ideas and experiences you bring to our journey. At HCCB, we’re people-centric at heart: every voice matters, and we achieve execution excellence by building on each other’s strengths.",
+    "A very warm welcome to HCC!",
+    "You are now part of a 29-year-old legacy and we look forward to the fresh perspectives, ideas and experiences you bring to our journey. At HCC, we’re people-centric at heart: every voice matters, and we achieve execution excellence by building on each other’s strengths.",
     "I wish you a fulfilling and rewarding journey with us. Together, let’s achieve excellence!"
   ],
   "name": "Ritesh Pratap Singh",
   "role": "Chief Human Resources Officer",
-  "photo": "/eko/content/toolkit/ritesh-cutout.webp",
+  "photo": "/eko/content/toolkit/ritesh-welcome.webp",
   "photoAlt": "Ritesh Pratap Singh, Chief Human Resources Officer, holding a can of Coca-Cola",
   "button": "Open the Employee Toolkit",
   "link": "#/toolkit"

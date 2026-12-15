@@ -1328,3 +1328,67 @@ html body .eko-ll-ph{margin:0;align-self:end;display:flex;justify-content:center
 html body .eko-ll-ph img{display:block;width:min(100%,560px);height:auto}
 @media (max-width:900px){html body .eko-ll-in{grid-template-columns:1fr}html body .eko-ll-l{padding-bottom:12px}html body .eko-ll-ph img{width:min(86%,420px)}}
 """
+
+
+# =====================================================================================================
+# 15 Dec (3)
+# =====================================================================================================
+# Employee Tool Kit: Ritesh's welcome card (v147 design) on the left, in place of the video player
+_WM = data("welcome-message")
+_KW = ('<article class="eko-tw" aria-label="A welcome message from ' + _WM["name"] + '">'
+       '<figure class="eko-tw-ph"><img src="' + _WM["photo"] + '" alt="' + _WM["photoAlt"] + '" loading="lazy"></figure>'
+       '<div class="eko-tw-tx"><h3 class="eko-tw-h">' + _WM["title"] + '<b aria-hidden="true">.</b></h3>'
+       '<span class="eko-tw-q" aria-hidden="true">“</span><h4>' + _WM["paragraphs"][0] + '</h4>'
+       + "".join("<p>" + x + "</p>" for x in _WM["paragraphs"][1:]) +
+       '<div class="eko-tw-by"><b>' + _WM["name"] + '</b><span>' + _WM["role"] + '</span></div></div></article>')
+JS += [("tool kit: welcome card", "27-app.js", "LIT:${KIT_WELCOME}", _KW.replace("`", "\\`"), 1)]
+CSS += """
+html body .nhk7 .eko-tw{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(12px,2vw,28px);align-items:center;background:#E48040;border-radius:28px;overflow:hidden;padding:clamp(24px,3vw,40px) clamp(22px,3vw,40px) 0 0;color:#000;min-height:100%}
+html body .nhk7 .eko-tw-ph{margin:0;align-self:end;display:flex;justify-content:center}
+html body .nhk7 .eko-tw-ph img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+html body .nhk7 .eko-tw-tx{padding-bottom:clamp(24px,3vw,40px)}
+html body .nhk7 .eko-tw-h{margin:0 0 14px;font:700 clamp(1.8rem,2.8vw,2.6rem)/1.02 var(--fd);letter-spacing:-.03em;color:#fff}
+html body .nhk7 .eko-tw-h b{color:#000}
+html body .nhk7 .eko-tw-q{display:block;font:900 56px/.6 Georgia,serif;color:#16120F;margin:8px 0 6px}
+html body .nhk7 .eko-tw h4{margin:0 0 8px;font:700 1.02rem/1.3 var(--fd);color:#000}
+html body .nhk7 .eko-tw p{margin:0 0 10px;font:500 .9rem/1.55 var(--fb);color:#000}
+html body .nhk7 .eko-tw-by{margin-top:14px;padding-top:14px;border-top:1px solid rgba(0,0,0,.28)}
+html body .nhk7 .eko-tw-by b{display:block;font:700 1rem/1.2 var(--fd)}
+html body .nhk7 .eko-tw-by span{font:500 .85rem/1.3 var(--fb)}
+html body .nhk7 .nhk7-g{align-items:stretch}
+@media (max-width:760px){html body .nhk7 .eko-tw{grid-template-columns:1fr;padding:28px 22px 0}html body .nhk7 .eko-tw-ph{order:2}html body .nhk7 .eko-tw-ph img{max-height:340px}html body .nhk7 .eko-tw-tx{padding-bottom:4px}}
+"""
+
+# Menu dropdowns: titles sit in the middle of their icons
+CSS += """
+html body .ddm .ddm-i{display:flex!important;align-items:center!important}
+html body .ddm .ddm-i>div,html body .ddm .ddm-i>span:not(.eko-mi){display:flex;flex-direction:column;justify-content:center;align-self:center;min-height:0!important;padding-top:0!important;margin-top:0!important}
+html body .ddm .ddm-i strong{margin:0!important;line-height:1.2}
+"""
+
+# Brand Assets: shorter backgrounds note; no signature builder (the approved image and Word format stay);
+# Own Grow Win shows its logo, signature and badges, with "Explore more" to a page of everything
+JS += [
+    ("brand assets: backgrounds note", "62-eko-d-js.js", "LIT:'Meeting backgrounds for Teams and Zoom, 16:9.'", "'Meeting backgrounds'", 1),
+    ("brand assets: no signature builder", "62-eko-d-js.js", r"'<div class=\"b7-sg\"><div class=\"sg-f\">'.*?(?='<div class=\"b7-gr g2 sg-fl\">')", "", 1),
+    ("brand assets: signature note", "62-eko-d-js.js", "LIT:'Fill in your details, copy the signature, or start from the approved image and Word format.'",
+     "'Start from the approved image and Word format.'", 1),
+    ("brand assets: hero text", "62-eko-d-js.js", "LIT:templates, an email signature generator, virtual backgrounds", "templates, email signature, virtual backgrounds", 1),
+    ("brand assets: Own Grow Win explore more", "62-eko-d-js.js", "LIT:    sub('Flags',",
+     "    '<div class=\"b7-ogw-more\"><a class=\"b7-b red\" href=\"#/ogwAssets\">Explore more '+ICO('arrow',16)+'</a></div><div class=\"b7-ogw-rest\">'+\n    sub('Flags',", 1),
+    ("brand assets: Own Grow Win rest closes", "62-eko-d-js.js", "LIT:M.ogw_vv,cls:'w2'})+'</div>'+\n   '</div>'+",
+     "M.ogw_vv,cls:'w2'})+'</div>'+'</div>'+\n   '</div>'+", 1),
+    ("brand assets: Own Grow Win page", "62-eko-d-js.js", "LIT:ROUTES.assets=pageAssets147;", r"""ROUTES.assets=pageAssets147;
+ROUTES.ogwAssets=function(){var d=document.createElement('div');d.innerHTML=pageAssets147();var pn=d.querySelector('[data-pn="ogw"]');if(!pn)return pageAssets147();var mo=pn.querySelector('.b7-ogw-more');if(mo)mo.remove();pn.hidden=false;pn.classList.add('b7-ogw-all');
+  return crumbs('Brand Assets','Own Grow Win')+pageHero('gptw','Colleagues celebrating together','Brand Assets','Own Grow Win','Everything for the Own Grow Win campaign: logo, email signature, badges, flags, standees, wall prints, posters, danglers, stickers and slides.')+
+  '<div class="ba7 ba7-ogw"><section class="b7 b7-w" id="ba-ogw"><div class="b7-in">'+head('06','Campaigns and more','Own Grow Win campaign assets')+pn.outerHTML+
+  '<p class="b7-ogw-back"><a class="b7-b light" href="#/assets?s=more">'+ICO('left',16)+' Back to Brand Assets</a></p></div></section></div>'};
+if(typeof CRUMB_TO!=='undefined')CRUMB_TO['Brand Assets']='assets';""", 1),
+]
+CSS += """
+html body .ba7 .b7-ogw-rest{display:none}
+html body .ba7 .b7-ogw-all .b7-ogw-rest{display:block}
+html body .ba7 .b7-ogw-more{display:flex;justify-content:center;margin-top:clamp(28px,3vw,44px)}
+html body .ba7 .b7-ogw-more a,html body .ba7 .b7-ogw-back a{text-decoration:none}
+html body .ba7 .b7-ogw-back{margin:clamp(32px,4vw,56px) 0 0;display:flex;justify-content:center}
+"""

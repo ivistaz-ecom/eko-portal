@@ -226,7 +226,7 @@ function pageAssets147(){
   var PL=(typeof PAL!=='undefined'?PAL:[]);
   var list=function(a){return a.map(function(x){return '<li>'+x+'</li>'}).join('')};
   var tabs=[['ogw','Own Grow Win'],['btb','Becoming the Best'],['rise','RISE'],['design','Design elements'],['icons','Icons']];
-  return crumbs('Brand Assets')+pageHero('gptw','Colleagues celebrating together','Brand Assets','Represent HCC with confidence','Official logos, fonts, colour palettes, templates, an email signature generator, virtual backgrounds and campaign assets.')+
+  return crumbs('Brand Assets')+pageHero('gptw','Colleagues celebrating together','Brand Assets','Represent HCC with confidence','Official logos, fonts, colour palettes, templates, email signature, virtual backgrounds and campaign assets.')+
   '<div class="ba7">'+
   '<nav class="b7-nav" aria-label="Brand Assets sections"><div class="b7-in">'+BA7_SEC.map(function(s,i){return '<a href="#/assets?s='+s[0]+'" '+(S.q.s===s[0]?'aria-current="true"':'')+'><i>0'+(i+1)+'</i>'+s[1]+'</a>'}).join('')+'</div></nav>'+
   /* 01 logos + fonts */
@@ -247,14 +247,12 @@ function pageAssets147(){
    '<article class="b7-eb"><h3>Employer Brand Transformation Journey</h3><p>'+M.eb_pg+' slides that tell how HCC built its employer brand.</p><div class="eb-s">'+['eb','eb2','eb3','eb4','eb5'].map(function(k){return '<img loading="lazy" src="'+T(k)+'" alt="Employer brand journey slide">'}).join('')+'</div>'+real('eb','Download the journey (PPTX '+M.eb+')')+'</article></div>'+
   '</div></section>'+
   /* 04 signature */
-  '<section class="b7 b7-g" id="ba-signature"><div class="b7-in">'+head('04','Email signature','Official email signature','Fill in your details, copy the signature, or start from the approved image and Word format.')+
-   '<div class="b7-sg"><div class="sg-f">'+[['sigName','Name'],['sigRole','Designation, function'],['sigPhone','Phone'],['sigMail','Email']].map(function(f){return '<label>'+f[1]+'<input data-in2="sig" data-f="'+f[0]+'" value="'+esc(S[f[0]])+'" aria-label="'+f[1]+'"></label>'}).join('')+'</div>'+
-   '<div class="sg-p"><strong class="sg-pv">Preview</strong><div class="sig-prev" id="sig-prev">'+sigHtml()+'</div><div class="sg-a"><button class="b7-b" data-act="sigCopy">'+ICO('link',16)+' Copy the signature</button></div></div></div>'+
+  '<section class="b7 b7-g" id="ba-signature"><div class="b7-in">'+head('04','Email signature','Official email signature','Start from the approved image and Word format.')+
    '<div class="b7-gr g2 sg-fl">'+file({k:'sig',t:'Email signature, HCC logo and Top Employer',m:'PNG · '+M.sig,dl:'sig',cls:'w2'})+
    '<article class="b7-eb dk"><h3>Sample email signature format</h3><p>Word file with the approved layout, fonts and spacing for your signature.</p><div class="eb-fi"><b>DOCX</b><span>'+M.sig_docx+'</span></div>'+real('sig_docx','Download the Word format','light')+'</article></div>'+
   '</div></section>'+
   /* 05 backgrounds */
-  '<section class="b7 b7-k" id="ba-backgrounds"><div class="b7-in">'+head('05','Virtual backgrounds','Virtual background collection','Meeting backgrounds for Teams and Zoom, 16:9.')+
+  '<section class="b7 b7-k" id="ba-backgrounds"><div class="b7-in">'+head('05','Virtual backgrounds','Virtual background collection','Meeting backgrounds')+
    '<div class="b7-gr g3">'+file({k:'tb_k',t:'Top Employer, black',m:'PNG · 1920 x 1080 · '+M.tb_k,dl:'tb_k',cls:'dark'})+file({k:'tb_w',t:'Top Employer, white',m:'PNG · 1920 x 1080 · '+M.tb_w,dl:'tb_w',cls:'dark'})+file({k:'tb_btb',t:'What it takes to be digital',m:'PNG · Becoming the Best · '+M.tb_btb,dl:'tb_btb',cls:'dark'})+'</div></div></section>'+
   /* 06 more */
   '<section class="b7 b7-w" id="ba-more"><div class="b7-in">'+head('06','Campaigns and more','Campaign assets and design elements','Everything for Own Grow Win, Becoming the Best, RISE, plus design elements and icons.')+
@@ -263,11 +261,12 @@ function pageAssets147(){
    '<div class="b7-pn" data-pn="ogw" role="tabpanel">'+
     '<div class="b7-gr g2">'+file({k:'ogw_logo',t:'Own Grow Win logo',m:'PNG · 8000 px · '+M.ogw_logo,dl:'ogw_logo',r:'r169',cls:'on-k pad'})+file({k:'ogw_sig',t:'Own Grow Win email signature',m:'PNG · 2400 px · '+M.ogw_sig,dl:'ogw_sig',cls:'w2'})+'</div>'+
     sub('Badges','58 mm badges in black and white. PNG, AI and print PDF.')+'<div class="b7-gr g4 sq">'+['Own','Grow','Win','Own_Grow_Win'].map(function(n){return ['black','white'].map(function(c){var k='bd_'+n+'_'+c;return file({k:k,t:n.replace(/_/g,' ')+', '+c,m:'PNG · '+M[k],r:'rsq',cls:c==='white'?'on-k':''})}).join('')}).join('')+'</div>'+
+    '<div class="b7-ogw-more"><a class="b7-b red" href="#/ogwAssets">Explore more '+ICO('arrow',16)+'</a></div><div class="b7-ogw-rest">'+
     sub('Flags','610 x 1341 mm.')+'<div class="b7-gr g4 tl">'+['Own','Grow','Win','OwnGrowWin'].map(function(n){var k='fl_'+n;return file({k:k,t:'Flag '+(n==='OwnGrowWin'?'Own Grow Win':n),m:'PDF + PNG · '+M[k],r:'rtall'})}).join('')+'</div>'+
     sub('Standees','927 x 1842 mm. Eight designs.')+'<div class="b7-gr g4 tl">'+['2B','2C','2D','3A','3B','3C','3D','3E'].map(function(n){var k='st_'+n;return file({k:k,t:'Standee '+n,m:'PDF + PNG · '+M[k],r:'rtall'})}).join('')+'</div>'+
     sub('Wall prints','4000 x 1000 mm. Words only, or with behaviours.')+'<div class="b7-gr g2">'+[['wl_Bw','Wall black, words only'],['wl_Bb','Wall black, with behaviours'],['wl_Ww','Wall white, words only'],['wl_Wb','Wall white, with behaviours']].map(function(x){return file({k:x[0],t:x[1],m:'PDF + PNG · '+M[x[0]],r:'rwall'})}).join('')+'</div>'+
     sub('Posters, danglers and stickers','A3 posters, 12 inch danglers and 3 inch stickers.')+'<div class="b7-gr g5 sm">'+file({k:'po_B',t:'Poster A3 black',m:'PDF · '+M.po_B,r:'rtall'})+file({k:'po_W',t:'Poster A3 white',m:'PDF · '+M.po_W,r:'rtall'})+['Own','Grow','Win'].map(function(n){return file({k:'dg_'+n,t:'Dangler '+n,m:'PDF · '+M['dg_'+n],r:'rtall'})}).join('')+['Own','Grow','Win','OwnGrowWin'].map(function(n){return file({k:'sk_'+n,t:'Sticker '+(n==='OwnGrowWin'?'Own Grow Win':n),m:'PDF · '+M['sk_'+n],r:'rsq'})}).join('')+'</div>'+
-    sub('Presentation templates','Own Grow Win slides.')+'<div class="b7-gr g2">'+file({k:'ogw_ppt',t:'Own Grow Win presentation template',m:'PPTX · '+M.ogw_ppt_pg+' slides · '+M.ogw_ppt,cls:'w2'})+file({k:'ogw_vv',t:'Vision and Values slide',m:'PPTX · 1 slide · '+M.ogw_vv,cls:'w2'})+'</div>'+
+    sub('Presentation templates','Own Grow Win slides.')+'<div class="b7-gr g2">'+file({k:'ogw_ppt',t:'Own Grow Win presentation template',m:'PPTX · '+M.ogw_ppt_pg+' slides · '+M.ogw_ppt,cls:'w2'})+file({k:'ogw_vv',t:'Vision and Values slide',m:'PPTX · 1 slide · '+M.ogw_vv,cls:'w2'})+'</div>'+'</div>'+
    '</div>'+
    /* BTB */
    '<div class="b7-pn" data-pn="btb" role="tabpanel" hidden><div class="b7-gr g2">'+file({k:'btb',t:'Becoming the Best template, V7 editable',m:'PPTX · '+M.btb_pg+' slides · '+M.btb,cls:'w2'})+file({k:'tb_btb',t:'What it takes to be digital, Teams background',m:'PNG · '+M.tb_btb,dl:'tb_btb',cls:'dark'})+'</div></div>'+
@@ -290,7 +289,12 @@ function pageAssets147(){
    '<div class="b7-st"><h3>Share on LinkedIn, step by step</h3><ol>'+list(['Open the HCC post you want to share','Choose Repost with your thoughts','Add one or two lines in your own words','Check the do and do not list, then post'])+'</ol></div></div></section>'+
   '</div>';
 }
-ROUTES.assets=pageAssets147;try{pageAssets=pageAssets147}catch(e){}
+ROUTES.assets=pageAssets147;
+ROUTES.ogwAssets=function(){var d=document.createElement('div');d.innerHTML=pageAssets147();var pn=d.querySelector('[data-pn="ogw"]');if(!pn)return pageAssets147();var mo=pn.querySelector('.b7-ogw-more');if(mo)mo.remove();pn.hidden=false;pn.classList.add('b7-ogw-all');
+  return crumbs('Brand Assets','Own Grow Win')+pageHero('gptw','Colleagues celebrating together','Brand Assets','Own Grow Win','Everything for the Own Grow Win campaign: logo, email signature, badges, flags, standees, wall prints, posters, danglers, stickers and slides.')+
+  '<div class="ba7 ba7-ogw"><section class="b7 b7-w" id="ba-ogw"><div class="b7-in">'+head('06','Campaigns and more','Own Grow Win campaign assets')+pn.outerHTML+
+  '<p class="b7-ogw-back"><a class="b7-b light" href="#/assets?s=more">'+ICO('left',16)+' Back to Brand Assets</a></p></div></section></div>'};
+if(typeof CRUMB_TO!=='undefined')CRUMB_TO['Brand Assets']='assets';try{pageAssets=pageAssets147}catch(e){}
 /* interactions (delegated) */
 document.addEventListener('click',function(e){
   var d=e.target.closest&&e.target.closest('[data-dl]');
