@@ -848,9 +848,8 @@
       <div class="nhk7-g">
         <article class="eko-tw" aria-label="A welcome message from Ritesh Pratap Singh"><figure class="eko-tw-ph"><img src="/eko/content/toolkit/ritesh-welcome.webp" alt="Ritesh Pratap Singh, Chief Human Resources Officer, holding a can of Coca-Cola" loading="lazy"></figure><div class="eko-tw-tx"><h3 class="eko-tw-h">Welcome to HCC<b aria-hidden="true">.</b></h3><span class="eko-tw-q" aria-hidden="true">“</span><h4>A very warm welcome to HCC!</h4><p>You are now part of a 29-year-old legacy and we look forward to the fresh perspectives, ideas and experiences you bring to our journey. At HCC, we’re people-centric at heart: every voice matters, and we achieve execution excellence by building on each other’s strengths.</p><p>I wish you a fulfilling and rewarding journey with us. Together, let’s achieve excellence!</p><div class="eko-tw-by"><b>Ritesh Pratap Singh</b><span>Chief Human Resources Officer</span></div></div></article>
         <div class="nhk7-sh">
-          <div class="nhk7-tabs" role="tablist" aria-label="Induction files">${true ? '' : `<button role="tab" data-nh-k7tab="videos" aria-selected="${K7.tab === 'videos'}">Induction videos <i>${KIT_VIDEOS.length}</i></button>`}<button role="tab" data-nh-k7tab="docs" aria-selected="${K7.tab === 'docs'}">Read and keep <i>${KIT_DOCS.length}</i></button><button role="tab" data-nh-k7tab="assets" aria-selected="${K7.tab === 'assets'}">Templates and guides <i>${KIT_ASSETS.length}</i></button></div>
-          <div class="nhk7-files" data-nh-k7files>${kit7Files()}</div>
-          ${lnk('#/toolkit', 'Access the complete Toolkit')}
+          <div class="nhk7-files eko-tk-files" data-nh-k7files>${(() => { const t = K7.tab; K7.tab = 'docs'; const h = kit7Files(); K7.tab = t; return h; })()}</div>
+          <a class="eko-tk-b" href="#/toolkit">Employee Toolkit <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div></div></section>`;
   }

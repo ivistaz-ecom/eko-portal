@@ -6,9 +6,8 @@ function kit7() {
       <div class="nhk7-g">
         ${KIT_WELCOME}
         <div class="nhk7-sh">
-          <div class="nhk7-tabs" role="tablist" aria-label="Induction files">${true ? '' : `<button role="tab" data-nh-k7tab="videos" aria-selected="${K7.tab === 'videos'}">Induction videos <i>${KIT_VIDEOS.length}</i></button>`}<button role="tab" data-nh-k7tab="docs" aria-selected="${K7.tab === 'docs'}">Read and keep <i>${KIT_DOCS.length}</i></button><button role="tab" data-nh-k7tab="assets" aria-selected="${K7.tab === 'assets'}">Templates and guides <i>${KIT_ASSETS.length}</i></button></div>
-          <div class="nhk7-files" data-nh-k7files>${kit7Files()}</div>
-          ${lnk('#/toolkit', 'Access the complete Toolkit')}
+          <div class="nhk7-files eko-tk-files" data-nh-k7files>${(() => { const t = K7.tab; K7.tab = 'docs'; const h = kit7Files(); K7.tab = t; return h; })()}</div>
+          <a class="eko-tk-b" href="#/toolkit">Employee Toolkit <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div></div></section>`;
   }
