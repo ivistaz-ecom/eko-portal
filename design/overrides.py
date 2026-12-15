@@ -1160,11 +1160,11 @@ html body .f-india .in94-net{display:none!important}
 """
 
 # Menu icons (v146 eko-d-js) find their item by its link; the portal shows clean links (/about-us), so look up both
-JS += [("menu icons: clean links", "61-eko-d-js.js", "LIT:var k=MH[a.getAttribute('href')];if(!k)continue;",
+JS += [("menu icons: clean links", "62-eko-d-js.js", "LIT:var k=MH[a.getAttribute('href')];if(!k)continue;",
         "var hr=a.getAttribute('href')||'',sl=hr.replace(/^[#\\/]+/,'').split('?')[0];var k=MH[hr]||MH['#/'+((window.EKO_ROUTE&&EKO_ROUTE[sl])||sl)];if(!k)continue;", 1)]
 
 # New joiners keeps its warm gold background (v146 turns pale sections white)
-JS += [("joiners: keep warm gold", "61-eko-d-js.js", "LIT:if(e.dataset.lbg)continue;", "if(e.dataset.lbg||e.classList.contains('nhj6'))continue;", 1)]
+JS += [("joiners: keep warm gold", "62-eko-d-js.js", "LIT:if(e.dataset.lbg)continue;", "if(e.dataset.lbg||e.classList.contains('nhj6'))continue;", 1)]
 
 # 14 Dec (2): New joiners tighter at top and bottom; On the Conveyor more room below
 CSS += """
@@ -1177,4 +1177,52 @@ html body .f-conv{padding-bottom:140px!important}
 CSS += """
 html body .eko-vpin>.v86-pick+*{margin-top:clamp(28px,3vw,44px)!important;translate:none!important}
 html body .eko-vpin .eko-vstage{min-height:min(530px,calc(100vh - var(--hh,84px) - 230px))!important}
+"""
+
+
+# =====================================================================================================
+# Brand Assets page from v147 (15 Dec). Every download is a real link to the brand pack in the ivista
+# DigitalOcean Space (HCCB/brand/...), listed by item in data/brand-assets.json. Thumbnails are files in
+# content/brand/th (not inline), and the font family zip is served by the portal.
+# =====================================================================================================
+_BA = {k: [{"label": f["label"], "url": f["url"]} for f in v] for k, v in data("brand-assets").items() if k != "base"} \
+    if "items" not in data("brand-assets") else {k: [{"label": f["label"], "url": f["url"]} for f in v] for k, v in data("brand-assets")["items"].items()}
+
+
+def _ba_data(m: "re.Match") -> str:
+    d = json.loads(m.group(1))
+    return "window.EKO_BA = " + json.dumps({"th": {k: 1 for k in d["th"]}, "dl": {}, "meta": d["meta"]}, ensure_ascii=False) + \
+        ";\nwindow.EKO_BA_LINKS = " + json.dumps(_BA, ensure_ascii=False) + ";"
+
+
+_BA_REAL = (
+    "function real(key,label,cls){var f=(window.EKO_BA_LINKS||{})[key];if(!f||!f.length)return soon(label||key,label,cls);"
+    "var A=function(x,t,c){return '<a class=\"b7-b '+(cls||'')+(c||'')+'\" href=\"'+x.url+'\" target=\"_blank\" rel=\"noopener\" download>'+ICO('download',c?14:16)+' '+t+'</a>'};"
+    "if(f.length===1)return A(f[0],label||'Download');"
+    "return '<span class=\"b7-bs\">'+f.map(function(x){return A(x,x.label,' b7-x')}).join('')+'</span>'}"
+)
+
+JS += [
+    ("brand assets: data without embedded files", "61-eko-ba.js", r"window\.EKO_BA=(\{.*\});?\s*\Z", _ba_data, 1),
+    ("brand assets: thumbnails are files", "62-eko-d-js.js", "LIT:var T=function(k){return D.th[k]?'data:image/webp;base64,'+D.th[k]:''};",
+     "var T=function(k){return D.th[k]?'/eko/content/brand/th/'+k+'.webp':''};", 1),
+    ("brand assets: buttons are links", "62-eko-d-js.js",
+     r"function real\(key,label,cls\)\{return '<button class=\"b7-b '\+\(cls\|\|''\)\+'\" data-dl=\"'\+key\+'\">'\+ICO\('download',16\)\+' '\+\(label\|\|'Download'\)\+'</button>'\}",
+     lambda m: _BA_REAL, 1),
+    ("brand assets: every card has its file", "62-eko-d-js.js", "LIT:(o.dl?real(o.dl,'Download'):soon(o.t,'Download'))", "real(o.dl||o.k,'Download')", 1),
+    ("brand assets: guidelines file", "62-eko-d-js.js", "LIT:soon('Brand guidelines',", "real('gd',", 1),
+    ("brand assets: journey file", "62-eko-d-js.js", "LIT:soon('Employer Brand Transformation Journey',", "real('eb',", 1),
+    ("brand assets: RISE video file", "62-eko-d-js.js", "LIT:soon('HCC x RISE logo unveil video','Download')", "real('rise_mp4','Download MP4')", 1),
+    ("brand assets: wave AI file", "62-eko-d-js.js", "LIT:soon('Wave line design element',", "real('wv_ai',", 1),
+    ("brand assets: mandala AI file", "62-eko-d-js.js", "LIT:soon('Mandala design element',", "real('md_ai',", 1),
+    ("brand assets: one font file per weight", "62-eko-d-js.js", "LIT:<span>'+w[0]+'</span>Every colleague owns the brand</p>",
+     "<span>'+w[0]+'</span>Every colleague owns the brand'+real('font_'+f[0]+'_'+w[0],'TTF',' mini fr-dl')+'</p>", 1),
+]
+
+CSS += """
+html body .ba7 a.b7-b{text-decoration:none}
+html body .ba7 .b7-bs{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+html body .ba7 .b7-bs .b7-b.b7-x{height:34px;padding:0 12px;font-size:.8rem}
+html body .ba7 .fl .fr p{position:relative;padding-right:76px!important}
+html body .ba7 .fl .fr p .fr-dl{position:absolute;right:0;top:50%;transform:translateY(-50%);height:28px;padding:0 10px;font-size:.7rem;font-family:var(--fb)!important;font-weight:600!important;letter-spacing:0}
 """

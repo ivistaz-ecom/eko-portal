@@ -1,0 +1,883 @@
+{
+  "_about": "Brand Assets page: every download, by item key. Files live in the ivista DigitalOcean Space under HCCB/brand/ (same folders as the OneDrive brand pack). Edit a path here if a file is renamed or moved.",
+  "base": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/",
+  "items": {
+    "logo_w": [
+      {
+        "label": "PNG",
+        "path": "Logo/Transparent White on Black_HCC.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Logo/Transparent%20White%20on%20Black_HCC.png"
+      }
+    ],
+    "logo_b": [
+      {
+        "label": "PNG",
+        "path": "Logo/Transparent Black on White_HCC.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Logo/Transparent%20Black%20on%20White_HCC.png"
+      }
+    ],
+    "gd": [
+      {
+        "label": "PPTX",
+        "path": "Brand Guidelines/Brand Guidelines.pptx",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Brand%20Guidelines/Brand%20Guidelines.pptx"
+      }
+    ],
+    "pt_bw": [
+      {
+        "label": "PPTX",
+        "path": "Presentation Templates/Black Wave Template.pptx",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Presentation%20Templates/Black%20Wave%20Template.pptx"
+      }
+    ],
+    "pt_ww": [
+      {
+        "label": "PPTX",
+        "path": "Presentation Templates/White Wave Template.pptx",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Presentation%20Templates/White%20Wave%20Template.pptx"
+      }
+    ],
+    "pt_bm": [
+      {
+        "label": "PPTX",
+        "path": "Presentation Templates/Black Mandala Template.pptx",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Presentation%20Templates/Black%20Mandala%20Template.pptx"
+      }
+    ],
+    "pt_wm": [
+      {
+        "label": "PPTX",
+        "path": "Presentation Templates/White Mandala Template.pptx",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Presentation%20Templates/White%20Mandala%20Template.pptx"
+      }
+    ],
+    "pt_p1": [
+      {
+        "label": "PPTX",
+        "path": "Presentation Templates/PPT Template_1.pptx",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Presentation%20Templates/PPT%20Template_1.pptx"
+      }
+    ],
+    "pt_p2": [
+      {
+        "label": "PPTX",
+        "path": "Presentation Templates/PPT Template_2.pptx",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Presentation%20Templates/PPT%20Template_2.pptx"
+      }
+    ],
+    "cert": [
+      {
+        "label": "PPTX",
+        "path": "Certificate Template/Updated_Certificate Template.pptx",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Certificate%20Template/Updated_Certificate%20Template.pptx"
+      }
+    ],
+    "eb": [
+      {
+        "label": "PPTX",
+        "path": "Employer Brand Transformation Journey/HCC EB Transformation.pptx",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Employer%20Brand%20Transformation%20Journey/HCC%20EB%20Transformation.pptx"
+      }
+    ],
+    "sig": [
+      {
+        "label": "PNG",
+        "path": "Email Signature/Email Signature_HCC Logo + Top Employer.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Email%20Signature/Email%20Signature_HCC%20Logo%20+%20Top%20Employer.png"
+      }
+    ],
+    "sig_docx": [
+      {
+        "label": "DOCX",
+        "path": "Email Signature/Sample Email Signature Format.docx",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Email%20Signature/Sample%20Email%20Signature%20Format.docx"
+      }
+    ],
+    "tb_k": [
+      {
+        "label": "PNG",
+        "path": "Teams Background/Teams Background (Top Employer)_Black.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Teams%20Background/Teams%20Background%20(Top%20Employer)_Black.png"
+      }
+    ],
+    "tb_w": [
+      {
+        "label": "PNG",
+        "path": "Teams Background/Teams Background (Top Employer)_White.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Teams%20Background/Teams%20Background%20(Top%20Employer)_White.png"
+      }
+    ],
+    "tb_btb": [
+      {
+        "label": "PNG",
+        "path": "MORE/Becoming The Best/What It Takes to be Digital - Teams Background.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Becoming%20The%20Best/What%20It%20Takes%20to%20be%20Digital%20-%20Teams%20Background.png"
+      }
+    ],
+    "btb": [
+      {
+        "label": "PPTX",
+        "path": "MORE/Becoming The Best/Becoming the Best Template - V7(editable) (1).pptx",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Becoming%20The%20Best/Becoming%20the%20Best%20Template%20-%20V7(editable)%20(1).pptx"
+      }
+    ],
+    "ogw_logo": [
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Own Grow Win Logo/Own_Grow_Win_Logo_8000px.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Own%20Grow%20Win%20Logo/Own_Grow_Win_Logo_8000px.png"
+      },
+      {
+        "label": "AI",
+        "path": "MORE/Own Grow Win/Own Grow Win Logo/Own_Grow_Win_Logo.ai",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Own%20Grow%20Win%20Logo/Own_Grow_Win_Logo.ai"
+      },
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Own Grow Win Logo/Own_Grow_Win_Logo_print.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Own%20Grow%20Win%20Logo/Own_Grow_Win_Logo_print.pdf"
+      }
+    ],
+    "ogw_sig": [
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Email Signature/Email_Signature_OwnGrowWin_HighRes_2400px.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Email%20Signature/Email_Signature_OwnGrowWin_HighRes_2400px.png"
+      }
+    ],
+    "bd_Own_black": [
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Badges/Badge_Own_black_58mm.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Own_black_58mm.png"
+      },
+      {
+        "label": "AI",
+        "path": "MORE/Own Grow Win/Badges/Badge_Own_black_58mm.ai",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Own_black_58mm.ai"
+      },
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Badges/Badge_Own_black_58mm_print.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Own_black_58mm_print.pdf"
+      }
+    ],
+    "bd_Own_white": [
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Badges/Badge_Own_white_58mm.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Own_white_58mm.png"
+      },
+      {
+        "label": "AI",
+        "path": "MORE/Own Grow Win/Badges/Badge_Own_white_58mm.ai",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Own_white_58mm.ai"
+      },
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Badges/Badge_Own_white_58mm_print.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Own_white_58mm_print.pdf"
+      }
+    ],
+    "bd_Grow_black": [
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Badges/Badge_Grow_black_58mm.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Grow_black_58mm.png"
+      },
+      {
+        "label": "AI",
+        "path": "MORE/Own Grow Win/Badges/Badge_Grow_black_58mm.ai",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Grow_black_58mm.ai"
+      },
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Badges/Badge_Grow_black_58mm_print.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Grow_black_58mm_print.pdf"
+      }
+    ],
+    "bd_Grow_white": [
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Badges/Badge_Grow_white_58mm.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Grow_white_58mm.png"
+      },
+      {
+        "label": "AI",
+        "path": "MORE/Own Grow Win/Badges/Badge_Grow_white_58mm.ai",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Grow_white_58mm.ai"
+      },
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Badges/Badge_Grow_white_58mm_print.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Grow_white_58mm_print.pdf"
+      }
+    ],
+    "bd_Win_black": [
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Badges/Badge_Win_black_58mm.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Win_black_58mm.png"
+      },
+      {
+        "label": "AI",
+        "path": "MORE/Own Grow Win/Badges/Badge_Win_black_58mm.ai",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Win_black_58mm.ai"
+      },
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Badges/Badge_Win_black_58mm_print.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Win_black_58mm_print.pdf"
+      }
+    ],
+    "bd_Win_white": [
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Badges/Badge_Win_white_58mm.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Win_white_58mm.png"
+      },
+      {
+        "label": "AI",
+        "path": "MORE/Own Grow Win/Badges/Badge_Win_white_58mm.ai",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Win_white_58mm.ai"
+      },
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Badges/Badge_Win_white_58mm_print.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Win_white_58mm_print.pdf"
+      }
+    ],
+    "bd_Own_Grow_Win_black": [
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Badges/Badge_Own_Grow_Win_black_58mm.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Own_Grow_Win_black_58mm.png"
+      },
+      {
+        "label": "AI",
+        "path": "MORE/Own Grow Win/Badges/Badge_Own_Grow_Win_black_58mm.ai",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Own_Grow_Win_black_58mm.ai"
+      },
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Badges/Badge_Own_Grow_Win_black_58mm_print.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Own_Grow_Win_black_58mm_print.pdf"
+      }
+    ],
+    "bd_Own_Grow_Win_white": [
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Badges/Badge_Own_Grow_Win_white_58mm.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Own_Grow_Win_white_58mm.png"
+      },
+      {
+        "label": "AI",
+        "path": "MORE/Own Grow Win/Badges/Badge_Own_Grow_Win_white_58mm.ai",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Own_Grow_Win_white_58mm.ai"
+      },
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Badges/Badge_Own_Grow_Win_white_58mm_print.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Badges/Badge_Own_Grow_Win_white_58mm_print.pdf"
+      }
+    ],
+    "fl_Own": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Flags/PDF/OGW Flag Own - 610x1341mm.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Flags/PDF/OGW%20Flag%20Own%20-%20610x1341mm.pdf"
+      },
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Flags/PNG/OGW Flag Own.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Flags/PNG/OGW%20Flag%20Own.png"
+      }
+    ],
+    "fl_Grow": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Flags/PDF/OGW Flag Grow - 610x1341mm.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Flags/PDF/OGW%20Flag%20Grow%20-%20610x1341mm.pdf"
+      },
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Flags/PNG/OGW Flag Grow.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Flags/PNG/OGW%20Flag%20Grow.png"
+      }
+    ],
+    "fl_Win": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Flags/PDF/OGW Flag Win - 610x1341mm.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Flags/PDF/OGW%20Flag%20Win%20-%20610x1341mm.pdf"
+      },
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Flags/PNG/OGW Flag Win.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Flags/PNG/OGW%20Flag%20Win.png"
+      }
+    ],
+    "fl_OwnGrowWin": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Flags/PDF/OGW Flag Own Grow Win - 610x1341mm.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Flags/PDF/OGW%20Flag%20Own%20Grow%20Win%20-%20610x1341mm.pdf"
+      },
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Flags/PNG/OGW Flag Own Grow Win.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Flags/PNG/OGW%20Flag%20Own%20Grow%20Win.png"
+      }
+    ],
+    "st_2B": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Standees/PDF/OGW Standee 2B - 927x1842mm.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Standees/PDF/OGW%20Standee%202B%20-%20927x1842mm.pdf"
+      },
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Standees/PNG/OGW Standee 2B.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Standees/PNG/OGW%20Standee%202B.png"
+      }
+    ],
+    "st_2C": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Standees/PDF/OGW Standee 2C - 927x1842mm.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Standees/PDF/OGW%20Standee%202C%20-%20927x1842mm.pdf"
+      },
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Standees/PNG/OGW Standee 2C.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Standees/PNG/OGW%20Standee%202C.png"
+      }
+    ],
+    "st_2D": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Standees/PDF/OGW Standee 2D - 927x1842mm.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Standees/PDF/OGW%20Standee%202D%20-%20927x1842mm.pdf"
+      },
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Standees/PNG/OGW Standee 2D.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Standees/PNG/OGW%20Standee%202D.png"
+      }
+    ],
+    "st_3A": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Standees/PDF/OGW Standee 3A - 927x1842mm.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Standees/PDF/OGW%20Standee%203A%20-%20927x1842mm.pdf"
+      },
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Standees/PNG/OGW Standee 3A.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Standees/PNG/OGW%20Standee%203A.png"
+      }
+    ],
+    "st_3B": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Standees/PDF/OGW Standee 3B - 927x1842mm.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Standees/PDF/OGW%20Standee%203B%20-%20927x1842mm.pdf"
+      },
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Standees/PNG/OGW Standee 3B.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Standees/PNG/OGW%20Standee%203B.png"
+      }
+    ],
+    "st_3C": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Standees/PDF/OGW Standee 3C - 927x1842mm.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Standees/PDF/OGW%20Standee%203C%20-%20927x1842mm.pdf"
+      },
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Standees/PNG/OGW Standee 3C.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Standees/PNG/OGW%20Standee%203C.png"
+      }
+    ],
+    "st_3D": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Standees/PDF/OGW Standee 3D - 927x1842mm.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Standees/PDF/OGW%20Standee%203D%20-%20927x1842mm.pdf"
+      },
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Standees/PNG/OGW Standee 3D.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Standees/PNG/OGW%20Standee%203D.png"
+      }
+    ],
+    "st_3E": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Standees/PDF/OGW Standee 3E - 927x1842mm.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Standees/PDF/OGW%20Standee%203E%20-%20927x1842mm.pdf"
+      },
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Standees/PNG/OGW Standee 3E.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Standees/PNG/OGW%20Standee%203E.png"
+      }
+    ],
+    "wl_Bw": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Wall Print/Wall Black - Words Only - 4000x1000mm.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Wall%20Print/Wall%20Black%20-%20Words%20Only%20-%204000x1000mm.pdf"
+      },
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Wall Print/Wall Black - Words Only.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Wall%20Print/Wall%20Black%20-%20Words%20Only.png"
+      }
+    ],
+    "wl_Bb": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Wall Print/Wall Black - With Behaviours - 4000x1000mm.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Wall%20Print/Wall%20Black%20-%20With%20Behaviours%20-%204000x1000mm.pdf"
+      },
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Wall Print/Wall Black - With Behaviours.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Wall%20Print/Wall%20Black%20-%20With%20Behaviours.png"
+      }
+    ],
+    "wl_Ww": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Wall Print/Wall White - Words Only - 4000x1000mm.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Wall%20Print/Wall%20White%20-%20Words%20Only%20-%204000x1000mm.pdf"
+      },
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Wall Print/Wall White - Words Only.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Wall%20Print/Wall%20White%20-%20Words%20Only.png"
+      }
+    ],
+    "wl_Wb": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Wall Print/Wall White - With Behaviours - 4000x1000mm.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Wall%20Print/Wall%20White%20-%20With%20Behaviours%20-%204000x1000mm.pdf"
+      },
+      {
+        "label": "PNG",
+        "path": "MORE/Own Grow Win/Wall Print/Wall White - With Behaviours.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Wall%20Print/Wall%20White%20-%20With%20Behaviours.png"
+      }
+    ],
+    "po_B": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Posters/PDF/Poster A3 Black.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Posters/PDF/Poster%20A3%20Black.pdf"
+      }
+    ],
+    "po_W": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Posters/PDF/Poster A3 White.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Posters/PDF/Poster%20A3%20White.pdf"
+      }
+    ],
+    "dg_Own": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Danglers/Dangler Own 12in.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Danglers/Dangler%20Own%2012in.pdf"
+      }
+    ],
+    "dg_Grow": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Danglers/Dangler Grow 12in.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Danglers/Dangler%20Grow%2012in.pdf"
+      }
+    ],
+    "dg_Win": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Danglers/Dangler Win 12in.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Danglers/Dangler%20Win%2012in.pdf"
+      }
+    ],
+    "sk_Own": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Stickers/Sticker Own 3in.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Stickers/Sticker%20Own%203in.pdf"
+      }
+    ],
+    "sk_Grow": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Stickers/Sticker Grow 3in.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Stickers/Sticker%20Grow%203in.pdf"
+      }
+    ],
+    "sk_Win": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Stickers/Sticker Win 3in.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Stickers/Sticker%20Win%203in.pdf"
+      }
+    ],
+    "sk_OwnGrowWin": [
+      {
+        "label": "PDF",
+        "path": "MORE/Own Grow Win/Stickers/Sticker Own Grow Win 3in.pdf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/Stickers/Sticker%20Own%20Grow%20Win%203in.pdf"
+      }
+    ],
+    "ogw_ppt": [
+      {
+        "label": "PPTX",
+        "path": "MORE/Own Grow Win/PPT Template/Own Grow Win Presentation Template.pptx",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/PPT%20Template/Own%20Grow%20Win%20Presentation%20Template.pptx"
+      }
+    ],
+    "ogw_vv": [
+      {
+        "label": "PPTX",
+        "path": "MORE/Own Grow Win/PPT Template/Vision & Values Slide.pptx",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Own%20Grow%20Win/PPT%20Template/Vision%20&%20Values%20Slide.pptx"
+      }
+    ],
+    "rise2": [
+      {
+        "label": "PNG",
+        "path": "MORE/RISE/Rise logo-2.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/RISE/Rise%20logo-2.png"
+      }
+    ],
+    "rise3": [
+      {
+        "label": "PNG",
+        "path": "MORE/RISE/Rise logo-3.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/RISE/Rise%20logo-3.png"
+      }
+    ],
+    "rise_mp4": [
+      {
+        "label": "MP4",
+        "path": "MORE/RISE/HCCB  X RISE Logo Unveil/HCCB  X RISE Logo Unveil.mp4",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/RISE/HCCB%20%20X%20RISE%20Logo%20Unveil/HCCB%20%20X%20RISE%20Logo%20Unveil.mp4"
+      }
+    ],
+    "wv0": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/Wave line/Line wave_Slides template-01.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/Wave%20line/Line%20wave_Slides%20template-01.png"
+      }
+    ],
+    "wv1": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/Wave line/Line wave_Slides template-02.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/Wave%20line/Line%20wave_Slides%20template-02.png"
+      }
+    ],
+    "wv2": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/Wave line/Line wave_Slides template-03.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/Wave%20line/Line%20wave_Slides%20template-03.png"
+      }
+    ],
+    "wv3": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/Wave line/Line wave_sample execution-04.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/Wave%20line/Line%20wave_sample%20execution-04.png"
+      }
+    ],
+    "wv4": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/Wave line/Line wave_sample execution-05.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/Wave%20line/Line%20wave_sample%20execution-05.png"
+      }
+    ],
+    "md0": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/Mandala/Mandala_Sample execution-04.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/Mandala/Mandala_Sample%20execution-04.png"
+      }
+    ],
+    "md1": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/Mandala/Mandala_Sample execution-05.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/Mandala/Mandala_Sample%20execution-05.png"
+      }
+    ],
+    "md2": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/Mandala/Mandala_Slides template-01.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/Mandala/Mandala_Slides%20template-01.png"
+      }
+    ],
+    "md3": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/Mandala/Mandala_Slides template-02.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/Mandala/Mandala_Slides%20template-02.png"
+      }
+    ],
+    "md4": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/Mandala/Mandala_Slides template-03.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/Mandala/Mandala_Slides%20template-03.png"
+      }
+    ],
+    "wv_ai": [
+      {
+        "label": "AI",
+        "path": "MORE/Design Elements/Wave line/Line wave design element.ai",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/Wave%20line/Line%20wave%20design%20element.ai"
+      }
+    ],
+    "md_ai": [
+      {
+        "label": "AI",
+        "path": "MORE/Design Elements/Mandala/Mandala design element.ai",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/Mandala/Mandala%20design%20element.ai"
+      }
+    ],
+    "ic0": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/AGRICULTURE/AGRI.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/AGRICULTURE/AGRI.png"
+      }
+    ],
+    "ic1": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/AGRICULTURE/agronomy.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/AGRICULTURE/agronomy.png"
+      }
+    ],
+    "ic2": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/EDUCATION/Education B&W.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/EDUCATION/Education%20B&W.png"
+      }
+    ],
+    "ic3": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/EDUCATION/Education Colored.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/EDUCATION/Education%20Colored.png"
+      }
+    ],
+    "ic4": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/HEALTH AND LIVELIHOOD/Health and Livelihood B&W.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/HEALTH%20AND%20LIVELIHOOD/Health%20and%20Livelihood%20B&W.png"
+      }
+    ],
+    "ic5": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/HEALTH AND LIVELIHOOD/Health and Livelihood Colored.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/HEALTH%20AND%20LIVELIHOOD/Health%20and%20Livelihood%20Colored.png"
+      }
+    ],
+    "ic6": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/MODEL VILLAGE.png/MODEL VILL.png-1.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/MODEL%20VILLAGE.png/MODEL%20VILL.png-1.png"
+      }
+    ],
+    "ic7": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/MODEL VILLAGE.png/MODEL VILL.png-2.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/MODEL%20VILLAGE.png/MODEL%20VILL.png-2.png"
+      }
+    ],
+    "ic8": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/MODEL VILLAGE.png/MODEL VILL.png-3.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/MODEL%20VILLAGE.png/MODEL%20VILL.png-3.png"
+      }
+    ],
+    "ic9": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/MODEL VILLAGE.png/village.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/MODEL%20VILLAGE.png/village.png"
+      }
+    ],
+    "ic10": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/SELF HELP GROUPS.png/SELF HELP GROUPS.png-1.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/SELF%20HELP%20GROUPS.png/SELF%20HELP%20GROUPS.png-1.png"
+      }
+    ],
+    "ic11": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/SELF HELP GROUPS.png/SELF HELP GROUPS.png-2.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/SELF%20HELP%20GROUPS.png/SELF%20HELP%20GROUPS.png-2.png"
+      }
+    ],
+    "ic12": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/SELF HELP GROUPS.png/SELF HELP GROUPS.png-3.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/SELF%20HELP%20GROUPS.png/SELF%20HELP%20GROUPS.png-3.png"
+      }
+    ],
+    "ic13": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/WASTE SEGREGATION.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/WASTE%20SEGREGATION.png"
+      }
+    ],
+    "ic14": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/WATER/Water 1 Colored.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/WATER/Water%201%20Colored.png"
+      }
+    ],
+    "ic15": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/WATER/Water 2 B&W.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/WATER/Water%202%20B&W.png"
+      }
+    ],
+    "ic16": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/WATER/Water B&W.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/WATER/Water%20B&W.png"
+      }
+    ],
+    "ic17": [
+      {
+        "label": "PNG",
+        "path": "MORE/Design Elements/HCCB Icons/WATER/Water Colored.png",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/MORE/Design%20Elements/HCCB%20Icons/WATER/Water%20Colored.png"
+      }
+    ],
+    "font_Headline_Light": [
+      {
+        "label": "TTF",
+        "path": "Fonts/TCCC-UnityHeadline-Light.ttf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Fonts/TCCC-UnityHeadline-Light.ttf"
+      }
+    ],
+    "font_Headline_Regular": [
+      {
+        "label": "TTF",
+        "path": "Fonts/TCCC-UnityHeadline-Regular.ttf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Fonts/TCCC-UnityHeadline-Regular.ttf"
+      }
+    ],
+    "font_Headline_Medium": [
+      {
+        "label": "TTF",
+        "path": "Fonts/TCCC-UnityHeadline-Medium.ttf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Fonts/TCCC-UnityHeadline-Medium.ttf"
+      }
+    ],
+    "font_Headline_Bold": [
+      {
+        "label": "TTF",
+        "path": "Fonts/TCCC-UnityHeadline-Bold.ttf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Fonts/TCCC-UnityHeadline-Bold.ttf"
+      }
+    ],
+    "font_Headline_Black": [
+      {
+        "label": "TTF",
+        "path": "Fonts/TCCC-UnityHeadline-Black.ttf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Fonts/TCCC-UnityHeadline-Black.ttf"
+      }
+    ],
+    "font_Text_Light": [
+      {
+        "label": "TTF",
+        "path": "Fonts/TCCC-UnityText-Light.ttf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Fonts/TCCC-UnityText-Light.ttf"
+      }
+    ],
+    "font_Text_Regular": [
+      {
+        "label": "TTF",
+        "path": "Fonts/TCCC-UnityText-Regular.ttf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Fonts/TCCC-UnityText-Regular.ttf"
+      }
+    ],
+    "font_Text_Medium": [
+      {
+        "label": "TTF",
+        "path": "Fonts/TCCC-UnityText-Medium.ttf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Fonts/TCCC-UnityText-Medium.ttf"
+      }
+    ],
+    "font_Text_Bold": [
+      {
+        "label": "TTF",
+        "path": "Fonts/TCCC-UnityText-Bold.ttf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Fonts/TCCC-UnityText-Bold.ttf"
+      }
+    ],
+    "font_Text_Black": [
+      {
+        "label": "TTF",
+        "path": "Fonts/TCCC-UnityText-Black.ttf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Fonts/TCCC-UnityText-Black.ttf"
+      }
+    ],
+    "font_Condensed_Medium": [
+      {
+        "label": "TTF",
+        "path": "Fonts/TCCC-UnityCondensed-Medium.ttf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Fonts/TCCC-UnityCondensed-Medium.ttf"
+      }
+    ],
+    "font_Condensed_Bold": [
+      {
+        "label": "TTF",
+        "path": "Fonts/TCCC-UnityCondensed-Bold.ttf",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Fonts/TCCC-UnityCondensed-Bold.ttf"
+      }
+    ],
+    "fonts_vbs": [
+      {
+        "label": "VBS",
+        "path": "Fonts/Install_Fonts.vbs",
+        "url": "https://ivista-digital-bucket.blr1.cdn.digitaloceanspaces.com/HCCB/brand/Fonts/Install_Fonts.vbs"
+      }
+    ],
+    "fonts_zip": [
+      {
+        "label": "ZIP",
+        "path": "(on the portal) content/brand/HCC TCCC Unity Fonts.zip",
+        "url": "/eko/content/brand/HCC%20TCCC%20Unity%20Fonts.zip"
+      }
+    ]
+  }
+}

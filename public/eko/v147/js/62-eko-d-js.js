@@ -202,3 +202,103 @@ var tr=document.querySelector('.f-conv .cv-belt .bt-tr');if(!tr)return;var half=
 })();
 
 
+/* ===== v147 Brand Assets page (structure follows the brand-asset folders) ===== */
+(function(){
+if(typeof ROUTES==='undefined'||typeof crumbs==='undefined')return;
+var D=window.EKO_BA||{th:{},dl:{},meta:{}},M=D.meta||{};
+var T=function(k){return D.th[k]?'/eko/content/brand/th/'+k+'.webp':''};
+var BA7_SEC=[['guide','Logos and fonts'],['colours','Colours and guidelines'],['templates','Templates'],['signature','Email signature'],['backgrounds','Virtual backgrounds'],['more','Campaigns and more'],['ambassador','Brand Ambassador Program'],['social','Social media guidelines']];
+var inkOf=function(h){var n=parseInt(h.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return (r*299+g*587+b*114)/1000>150?'#000':'#fff'};
+var ICO=function(n,s){return typeof ic==='function'?ic(n,s):''};
+function head(n,k,t,sub){return '<header class="b7-h"><span class="b7-e"><b>'+n+'</b>'+k+'</span><h2>'+t+'</h2>'+(sub?'<p>'+sub+'</p>':'')+'</header>'}
+function real(key,label,cls){var f=(window.EKO_BA_LINKS||{})[key];if(!f||!f.length)return soon(label||key,label,cls);var A=function(x,t,c){return '<a class="b7-b '+(cls||'')+(c||'')+'" href="'+x.url+'" target="_blank" rel="noopener" download>'+ICO('download',c?14:16)+' '+t+'</a>'};if(f.length===1)return A(f[0],label||'Download');return '<span class="b7-bs">'+f.map(function(x){return A(x,x.label,' b7-x')}).join('')+'</span>'}
+function soon(name,label,cls){return '<button class="b7-b soon '+(cls||'')+'" data-act="toast" data-m="'+name+' download link will be shared by the Brand team soon">'+ICO('download',16)+' '+(label||'Download')+'</button>'}
+function file(o){ /* {k, t, m, r, dl, soon, cls} */
+  return '<figure class="b7-f '+(o.cls||'')+'"><div class="b7-im '+(o.r||'r169')+'"><img loading="lazy" decoding="async" src="'+T(o.k)+'" alt="'+o.t+'"></div><figcaption><div><strong>'+o.t+'</strong><span>'+o.m+'</span></div>'+real(o.dl||o.k,'Download')+'</figcaption></figure>'}
+function slides(){var n=['Black Wave','White Wave','Black Mandala','White Mandala','PPT Template 1','PPT Template 2'],k=['pt_bw','pt_ww','pt_bm','pt_wm','pt_p1','pt_p2'];
+  return k.map(function(x,i){return file({k:x,t:n[i]+(i>3?'':' template'),m:'PPTX · '+M[x+'_pg']+(M[x+'_pg']>1?' slides':' slide')+' · '+M[x],dl:0,cls:(i<2?'w2':'')})}).join('')}
+function icons(){var g={},o=[];(M.icons||[]).forEach(function(x){(g[x[0]]=g[x[0]]||[]).push(x)});
+  return Object.keys(g).map(function(n){return '<div class="b7-ig"><h4>'+n+'</h4><div class="b7-icg">'+g[n].map(function(x){return '<figure class="b7-ic"><div><img loading="lazy" src="'+T(x[1])+'" alt="'+x[2]+'"></div><figcaption><span>'+x[2].replace(/\.png-?/g,' ')+'</span>'+real(x[1],'PNG','mini')+'</figcaption></figure>'}).join('')+'</div></div>'}).join('')}
+function sub(t,s){return '<div class="b7-sh"><h3>'+t+'</h3>'+(s?'<p>'+s+'</p>':'')+'</div>'}
+var fonts=[['Headline',[['Light',300],['Regular',400],['Medium',500],['Bold',700],['Black',900]],'TCCC Unity Headline'],['Text',[['Light',300],['Regular',400],['Medium',500],['Bold',700],['Black',900]],'TCCC Unity Text'],['Condensed',[['Medium',500],['Bold',700]],'TCCC Unity Condensed']];
+function pageAssets147(){
+  setTimeout(function(){var n=S.q.s&&document.getElementById('ba-'+S.q.s);if(n)n.scrollIntoView({behavior:'auto',block:'start'})},120);
+  var PL=(typeof PAL!=='undefined'?PAL:[]);
+  var list=function(a){return a.map(function(x){return '<li>'+x+'</li>'}).join('')};
+  var tabs=[['ogw','Own Grow Win'],['btb','Becoming the Best'],['rise','RISE'],['design','Design elements'],['icons','Icons']];
+  return crumbs('Brand Assets')+pageHero('gptw','Colleagues celebrating together','Brand Assets','Represent HCC with confidence','Official logos, fonts, colour palettes, templates, an email signature generator, virtual backgrounds and campaign assets.')+
+  '<div class="ba7">'+
+  '<nav class="b7-nav" aria-label="Brand Assets sections"><div class="b7-in">'+BA7_SEC.map(function(s,i){return '<a href="#/assets?s='+s[0]+'" '+(S.q.s===s[0]?'aria-current="true"':'')+'><i>0'+(i+1)+'</i>'+s[1]+'</a>'}).join('')+'</div></nav>'+
+  /* 01 logos + fonts */
+  '<section class="b7 b7-w" id="ba-guide"><div class="b7-in">'+head('01','Logos and fonts','Our logo and typeface','Use the logo on a clear background and keep the typeface for every headline and paragraph.')+
+   '<div class="b7-logos"><article class="lg lgd"><img src="'+T('logo_w')+'" alt="HCC logo, white on black"><div class="lg-f"><div><strong>White on black</strong><span>PNG · transparent · '+M.logo_w+'</span></div>'+real('logo_w','PNG','light')+'</div></article>'+
+   '<article class="lg lgl"><img src="'+T('logo_b')+'" alt="HCC logo, black on white"><div class="lg-f"><div><strong>Black on white</strong><span>PNG · transparent · '+M.logo_b+'</span></div>'+real('logo_b','PNG')+'</div></article></div>'+
+   '<div class="b7-fonts"><div class="fs"><div class="fs-aa" aria-hidden="true">Aa</div><div><h3>TCCC Unity</h3><p>The Coca-Cola Company typeface. Headline for titles, Text for paragraphs, Condensed for tight spaces. Install the pack once and it works in PowerPoint, Word and Teams.</p>'+real('fonts_zip','Download the font family (zip)')+'<span class="fs-n">13 fonts · Install_Fonts.vbs included · '+M.fonts_zip+'</span></div></div>'+
+   '<div class="fl">'+fonts.map(function(f){return '<div class="fr"><h4>'+f[0]+'</h4>'+f[1].map(function(w){return '<p style="font-family:\''+f[2]+'\',var(--fb);font-weight:'+w[1]+'"><span>'+w[0]+'</span>Every colleague owns the brand'+real('font_'+f[0]+'_'+w[0],'TTF',' mini fr-dl')+'</p>'}).join('')+'</div>'}).join('')+'</div></div>'+
+  '</div></section>'+
+  /* 02 colours + guidelines */
+  '<section class="b7 b7-k" id="ba-colours"><div class="b7-in">'+head('02','Colours and guidelines','Colour palette and brand guidelines','Tap a colour to copy its code. The colour bar reflects the depth of our beverage brand portfolio and the diversity of our talent.')+
+   '<div class="cbar" aria-hidden="true"></div><div class="b7-sw">'+PL.map(function(p){return '<button class="b7-s" style="--c:'+p[1]+';--t:'+inkOf(p[1])+'" data-act="copyText" data-txt="'+p[1]+'" data-m="'+p[0]+' '+p[1]+' copied" aria-label="Copy '+p[0]+' '+p[1]+'"><strong>'+p[0]+'</strong><span>'+p[1]+'</span></button>'}).join('')+'</div>'+
+   '<div class="b7-gd"><div class="gd-v"><img id="b7-gdv" src="'+T('gd')+'" alt="Brand guidelines page 1"></div><div class="gd-t">'+['gd','gd2','gd3','gd4'].map(function(k,i){return '<button data-gd="'+k+'" aria-label="Guidelines page '+(i+1)+'" '+(i?'':'aria-current="true"')+'><img src="'+T(k)+'" alt=""></button>'}).join('')+'</div><div class="gd-i"><h3>Brand guidelines</h3><p>'+M.gd_pg+' pages on how the HCC brand looks, sounds and behaves.</p>'+real('gd','Download the brand guidelines (PPTX '+M.gd+')','red')+'</div></div></div></section>'+
+  /* 03 templates */
+  '<section class="b7 b7-w" id="ba-templates"><div class="b7-in">'+head('03','Templates','Presentation, certificate and journey templates','Start from an approved file so every slide and certificate looks like HCC.')+
+   sub('Presentation templates','Wave and Mandala designs in black and white, plus two classic layouts.')+'<div class="b7-gr g3">'+slides()+'</div>'+
+   sub('Certificate template','Editable certificate for recognition and awards.')+'<div class="b7-gr g2">'+file({k:'cert',t:'Certificate template',m:'PPTX · 1 slide · '+M.cert,dl:0,cls:'w2'})+
+   '<article class="b7-eb"><h3>Employer Brand Transformation Journey</h3><p>'+M.eb_pg+' slides that tell how HCC built its employer brand.</p><div class="eb-s">'+['eb','eb2','eb3','eb4','eb5'].map(function(k){return '<img loading="lazy" src="'+T(k)+'" alt="Employer brand journey slide">'}).join('')+'</div>'+real('eb','Download the journey (PPTX '+M.eb+')')+'</article></div>'+
+  '</div></section>'+
+  /* 04 signature */
+  '<section class="b7 b7-g" id="ba-signature"><div class="b7-in">'+head('04','Email signature','Official email signature','Fill in your details, copy the signature, or start from the approved image and Word format.')+
+   '<div class="b7-sg"><div class="sg-f">'+[['sigName','Name'],['sigRole','Designation, function'],['sigPhone','Phone'],['sigMail','Email']].map(function(f){return '<label>'+f[1]+'<input data-in2="sig" data-f="'+f[0]+'" value="'+esc(S[f[0]])+'" aria-label="'+f[1]+'"></label>'}).join('')+'</div>'+
+   '<div class="sg-p"><strong class="sg-pv">Preview</strong><div class="sig-prev" id="sig-prev">'+sigHtml()+'</div><div class="sg-a"><button class="b7-b" data-act="sigCopy">'+ICO('link',16)+' Copy the signature</button></div></div></div>'+
+   '<div class="b7-gr g2 sg-fl">'+file({k:'sig',t:'Email signature, HCC logo and Top Employer',m:'PNG · '+M.sig,dl:'sig',cls:'w2'})+
+   '<article class="b7-eb dk"><h3>Sample email signature format</h3><p>Word file with the approved layout, fonts and spacing for your signature.</p><div class="eb-fi"><b>DOCX</b><span>'+M.sig_docx+'</span></div>'+real('sig_docx','Download the Word format','light')+'</article></div>'+
+  '</div></section>'+
+  /* 05 backgrounds */
+  '<section class="b7 b7-k" id="ba-backgrounds"><div class="b7-in">'+head('05','Virtual backgrounds','Virtual background collection','Meeting backgrounds for Teams and Zoom, 16:9.')+
+   '<div class="b7-gr g3">'+file({k:'tb_k',t:'Top Employer, black',m:'PNG · 1920 x 1080 · '+M.tb_k,dl:'tb_k',cls:'dark'})+file({k:'tb_w',t:'Top Employer, white',m:'PNG · 1920 x 1080 · '+M.tb_w,dl:'tb_w',cls:'dark'})+file({k:'tb_btb',t:'What it takes to be digital',m:'PNG · Becoming the Best · '+M.tb_btb,dl:'tb_btb',cls:'dark'})+'</div></div></section>'+
+  /* 06 more */
+  '<section class="b7 b7-w" id="ba-more"><div class="b7-in">'+head('06','Campaigns and more','Campaign assets and design elements','Everything for Own Grow Win, Becoming the Best, RISE, plus design elements and icons.')+
+   '<div class="b7-tabs" role="tablist" aria-label="Campaigns and more">'+tabs.map(function(t,i){return '<button role="tab" data-b7tab="'+t[0]+'" aria-selected="'+(i===0)+'">'+t[1]+'</button>'}).join('')+'</div>'+
+   /* OGW */
+   '<div class="b7-pn" data-pn="ogw" role="tabpanel">'+
+    '<div class="b7-gr g2">'+file({k:'ogw_logo',t:'Own Grow Win logo',m:'PNG · 8000 px · '+M.ogw_logo,dl:'ogw_logo',r:'r169',cls:'on-k pad'})+file({k:'ogw_sig',t:'Own Grow Win email signature',m:'PNG · 2400 px · '+M.ogw_sig,dl:'ogw_sig',cls:'w2'})+'</div>'+
+    sub('Badges','58 mm badges in black and white. PNG, AI and print PDF.')+'<div class="b7-gr g4 sq">'+['Own','Grow','Win','Own_Grow_Win'].map(function(n){return ['black','white'].map(function(c){var k='bd_'+n+'_'+c;return file({k:k,t:n.replace(/_/g,' ')+', '+c,m:'PNG · '+M[k],r:'rsq',cls:c==='white'?'on-k':''})}).join('')}).join('')+'</div>'+
+    sub('Flags','610 x 1341 mm.')+'<div class="b7-gr g4 tl">'+['Own','Grow','Win','OwnGrowWin'].map(function(n){var k='fl_'+n;return file({k:k,t:'Flag '+(n==='OwnGrowWin'?'Own Grow Win':n),m:'PDF + PNG · '+M[k],r:'rtall'})}).join('')+'</div>'+
+    sub('Standees','927 x 1842 mm. Eight designs.')+'<div class="b7-gr g4 tl">'+['2B','2C','2D','3A','3B','3C','3D','3E'].map(function(n){var k='st_'+n;return file({k:k,t:'Standee '+n,m:'PDF + PNG · '+M[k],r:'rtall'})}).join('')+'</div>'+
+    sub('Wall prints','4000 x 1000 mm. Words only, or with behaviours.')+'<div class="b7-gr g2">'+[['wl_Bw','Wall black, words only'],['wl_Bb','Wall black, with behaviours'],['wl_Ww','Wall white, words only'],['wl_Wb','Wall white, with behaviours']].map(function(x){return file({k:x[0],t:x[1],m:'PDF + PNG · '+M[x[0]],r:'rwall'})}).join('')+'</div>'+
+    sub('Posters, danglers and stickers','A3 posters, 12 inch danglers and 3 inch stickers.')+'<div class="b7-gr g5 sm">'+file({k:'po_B',t:'Poster A3 black',m:'PDF · '+M.po_B,r:'rtall'})+file({k:'po_W',t:'Poster A3 white',m:'PDF · '+M.po_W,r:'rtall'})+['Own','Grow','Win'].map(function(n){return file({k:'dg_'+n,t:'Dangler '+n,m:'PDF · '+M['dg_'+n],r:'rtall'})}).join('')+['Own','Grow','Win','OwnGrowWin'].map(function(n){return file({k:'sk_'+n,t:'Sticker '+(n==='OwnGrowWin'?'Own Grow Win':n),m:'PDF · '+M['sk_'+n],r:'rsq'})}).join('')+'</div>'+
+    sub('Presentation templates','Own Grow Win slides.')+'<div class="b7-gr g2">'+file({k:'ogw_ppt',t:'Own Grow Win presentation template',m:'PPTX · '+M.ogw_ppt_pg+' slides · '+M.ogw_ppt,cls:'w2'})+file({k:'ogw_vv',t:'Vision and Values slide',m:'PPTX · 1 slide · '+M.ogw_vv,cls:'w2'})+'</div>'+
+   '</div>'+
+   /* BTB */
+   '<div class="b7-pn" data-pn="btb" role="tabpanel" hidden><div class="b7-gr g2">'+file({k:'btb',t:'Becoming the Best template, V7 editable',m:'PPTX · '+M.btb_pg+' slides · '+M.btb,cls:'w2'})+file({k:'tb_btb',t:'What it takes to be digital, Teams background',m:'PNG · '+M.tb_btb,dl:'tb_btb',cls:'dark'})+'</div></div>'+
+   /* RISE */
+   '<div class="b7-pn" data-pn="rise" role="tabpanel" hidden><div class="b7-gr g3">'+file({k:'rise2',t:'RISE logo, version 2',m:'PNG · '+M.rise2,r:'rsq'})+file({k:'rise3',t:'RISE logo, version 3',m:'PNG · '+M.rise3,r:'rsq'})+'<figure class="b7-f vid"><div class="b7-im r169"><img loading="lazy" src="'+T('rise_vid')+'" alt="HCC x RISE logo unveil video"><span class="pl">'+ICO('download',22)+'</span></div><figcaption><div><strong>HCC x RISE logo unveil</strong><span>MP4 · '+M.rise_mp4+'</span></div>'+real('rise_mp4','Download MP4')+'</figcaption></figure></div></div>'+
+   /* design elements */
+   '<div class="b7-pn" data-pn="design" role="tabpanel" hidden>'+
+    sub('Wave line','Line wave design element, for slides and print. Editable AI file ('+M.wv_ai+').')+'<div class="b7-gr g3">'+Array.apply(null,Array(M.wv_n||0)).map(function(_,i){return file({k:'wv'+i,t:(M['wv'+i+'_name']||'Wave').replace(/\.png$/,'').replace(/_/g,' '),m:'PNG · '+M['wv'+i]})}).join('')+'</div><div class="b7-ar">'+real('wv_ai','Download the AI file','red')+'</div>'+
+    sub('Mandala','Mandala design element, for slides and print. Editable AI file ('+M.md_ai+').')+'<div class="b7-gr g3">'+Array.apply(null,Array(M.md_n||0)).map(function(_,i){return file({k:'md'+i,t:(M['md'+i+'_name']||'Mandala').replace(/\.png$/,'').replace(/_/g,' '),m:'PNG · '+M['md'+i]})}).join('')+'</div><div class="b7-ar">'+real('md_ai','Download the AI file','red')+'</div>'+
+   '</div>'+
+   /* icons */
+   '<div class="b7-pn" data-pn="icons" role="tabpanel" hidden>'+sub('HCC icons','Colour and black-and-white icons for our community programmes.')+icons()+'</div>'+
+  '</div></section>'+
+  /* 07 ambassador */
+  '<section class="b7 b7-r" id="ba-ambassador"><div class="b7-in">'+head('07','Brand Ambassador Program','Become a brand ambassador')+
+   '<div class="b7-am"><span class="am-i">'+ICO('award',46)+'</span><p>Represent HCC on your plant, in your team and online. Ambassadors get early access to news and brand toolkits. Ambassadors meet once a month and get a toolkit each quarter.</p><button class="b7-b light" data-act="join" data-id="amb" aria-pressed="'+(!!S.joined.amb)+'">'+(S.joined.amb?'You are in':'Join the programme')+'</button></div></div></section>'+
+  /* 08 social */
+  '<section class="b7 b7-w" id="ba-social"><div class="b7-in">'+head('08','Social media guidelines','Social media guidelines for employees','How to share HCC updates on LinkedIn safely.')+
+   '<div class="b7-dd"><div class="do"><h3>'+ICO('check',22)+' Do</h3><ul>'+list(['Share news that HCC has already published','Use the official hashtags and tag the HCC page','Be respectful and add your own view','Check facts and figures before you post'])+'</ul></div><div class="dont"><h3>'+ICO('x',22)+' Do not</h3><ul>'+list(['Share confidential or unreleased information','Post photos of plants or products that are not public','Speak on behalf of HCC unless you are authorised','Reply to media or legal questions yourself'])+'</ul></div></div>'+
+   '<div class="b7-st"><h3>Share on LinkedIn, step by step</h3><ol>'+list(['Open the HCC post you want to share','Choose Repost with your thoughts','Add one or two lines in your own words','Check the do and do not list, then post'])+'</ol></div></div></section>'+
+  '</div>';
+}
+ROUTES.assets=pageAssets147;try{pageAssets=pageAssets147}catch(e){}
+/* interactions (delegated) */
+document.addEventListener('click',function(e){
+  var d=e.target.closest&&e.target.closest('[data-dl]');
+  if(d){var f=D.dl[d.getAttribute('data-dl')];if(f){var bin=atob(f.b),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u],{type:f.m}));a.download=f.n;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400)}return}
+  var t=e.target.closest&&e.target.closest('[data-b7tab]');
+  if(t){var k=t.getAttribute('data-b7tab'),root=t.closest('.b7-in');root.querySelectorAll('[data-b7tab]').forEach(function(b){b.setAttribute('aria-selected',String(b===t))});root.querySelectorAll('[data-pn]').forEach(function(p){p.hidden=p.getAttribute('data-pn')!==k});return}
+  var g=e.target.closest&&e.target.closest('[data-gd]');
+  if(g){var v=document.getElementById('b7-gdv');if(v){v.src=T(g.getAttribute('data-gd'))}g.parentElement.querySelectorAll('button').forEach(function(b){b.removeAttribute('aria-current')});g.setAttribute('aria-current','true')}
+},true);
+try{if(S.route==='assets'&&typeof renderMain==='function')renderMain()}catch(e){}
+})();
