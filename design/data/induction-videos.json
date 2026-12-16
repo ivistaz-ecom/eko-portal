@@ -1,12 +1,12 @@
 {
-  "_about": "Employee Tool Kit induction player (Home and Toolkit). Add more entries to show the chapter strip again. 'image' is a design picture name.",
+  "_about": "Employee Tool Kit induction player (Home and Toolkit). Add more entries to show the chapter strip again. 'image' is a design picture name or a path under /eko/content.",
   "items": [
     {
-      "title": "Welcome to HCC, from our CEO",
+      "title": "Welcome to HCC, from our CHRO",
       "duration": "4:12",
-      "image": "ceo",
-      "alt": "Portrait of the HCC CEO",
-      "position": "center 12%"
+      "image": "/eko/content/toolkit/ritesh-portrait.webp",
+      "alt": "Ritesh Pratap Singh, Chief Human Resources Officer",
+      "position": "center 22%"
     }
   ]
 }

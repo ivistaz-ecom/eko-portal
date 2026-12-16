@@ -548,6 +548,22 @@
   if (S.route === 'holidays' || (typeof parseHash === 'function' && parseHash().p === 'holidays')) { try { route(); } catch (e) { /* ignore */ } }
 
 
+  /* ---- Home: each section's rounded top corners show the section above it. The sections are stacked in page order
+     (later on top) and their wrappers are transparent, so no white or straight edge shows where two sections meet. ---- */
+  var stackQ = 0;
+  function stackFix() {
+    stackQ = 0;
+    var root = document.querySelector('[data-nh-root]'); if (!root) return;
+    var list = root.querySelectorAll(':scope > * > section, :scope > * > * > section, :scope > .v85-erg-w'), z = 10;
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i]; if (e.closest('.v85-erg-w') && e.closest('.v85-erg-w') !== e) continue;
+      if (getComputedStyle(e).position === 'static') continue;
+      var v = String(z++); if (e.style.zIndex !== v) e.style.zIndex = v;
+    }
+  }
+  new MutationObserver(function () { if (!stackQ) stackQ = requestAnimationFrame(stackFix); }).observe(document.body, { childList: true, subtree: true });
+  stackFix();
+
   /* ---- Dates That Matter: month arrows, from three months back to twelve months ahead ---- */
   if (typeof ACT !== 'undefined') ACT.calMo = function (el) {
     S.calOff = Math.max(-3, Math.min(12, (S.calOff || 0) + (+el.dataset.v || 0)));

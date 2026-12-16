@@ -1716,7 +1716,8 @@ function kitRes() {
 function miniMap() {
   return `<div class="in-mapbox mini"><div class="imap" role="img" aria-label="Map of India with HCC locations"><div class="imap-fill" style="-webkit-mask-image:url(${MAP_FILL});mask-image:url(${MAP_FILL})"></div><div class="imap-line" style="background-image:url(${MAP_LINE})"></div>${HCCB_LOCS.map((l, i) => `<span class="mp ${l[4]}" style="left:${l[2]}%;top:${l[3]}%;--i:${i}"><i></i></span>`).join('')}</div></div>`;
 }
-const KIT_VIDEOS = [{"t": "Welcome to HCC, from our CEO", "d": "4:12", "img": "ceo", "alt": "Portrait of the HCC CEO", "pos": "center 12%"}];
+IMG['kv0'] = "/eko/content/toolkit/ritesh-portrait.webp";
+const KIT_VIDEOS = [{"t": "Welcome to HCC, from our CHRO", "d": "4:12", "img": "kv0", "alt": "Ritesh Pratap Singh, Chief Human Resources Officer", "pos": "center 22%"}];
 const KIT_DOCS = [
   ['Employee handbook 2026', 'PDF', '2.4 MB'], ['Code of conduct', 'PDF', '1.1 MB'], ['Leave and attendance policy', 'PDF', '640 KB'],
   ['POSH policy', 'PDF', '820 KB'], ['IT and data security guidelines', 'PDF', '910 KB'], ['Induction checklist', 'XLSX', '48 KB']

@@ -11,6 +11,7 @@ Each JS override: (name, script file or "*" for all, pattern, replacement, expec
 A pattern starting with "LIT:" is matched literally. A replacement may be a function.
 """
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -92,9 +93,10 @@ QL_JS = "const QL_ALL = {\n" + ",\n".join(_ql(k, x) for k, x in _QL.items()) + "
 SHORTCUT_URLS = {k: L[x["link"]] for k, x in _QL.items() if k in ("leave", "pay") and x.get("link")}
 
 # Employee Tool Kit induction videos (data/induction-videos.json)
-KIT_VIDEOS_JS = "const KIT_VIDEOS = " + js([
-    {"t": v["title"], "d": v["duration"], "img": v["image"], "alt": v["alt"], "pos": v.get("position", "center 25%")}
-    for v in data("induction-videos")]) + ";"
+KIT_VIDEOS_JS = "".join(f"IMG['kv{i}'] = {js(v['image'])};\n" for i, v in enumerate(data("induction-videos")) if v["image"].startswith("/")) + \
+    "const KIT_VIDEOS = " + js([
+    {"t": v["title"], "d": v["duration"], "img": (f"kv{i}" if v["image"].startswith("/") else v["image"]), "alt": v["alt"], "pos": v.get("position", "center 25%")}
+    for i, v in enumerate(data("induction-videos"))]) + ";"
 TOOLKIT_PLAYER = (
     '<article class="up eko-kv" id="tk-videos"><span class="kk">${ic(\'play\', 15)} Induction videos</span>'
     '<div class="nh eko-k7"><div class="nhk7-pl">'
@@ -1408,4 +1410,120 @@ html body .nhk7 .eko-tk-files{grid-template-columns:minmax(0,1fr)!important;marg
 html body .nhk7 .eko-tk-b{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:14px 26px;border-radius:999px;background:#000;color:#fff!important;font:700 .95rem/1 var(--fd);text-decoration:none;transition:background .2s}
 html body .nhk7 .eko-tk-b:hover{background:#F50002}
 html body .nhk7 .eko-tk-b:focus-visible{outline:3px solid #F50002;outline-offset:3px}
+"""
+
+
+# =====================================================================================================
+# 16 Dec
+# =====================================================================================================
+# Employee Tool Kit card: "sunny orange" (Orange to Copper to Amber from the bottom-left), Ritesh a little further left
+CSS += """
+html body .nhk7 .eko-tw{background:radial-gradient(125% 150% at 0% 100%,#FD6310 0%,#E48040 45%,#F49900 100%)!important}
+@media (min-width:901px){html body .nhk7 .eko-tw-ph{left:-48px!important}}
+"""
+
+# Refresh corner: the label reads "Refresh corner", the heading "Your go-to fun zone" (no line under it)
+JS += [("headings: Refresh corner", "32-v79.js", "LIT:T(Q('.f-eng h2'), 'Refresh corner'); T(Q('.f-eng .fsub'), 'Your go-to fun zone');",
+        "T(Q('.f-eng h2'), 'Your go-to fun zone'); T(Q('.f-eng .eyb'), 'Refresh corner'); { const fs = Q('.f-eng .fsub'); if (fs) fs.remove(); }", 1)]
+
+# New joiners: People & Progress / New roles. New chapters.
+JS += [
+    ("joiners: People & Progress", "27-app.js", r'(<span class="nh-eyb"(?: data-nh-rev)?>)New joiners(</span>\s*<h2 class="nh-h2"(?: data-nh-split)?>)Say hello to our newest faces(</h2>\s*<p class="nh-sub"(?: data-nh-rev)?>)Every month new colleagues join our plants, zone offices and teams\. Send a welcome, or ask them about their first week\.',
+     r"\1People &amp; Progress\2New roles.<br>New chapters.\3Get to know the colleagues joining our teams and those stepping into new roles across HCC. Take a moment to say hello, and share your best wishes!", 2),
+]
+
+# Menu: About us gets an open-book icon (our story)
+JS += [("menu: About us icon", "62-eko-d-js.js", "LIT:  var MH={'#/about':'about',",
+        "  MI.about='<svg class=\"ico eko-mi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2.5 5.5c2.8-1.3 6.2-1.3 9.5.9v13.1c-3.3-2.2-6.7-2.2-9.5-.9z\"/><path d=\"M21.5 5.5c-2.8-1.3-6.2-1.3-9.5.9v13.1c3.3-2.2 6.7-2.2 9.5-.9z\"/><path d=\"M5.5 9.2c1.4-.3 2.9-.1 4.3.6M5.5 12.4c1.4-.3 2.9-.1 4.3.6M18.5 9.2c-1.4-.3-2.9-.1-4.3.6M18.5 12.4c-1.4-.3-2.9-.1-4.3.6\"/></svg>';\n  var MH={'#/about':'about',", 1)]
+
+# Brand Assets: Brand Ambassador Program and Social media guidelines move to the Toolkit page
+def _ba_move(m: "re.Match") -> str:
+    amb = m.group(2).rstrip().rstrip("+").replace("head('07',", "head(n,").replace('id="ba-ambassador"', 'id="tk-ambassador"')
+    soc = m.group(4).rstrip().rstrip("+").replace("head('08',", "head(n,").replace('id="ba-social"', 'id="tk-social"')
+    return "  '</div>';\n}\nfunction baAmb(n){return " + amb + ";}\nfunction baSocial(n){var list=function(a){return a.map(function(x){return '<li>'+x+'</li>'}).join('')};return " + soc + ";}\n"
+JS += [
+    ("brand assets: ambassador and social to the Toolkit", "62-eko-d-js.js", r"(  /\* 07 ambassador \*/\n)(.*?)(  /\* 08 social \*/\n)(.*?)  '</div>';\n\}\n", _ba_move, 1),
+    ("brand assets: nav without ambassador and social", "62-eko-d-js.js", "LIT:,['ambassador','Brand Ambassador Program'],['social','Social media guidelines']];", "];", 1),
+]
+
+# Toolkit page, redesigned in the Brand Assets style: numbered sections, a sticky section bar, brand colours.
+# Section contents come from the earlier page (so search, copy, downloads and links keep working).
+_TK_WM = _KW  # Ritesh's welcome card, same as Home
+TOOLKIT_JS = r"""
+var TK_OLD=pageToolkit;
+function pageToolkit148(){
+  setTimeout(function(){var n=S.q.s&&document.getElementById('tk-'+S.q.s);if(n)n.scrollIntoView({behavior:'auto',block:'start'})},140);
+  var d=document.createElement('div');d.innerHTML=TK_OLD();
+  var inner=function(id){var e=d.querySelector('#tk-'+id);if(!e)return '';var c=e.cloneNode(true);var h=c.querySelector('.sec-h');if(h)h.remove();return c.innerHTML};
+  var outer=function(sel){var e=d.querySelector(sel);if(!e)return '';var c=e.cloneNode(true);c.removeAttribute('id');c.classList.add('tk8-player');return c.outerHTML};
+  var kit=d.querySelector('.kit4'),docs=kit?[].slice.call(kit.children).filter(function(a){return a.classList.contains('kd')}).map(function(a){return a.outerHTML}).join(''):'';
+  var SEC=[['welcome','Welcome'],['videos','Induction video'],['docs','Documents and assets'],['acronyms','Acronyms'],['locations','Locations and addresses'],['visit','Plan a visit'],['linkedin','LinkedIn banners'],['newsletters','Newsletters'],['social','Social media'],['ambassador','Brand Ambassador']];
+  var pad=function(i){return (i<10?'0':'')+i};
+  var sec=function(cls,id,n,ey,t,sb,body){return '<section class="b7 '+cls+' tk8-s" id="tk-'+id+'"><div class="b7-in">'+head(n,ey,t,sb)+body+'</div></section>'};
+  return crumbs('Toolkit')+pageHero('team','Colleagues laughing together at a colourful tiled wall','Employee Toolkit','Your toolkit, from day one','A welcome from our leaders, your induction video and documents, and the guides you will need after: acronyms, locations, visits, banners, newsletters and social media.')+
+  '<div class="ba7 tk8">'+
+  '<nav class="b7-nav" aria-label="Toolkit sections"><div class="b7-in">'+SEC.map(function(s,i){return '<a href="#/toolkit?s='+s[0]+'" '+(S.q.s===s[0]?'aria-current="true"':'')+'><i>'+pad(i+1)+'</i>'+s[1]+'</a>'}).join('')+'</div></nav>'+
+  sec('b7-w','welcome','01','Welcome message','Welcome to HCC','A note from our Chief Human Resources Officer for everyone joining us.','<div class="tk8-wm">'+TK_WM+'</div>')+
+  sec('b7-k','videos','02','Induction video','Watch your induction again','From your induction call, any time you need it.',outer('#tk-videos'))+
+  sec('b7-w','docs','03','Documents and assets','Read and keep','The documents and templates shared with you on your induction call.','<div class="tk8-docs">'+docs+'</div>')+
+  sec('b7-g','acronyms','04','Know your acronyms','Speak the HCC language',ACRONYMS.length+' terms you will hear in your first weeks. Type to look one up.',inner('acronyms'))+
+  sec('b7-w','locations','05','Locations and addresses','Our plants and offices','Factsheets and site contacts on the map, and every address to copy.',inner('locations')+'<div id="tk-addresses" class="tk8-addr">'+inner('addresses')+'</div>')+
+  sec('b7-r','visit','06','Plan a visit','Planning a market or factory visit','Six steps, from approval to sharing what you learned.',inner('visit'))+
+  sec('b7-w','linkedin','07','LinkedIn banners','LinkedIn background brand images','1584 x 396 px banners for your profile.',inner('linkedin'))+
+  sec('b7-k','newsletters','08','Newsletters','Quality Chronicles and She Thrives','Each issue opens on Google Drive.',inner('newsletters'))+
+  baSocial('09')+baAmb('10')+
+  '</div>';
+}
+pageToolkit=pageToolkit148;ROUTES.toolkit=pageToolkit148;
+try{if(S.route==='toolkit'&&typeof renderMain==='function')renderMain()}catch(e){}
+"""
+JS += [("toolkit: redesigned page", "62-eko-d-js.js", "LIT:/* interactions (delegated) */",
+        lambda m: "var TK_WM=" + json.dumps(_TK_WM, ensure_ascii=False) + ";\n" + TOOLKIT_JS + "\n/* interactions (delegated) */", 1)]
+
+CSS += """
+html body .tk8 .tk8-s{scroll-margin-top:calc(var(--hdr-h,84px) + 56px)}
+html body .tk8 .tk8-wm{max-width:1040px;margin:clamp(40px,5vw,80px) auto 0}
+html body .tk8 .tk8-docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+html body .tk8 .tk8-docs .kd{margin:0;background:#FFF8F2;border:1px solid rgba(0,0,0,.08);border-radius:24px;padding:clamp(22px,2.4vw,32px)}
+html body .tk8 .tk8-docs .kd h3{font:700 clamp(1.3rem,1.8vw,1.6rem)/1.15 var(--fd);margin:6px 0 16px}
+html body .tk8 .tk8-player{max-width:1040px;margin:0 auto}
+html body .tk8 .tk8-player .kk{color:#fff}
+html body .tk8 .tk8-addr{margin-top:clamp(36px,4vw,56px)}
+html body .tk8 .b7-g .card{background:#fff;border-radius:24px}
+html body .tk8 .b7-r .visit6 li{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
+html body .tk8 .b7-r .visit6 li strong,html body .tk8 .b7-r .visit6 li p{color:#fff}
+html body .tk8 .b7-r .visit6 .vn{background:#fff;color:#F50002}
+html body .tk8 .b7-k .eko-nl-c,html body .tk8 .b7-k .nl-c{background:#fff;color:#000}
+@media (max-width:760px){html body .tk8 .tk8-docs{grid-template-columns:1fr}}
+"""
+
+def _dup_card_css(css: str) -> str:
+    def dup(m: "re.Match") -> str:
+        sel, body = m.group(1), m.group(2)
+        if ".eko-tw" not in sel or ".nhk7" not in sel:
+            return m.group(0)
+        sel2 = ",".join(x.replace(".nh .nhk7 ", ".tk8-wm ").replace(".nhk7 ", ".tk8-wm ") for x in sel.split(",") if ".eko-tw" in x)
+        return m.group(0) + sel2 + "{" + body + "}"
+    return re.sub(r"([^{}@]+)\{([^{}]*)\}", dup, css)
+CSS = _dup_card_css(CSS)
+CSS += """
+html body [data-nh-root]>.nhseg,html body [data-nh-root]>.nh{background:transparent!important}
+"""
+CSS += """
+html body svg.eko-mi[viewBox="0 0 24 24"],html body svg.eko-mi[viewBox="0 0 24 24"] *{fill:none!important;stroke:currentColor!important}
+"""
+CSS += """
+html body .tk8 .up,html body .tk8 .rv{opacity:1!important;transform:none!important;visibility:visible!important}
+"""
+CSS += """
+html body .tk8 section.b7.b7-w{background:#fff!important;color:#000}
+html body .tk8 section.b7.b7-k{background:#000!important;color:#fff}
+html body .tk8 section.b7.b7-g{background:#6BCE7F!important;color:#000}
+html body .tk8 section.b7.b7-r{background:linear-gradient(120deg,#F50002,#FD6310)!important;color:#fff}
+html body .tk8 section.b7{margin:0!important;border-radius:0!important;max-width:none!important;width:auto!important}
+html body .tk8 section.b7.b7-r .eko-gw{background-image:linear-gradient(270deg,#6BCE7F 0%,#6AC6CD 99.99%)!important}
+"""
+CSS += """
+html body #main .tk8 section#tk-linkedin.b7-w{background:#fff!important}
+html body #main .tk8 section#tk-linkedin .lkb{background:#FFF8F2!important;border:1px solid rgba(0,0,0,.08)!important}
 """

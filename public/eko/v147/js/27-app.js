@@ -382,9 +382,9 @@
     const tr = names.concat(names).map((x, i) => `<span ${i >= names.length ? 'aria-hidden="true"' : ''}>${x}</span>`).join('<i aria-hidden="true">✦</i>');
     return `<section class="nh-sec nh-join" id="nh-join" aria-label="New joiners"><div class="nh-in nhj-g">
       <div class="nhj-l">
-        <span class="nh-eyb" data-nh-rev>New joiners</span>
-        <h2 class="nh-h2" data-nh-split>Say hello to our newest faces</h2>
-        <p class="nh-sub" data-nh-rev>Every month new colleagues join our plants, zone offices and teams. Send a welcome, or ask them about their first week.</p>
+        <span class="nh-eyb" data-nh-rev>People &amp; Progress</span>
+        <h2 class="nh-h2" data-nh-split>New roles.<br>New chapters.</h2>
+        <p class="nh-sub" data-nh-rev>Get to know the colleagues joining our teams and those stepping into new roles across HCC. Take a moment to say hello, and share your best wishes!</p>
         <div class="nh-ctas" data-nh-rev><button class="nh-btn" data-act="toast" data-m="Your welcome note opens in Viva Engage">Say Hii ${ARW}</button></div>
       </div>
       <div class="nhj-r" data-nh-jr>
@@ -652,9 +652,9 @@
     return `<section class="nh-sec nh-join nhj6" id="nh-join" aria-label="New joiners" style="--n:${JOINERS.length}" data-nh-jdeck>
       <div class="nhj6-pin"><div class="nhj6-st"><div class="nh-in nhj-g">
         <div class="nhj-l">
-          <span class="nh-eyb">New joiners</span>
-          <h2 class="nh-h2">Say hello to our newest faces</h2>
-          <p class="nh-sub">Every month new colleagues join our plants, zone offices and teams. Send a welcome, or ask them about their first week.</p>
+          <span class="nh-eyb">People &amp; Progress</span>
+          <h2 class="nh-h2">New roles.<br>New chapters.</h2>
+          <p class="nh-sub">Get to know the colleagues joining our teams and those stepping into new roles across HCC. Take a moment to say hello, and share your best wishes!</p>
           <div class="nh-ctas"><button class="nh-btn" data-act="toast" data-m="Your welcome note opens in Viva Engage">Say Hii ${ARW}</button></div>
         </div>
         <div class="nhj6-r">
