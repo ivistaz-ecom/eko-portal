@@ -381,4 +381,7 @@ var v=e.target.closest&&e.target.closest('[data-lkv]');if(v){var r=v.closest('.l
 var bn=r.querySelector('.lkm-b');bn.classList.remove('lk1','lk2','lk3');bn.classList.add(k);var dl=r.querySelector('.lkx-dl');dl.setAttribute('data-m',nm+' banner download starts');dl.setAttribute('aria-label','Download '+nm+' banner');dl.title='Download '+nm+' banner'}},true);
 })();
 
+;(function(){var B={'campaign-assets':'/eko/content/banners/campaign-assets.webp',more:'/eko/content/banners/campaign-assets.webp'};
+Object.keys(B).forEach(function(r){var f=ROUTES[r];if(!f)return;ROUTES[r]=function(){var h=f.apply(this,arguments);var i=h.indexOf('<section class="bn');if(i<0)return h;var j=h.indexOf('</section>',i);var s=h.slice(i,j).replace(/(<figure class="bn-r[^>]*>\s*<img[^>]*?src=")[^"]*"/,'$1'+B[r]+'"').replace('<section class="bn','<section data-bn="'+r.replace('more','campaign-assets')+'" class="bn');return h.slice(0,i)+s+h.slice(j)}});})();
+
 ;(function(){try{var sg=location.pathname.replace(/^\/+|\/+$/g,'');var k=(window.EKO_ROUTE&&EKO_ROUTE[sg])||sg;if(k&&k!=='home'&&S.route==='home'&&ROUTES[k])route()}catch(e){}})();

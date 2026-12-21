@@ -11275,3 +11275,6 @@ html body .tk8 section.b7.b7-r .eko-gw{background-image:linear-gradient(270deg,#
 
 html body #main .tk8 section#tk-linkedin.b7-w{background:#fff!important}
 html body #main .tk8 section#tk-linkedin .lkb{background:#FFF8F2!important;border:1px solid rgba(0,0,0,.08)!important}
+
+.bn[data-bn="campaign-assets"] .bn-r::after{background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 55%)!important}
+.bn[data-bn="campaign-assets"] .bn-r img{object-position:right center!important}

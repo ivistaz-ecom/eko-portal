@@ -1536,6 +1536,18 @@ html body #main .tk8 section#tk-linkedin .lkb{background:#FFF8F2!important;borde
 _V156_HAS = {n for (n, f, p, r, e) in JS if n.startswith("brand assets:") or n == "toolkit: redesigned page"}
 JS = [o for o in JS if o[0] not in _V156_HAS]
 
+# 21 Dec: own banner photos for the Toolkit and Campaign assets pages.
+_BN_SWAP = r"""
+;(function(){var B={'campaign-assets':'/eko/content/banners/campaign-assets.webp',more:'/eko/content/banners/campaign-assets.webp'};
+Object.keys(B).forEach(function(r){var f=ROUTES[r];if(!f)return;ROUTES[r]=function(){var h=f.apply(this,arguments);var i=h.indexOf('<section class="bn');if(i<0)return h;var j=h.indexOf('</section>',i);var s=h.slice(i,j).replace(/(<figure class="bn-r[^>]*>\s*<img[^>]*?src=")[^"]*"/,'$1'+B[r]+'"').replace('<section class="bn','<section data-bn="'+r.replace('more','campaign-assets')+'" class="bn');return h.slice(0,i)+s+h.slice(j)}});})();
+"""
+JS += [("banners: toolkit and campaign assets", "63-eko-d-js.js", r"\}\)\(\);\s*$", lambda m: m.group(0) + _BN_SWAP, 1)]
+
 # v156 registers campaign-assets and employer-brand-journey after the first route() ran: re-route once they exist.
 JS += [("v156: late routes on direct visit", "63-eko-d-js.js", r"\}\)\(\);\s*$",
         lambda m: m.group(0) + "\n;(function(){try{var sg=location.pathname.replace(/^\\/+|\\/+$/g,'');var k=(window.EKO_ROUTE&&EKO_ROUTE[sg])||sg;if(k&&k!=='home'&&S.route==='home'&&ROUTES[k])route()}catch(e){}})();\n", 1)]
+
+CSS += """
+.bn[data-bn="campaign-assets"] .bn-r::after{background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 55%)!important}
+.bn[data-bn="campaign-assets"] .bn-r img{object-position:right center!important}
+"""
