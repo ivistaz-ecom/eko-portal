@@ -1174,7 +1174,7 @@ function tourEnd(done) {
 }
 
 /* ---------- router ---------- */
-const EKO_SLUG = {"home": "home", "about": "about-us", "who": "who-we-are", "what": "what-we-do", "ourHccb": "our-hcc", "leadership": "our-leadership", "leadOrg": "organisation-structure", "leadTeam": "leadership-team", "leadMsg": "leader-messages", "toolkit": "toolkit", "kitMsg": "welcome-message", "acronyms": "acronyms", "assets": "brand-assets", "news": "news", "local": "local-news", "calendar": "calendar", "community": "community", "life": "life-at-hcc", "say": "have-your-say", "games": "quizzes", "hr": "hr-services", "svc": "services", "locations": "presence-in-india", "search": "search", "functions": "functions", "isc": "integrated-supply-chain", "commercial": "commercial", "enabling": "enabling-functions", "holidays": "holidays", "ogwAssets": "own-grow-win-assets"}; window.EKO_SLUG = EKO_SLUG;
+const EKO_SLUG = {"home": "home", "about": "about-us", "who": "who-we-are", "what": "what-we-do", "ourHccb": "our-hcc", "leadership": "our-leadership", "leadOrg": "organisation-structure", "leadTeam": "leadership-team", "leadMsg": "leader-messages", "toolkit": "toolkit", "kitMsg": "welcome-message", "acronyms": "acronyms", "assets": "brand-assets", "news": "news", "local": "local-news", "calendar": "calendar", "community": "community", "life": "life-at-hcc", "say": "have-your-say", "games": "quizzes", "hr": "hr-services", "svc": "services", "locations": "presence-in-india", "search": "search", "functions": "functions", "isc": "integrated-supply-chain", "commercial": "commercial", "enabling": "enabling-functions", "holidays": "holidays", "ebj": "employer-brand-journey", "campaign-assets": "campaign-assets"}; window.EKO_SLUG = EKO_SLUG;
 const EKO_ROUTE = {}; Object.keys(EKO_SLUG).forEach((k) => { EKO_ROUTE[EKO_SLUG[k]] = k; }); window.EKO_ROUTE = EKO_ROUTE;
 function ekoUrl(to) {
   const s = String(to || '').replace(/^#/, '').replace(/^\/+/, ''); const i = s.indexOf('?');
@@ -2141,11 +2141,10 @@ document.addEventListener('input', (e) => { const el = e.target; if (el.dataset 
 /* ---------- header: Toolkit joins the task bar ---------- */
 NAVX.forEach((n) => { if (n.id === 'our') n.items[0].d = 'Our story, corporate video, journey and milestones'; if (n.id === 'lead') n.items[0].d = 'The full branch tree, CEO to every team'; });
 NAVX.push({ id: 'kit', t: 'Employee Toolkit', route: 'toolkit', d: 'Everything from your induction, and the guides you need after.', items: [
-  { t: 'Induction videos', go: '/toolkit?s=videos', icon: 'play', d: 'Watch the induction call again' },
   { t: 'Induction documents and assets', go: '/toolkit?s=docs', icon: 'doc', d: 'Handbook, policies, templates and checklists' },
   { t: 'Welcome message', go: '/toolkit?s=welcome', icon: 'mega', d: 'A welcome from our CEO and CHRO' },
   { t: 'Know your acronyms', go: '/toolkit?s=acronyms', icon: 'book', d: 'HCC, ISC, ERG and more' },
-  { t: 'Plan a market or factory visit', go: '/toolkit?s=visit', icon: 'pin', d: 'Six steps, plus every address' }] });
+  { t: 'Plan a market or factory visit', go: '/toolkit?s=visit', icon: 'pin', d: 'Six steps from approval to takeaway' }] });
 function sideGroups() {
   const g = []; const icn = { our: 'building', lead: 'users', func: 'grid', brand: 'image', kit: 'briefcase' };
   NAVX.filter((n) => n.items).forEach((n) => g.push({ id: 'n' + n.id, lbl: n.t, icon: icn[n.id] || 'grid', col: 'b-soft', mob: true, items: n.items.map((x) => ({ t: x.t, icon: x.icon, go: x.go })) }));

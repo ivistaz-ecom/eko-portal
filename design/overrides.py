@@ -1162,11 +1162,11 @@ html body .f-india .in94-net{display:none!important}
 """
 
 # Menu icons (v146 eko-d-js) find their item by its link; the portal shows clean links (/about-us), so look up both
-JS += [("menu icons: clean links", "62-eko-d-js.js", "LIT:var k=MH[a.getAttribute('href')];if(!k)continue;",
+JS += [("menu icons: clean links", "63-eko-d-js.js", "LIT:var k=MH[a.getAttribute('href')];if(!k)continue;",
         "var hr=a.getAttribute('href')||'',sl=hr.replace(/^[#\\/]+/,'').split('?')[0];var k=MH[hr]||MH['#/'+((window.EKO_ROUTE&&EKO_ROUTE[sl])||sl)];if(!k)continue;", 1)]
 
 # New joiners keeps its warm gold background (v146 turns pale sections white)
-JS += [("joiners: keep warm gold", "62-eko-d-js.js", "LIT:if(e.dataset.lbg)continue;", "if(e.dataset.lbg||e.classList.contains('nhj6')||e.classList.contains('nhk7'))continue;", 1)]
+JS += [("joiners: keep warm gold", "63-eko-d-js.js", "LIT:if(e.dataset.lbg)continue;", "if(e.dataset.lbg||e.classList.contains('nhj6')||e.classList.contains('nhk7'))continue;", 1)]
 
 # 14 Dec (2): New joiners tighter at top and bottom; On the Conveyor more room below
 CSS += """
@@ -1205,19 +1205,19 @@ _BA_REAL = (
 )
 
 JS += [
-    ("brand assets: data without embedded files", "61-eko-ba.js", r"window\.EKO_BA=(\{.*\});?\s*\Z", _ba_data, 1),
-    ("brand assets: thumbnails are files", "62-eko-d-js.js", "LIT:var T=function(k){return D.th[k]?'data:image/webp;base64,'+D.th[k]:''};",
+    ("brand assets: data without embedded files", "62-eko-ba.js", r"window\.EKO_BA=(\{.*\});?\s*\Z", _ba_data, 1),
+    ("brand assets: thumbnails are files", "63-eko-d-js.js", "LIT:var T=function(k){return D.th[k]?'data:image/webp;base64,'+D.th[k]:''};",
      "var T=function(k){return D.th[k]?'/eko/content/brand/th/'+k+'.webp':''};", 1),
-    ("brand assets: buttons are links", "62-eko-d-js.js",
+    ("brand assets: buttons are links", "63-eko-d-js.js",
      r"function real\(key,label,cls\)\{return '<button class=\"b7-b '\+\(cls\|\|''\)\+'\" data-dl=\"'\+key\+'\">'\+ICO\('download',16\)\+' '\+\(label\|\|'Download'\)\+'</button>'\}",
      lambda m: _BA_REAL, 1),
-    ("brand assets: every card has its file", "62-eko-d-js.js", "LIT:(o.dl?real(o.dl,'Download'):soon(o.t,'Download'))", "real(o.dl||o.k,'Download')", 1),
-    ("brand assets: guidelines file", "62-eko-d-js.js", "LIT:soon('Brand guidelines',", "real('gd',", 1),
-    ("brand assets: journey file", "62-eko-d-js.js", "LIT:soon('Employer Brand Transformation Journey',", "real('eb',", 1),
-    ("brand assets: RISE video file", "62-eko-d-js.js", "LIT:soon('HCC x RISE logo unveil video','Download')", "real('rise_mp4','Download MP4')", 1),
-    ("brand assets: wave AI file", "62-eko-d-js.js", "LIT:soon('Wave line design element',", "real('wv_ai',", 1),
-    ("brand assets: mandala AI file", "62-eko-d-js.js", "LIT:soon('Mandala design element',", "real('md_ai',", 1),
-    ("brand assets: one font file per weight", "62-eko-d-js.js", "LIT:<span>'+w[0]+'</span>Every colleague owns the brand</p>",
+    ("brand assets: every card has its file", "63-eko-d-js.js", "LIT:(o.dl?real(o.dl,'Download'):soon(o.t,'Download'))", "real(o.dl||o.k,'Download')", 1),
+    ("brand assets: guidelines file", "63-eko-d-js.js", "LIT:soon('Brand guidelines',", "real('gd',", 1),
+    ("brand assets: journey file", "63-eko-d-js.js", "LIT:soon('Employer Brand Transformation Journey',", "real('eb',", 1),
+    ("brand assets: RISE video file", "63-eko-d-js.js", "LIT:soon('HCC x RISE logo unveil video','Download')", "real('rise_mp4','Download MP4')", 1),
+    ("brand assets: wave AI file", "63-eko-d-js.js", "LIT:soon('Wave line design element',", "real('wv_ai',", 1),
+    ("brand assets: mandala AI file", "63-eko-d-js.js", "LIT:soon('Mandala design element',", "real('md_ai',", 1),
+    ("brand assets: one font file per weight", "63-eko-d-js.js", "LIT:<span>'+w[0]+'</span>Every colleague owns the brand</p>",
      "<span>'+w[0]+'</span>Every colleague owns the brand'+real('font_'+f[0]+'_'+w[0],'TTF',' mini fr-dl')+'</p>", 1),
 ]
 
@@ -1371,16 +1371,16 @@ html body .ddm .ddm-i strong{margin:0!important;line-height:1.2}
 # Brand Assets: shorter backgrounds note; no signature builder (the approved image and Word format stay);
 # Own Grow Win shows its logo, signature and badges, with "Explore more" to a page of everything
 JS += [
-    ("brand assets: backgrounds note", "62-eko-d-js.js", "LIT:'Meeting backgrounds for Teams and Zoom, 16:9.'", "'Meeting backgrounds'", 1),
-    ("brand assets: no signature builder", "62-eko-d-js.js", r"'<div class=\"b7-sg\"><div class=\"sg-f\">'.*?(?='<div class=\"b7-gr g2 sg-fl\">')", "", 1),
-    ("brand assets: signature note", "62-eko-d-js.js", "LIT:'Fill in your details, copy the signature, or start from the approved image and Word format.'",
+    ("brand assets: backgrounds note", "63-eko-d-js.js", "LIT:'Meeting backgrounds for Teams and Zoom, 16:9.'", "'Meeting backgrounds'", 1),
+    ("brand assets: no signature builder", "63-eko-d-js.js", r"'<div class=\"b7-sg\"><div class=\"sg-f\">'.*?(?='<div class=\"b7-gr g2 sg-fl\">')", "", 1),
+    ("brand assets: signature note", "63-eko-d-js.js", "LIT:'Fill in your details, copy the signature, or start from the approved image and Word format.'",
      "'Start from the approved image and Word format.'", 1),
-    ("brand assets: hero text", "62-eko-d-js.js", "LIT:templates, an email signature generator, virtual backgrounds", "templates, email signature, virtual backgrounds", 1),
-    ("brand assets: Own Grow Win explore more", "62-eko-d-js.js", "LIT:    sub('Flags',",
+    ("brand assets: hero text", "63-eko-d-js.js", "LIT:templates, an email signature generator, virtual backgrounds", "templates, email signature, virtual backgrounds", 1),
+    ("brand assets: Own Grow Win explore more", "63-eko-d-js.js", "LIT:    sub('Flags',",
      "    '<div class=\"b7-ogw-more\"><a class=\"b7-b red\" href=\"#/ogwAssets\">Explore more '+ICO('arrow',16)+'</a></div><div class=\"b7-ogw-rest\">'+\n    sub('Flags',", 1),
-    ("brand assets: Own Grow Win rest closes", "62-eko-d-js.js", "LIT:M.ogw_vv,cls:'w2'})+'</div>'+\n   '</div>'+",
+    ("brand assets: Own Grow Win rest closes", "63-eko-d-js.js", "LIT:M.ogw_vv,cls:'w2'})+'</div>'+\n   '</div>'+",
      "M.ogw_vv,cls:'w2'})+'</div>'+'</div>'+\n   '</div>'+", 1),
-    ("brand assets: Own Grow Win page", "62-eko-d-js.js", "LIT:ROUTES.assets=pageAssets147;", r"""ROUTES.assets=pageAssets147;
+    ("brand assets: Own Grow Win page", "63-eko-d-js.js", "LIT:ROUTES.assets=pageAssets147;", r"""ROUTES.assets=pageAssets147;
 ROUTES.ogwAssets=function(){var d=document.createElement('div');d.innerHTML=pageAssets147();var pn=d.querySelector('[data-pn="ogw"]');if(!pn)return pageAssets147();var mo=pn.querySelector('.b7-ogw-more');if(mo)mo.remove();pn.hidden=false;pn.classList.add('b7-ogw-all');
   return crumbs('Brand Assets','Own Grow Win')+pageHero('gptw','Colleagues celebrating together','Brand Assets','Own Grow Win','Everything for the Own Grow Win campaign: logo, email signature, badges, flags, standees, wall prints, posters, danglers, stickers and slides.')+
   '<div class="ba7 ba7-ogw"><section class="b7 b7-w" id="ba-ogw"><div class="b7-in">'+head('06','Campaigns and more','Own Grow Win campaign assets')+pn.outerHTML+
@@ -1433,7 +1433,7 @@ JS += [
 ]
 
 # Menu: About us gets an open-book icon (our story)
-JS += [("menu: About us icon", "62-eko-d-js.js", "LIT:  var MH={'#/about':'about',",
+JS += [("menu: About us icon", "63-eko-d-js.js", "LIT:  var MH={'#/about':'about',",
         "  MI.about='<svg class=\"ico eko-mi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2.5 5.5c2.8-1.3 6.2-1.3 9.5.9v13.1c-3.3-2.2-6.7-2.2-9.5-.9z\"/><path d=\"M21.5 5.5c-2.8-1.3-6.2-1.3-9.5.9v13.1c3.3-2.2 6.7-2.2 9.5-.9z\"/><path d=\"M5.5 9.2c1.4-.3 2.9-.1 4.3.6M5.5 12.4c1.4-.3 2.9-.1 4.3.6M18.5 9.2c-1.4-.3-2.9-.1-4.3.6M18.5 12.4c-1.4-.3-2.9-.1-4.3.6\"/></svg>';\n  var MH={'#/about':'about',", 1)]
 
 # Brand Assets: Brand Ambassador Program and Social media guidelines move to the Toolkit page
@@ -1442,8 +1442,8 @@ def _ba_move(m: "re.Match") -> str:
     soc = m.group(4).rstrip().rstrip("+").replace("head('08',", "head(n,").replace('id="ba-social"', 'id="tk-social"')
     return "  '</div>';\n}\nfunction baAmb(n){return " + amb + ";}\nfunction baSocial(n){var list=function(a){return a.map(function(x){return '<li>'+x+'</li>'}).join('')};return " + soc + ";}\n"
 JS += [
-    ("brand assets: ambassador and social to the Toolkit", "62-eko-d-js.js", r"(  /\* 07 ambassador \*/\n)(.*?)(  /\* 08 social \*/\n)(.*?)  '</div>';\n\}\n", _ba_move, 1),
-    ("brand assets: nav without ambassador and social", "62-eko-d-js.js", "LIT:,['ambassador','Brand Ambassador Program'],['social','Social media guidelines']];", "];", 1),
+    ("brand assets: ambassador and social to the Toolkit", "63-eko-d-js.js", r"(  /\* 07 ambassador \*/\n)(.*?)(  /\* 08 social \*/\n)(.*?)  '</div>';\n\}\n", _ba_move, 1),
+    ("brand assets: nav without ambassador and social", "63-eko-d-js.js", "LIT:,['ambassador','Brand Ambassador Program'],['social','Social media guidelines']];", "];", 1),
 ]
 
 # Toolkit page, redesigned in the Brand Assets style: numbered sections, a sticky section bar, brand colours.
@@ -1477,7 +1477,7 @@ function pageToolkit148(){
 pageToolkit=pageToolkit148;ROUTES.toolkit=pageToolkit148;
 try{if(S.route==='toolkit'&&typeof renderMain==='function')renderMain()}catch(e){}
 """
-JS += [("toolkit: redesigned page", "62-eko-d-js.js", "LIT:/* interactions (delegated) */",
+JS += [("toolkit: redesigned page", "63-eko-d-js.js", "LIT:/* interactions (delegated) */",
         lambda m: "var TK_WM=" + json.dumps(_TK_WM, ensure_ascii=False) + ";\n" + TOOLKIT_JS + "\n/* interactions (delegated) */", 1)]
 
 CSS += """
@@ -1527,3 +1527,15 @@ CSS += """
 html body #main .tk8 section#tk-linkedin.b7-w{background:#fff!important}
 html body #main .tk8 section#tk-linkedin .lkb{background:#FFF8F2!important;border:1px solid rgba(0,0,0,.08)!important}
 """
+
+
+# =====================================================================================================
+# Design v156 (21 Dec): Brand Assets, campaign assets (and Employer Brand Journey) and Toolkit pages come
+# from v156 as they are, so the earlier overrides for those pages are not applied.
+# =====================================================================================================
+_V156_HAS = {n for (n, f, p, r, e) in JS if n.startswith("brand assets:") or n == "toolkit: redesigned page"}
+JS = [o for o in JS if o[0] not in _V156_HAS]
+
+# v156 registers campaign-assets and employer-brand-journey after the first route() ran: re-route once they exist.
+JS += [("v156: late routes on direct visit", "63-eko-d-js.js", r"\}\)\(\);\s*$",
+        lambda m: m.group(0) + "\n;(function(){try{var sg=location.pathname.replace(/^\\/+|\\/+$/g,'');var k=(window.EKO_ROUTE&&EKO_ROUTE[sg])||sg;if(k&&k!=='home'&&S.route==='home'&&ROUTES[k])route()}catch(e){}})();\n", 1)]
