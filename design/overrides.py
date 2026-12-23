@@ -1254,7 +1254,7 @@ JS += [("calendar: month navigation", "25-app.js", r"function v4Cal\(\) \{.*?\n\
   const title = MON[m] + ' ' + y;
   const nav = `<button class="eko-calnav" data-act="calMo" data-v="-1" aria-label="Previous month"${off <= -3 ? ' disabled' : ''}>${ic('left', 18)}</button><button class="eko-calnav" data-act="calMo" data-v="1" aria-label="Next month"${off >= 12 ? ' disabled' : ''}>${ic('right', 18)}</button>`;
   return `<section class="fold f-cal rv" id="cal" aria-label="${t('cal')}"><div class="fw">
-    ${fhead('Your Calendar · Upcoming holidays and events', 'Your <span style="color:var(--yellow)">Calendar.</span>', { light: 1, sub: 'Holidays shown for Bangalore Support Center, your office.', right: '' })}
+    ${fhead('', 'Upcoming holidays and events', { light: 1, sub: 'Dates That Matter', right: '' })}
     <div class="cal4">
       <div class="wk4 up"><div class="eko-calmo"><p class="mo" aria-live="polite">${title}</p>${nav}</div>
         <div class="mg4" role="group" aria-label="${title}, pick a day">${DOW.map((d) => `<span class="hd">${d}</span>`).join('')}${(() => { const lead = dowOf(new Date(y, m, 1)); const dim = new Date(y, m + 1, 0).getDate(); let h = ''; for (let i = 0; i < lead; i++) h += '<span></span>'; for (let d = 1; d <= dim; d++) { const dt = new Date(y, m, d); const s = iso(dt); const e = eventsOn(s); h += `<button class="dd ${s === iso(TODAY) ? 'today' : ''} ${dt < TODAY ? 'past' : ''} ${e.length ? 'has' : ''}" data-act="day" data-d="${s}" data-fk="day${s}" aria-pressed="${s === S.day}" aria-label="${d} ${MON[m]}${e.length ? ', ' + e.length + (e.length > 1 ? ' events' : ' event') : ''}"><b>${d}</b><span class="dts">${e.slice(0, 3).map((x) => `<i style="background:${EV_KIND[x.k][2]}"></i>`).join('')}</span></button>`; } return h; })()}</div>
@@ -1651,5 +1651,19 @@ JS += [("top five: remove eyebrow span", "27-app.js",
 CSS += """
 html body #main #nh-news .nhn-dl .nh-eyb{display:none!important}
 html body #main #nh-news .nhn-dh{margin-top:0!important}
+"""
+
+# 23 Dec: drop the Upcoming holidays and events eyebrow above Dates That Matter
+JS += [("calendar: omit empty eyebrow", "25-app.js",
+        'LIT:<div class="fh-t"><span class="eyb${o.light ? \' l\' : \'\'} up">${k}</span><h2 class="up"',
+        '<div class="fh-t">${k ? `<span class="eyb${o.light ? \' l\' : \'\'} up">${k}</span>` : \'\'}<h2 class="up"', 1),
+       ("calendar: remove leftover eyebrow", "32-v79.js",
+        "LIT:    const cal = Q('.f-cal h2'); T(cal, 'Dates That Matter'); const ce = Q('.f-cal .eyb'); if (ce && /Your Calendar ·\\s*/.test(ce.textContent)) ce.textContent = ce.textContent.replace(/Your Calendar ·\\s*/, '');",
+        "    const cal = Q('.f-cal h2'); T(cal, 'Upcoming holidays and events'); { const ce = Q('.f-cal .eyb'); if (ce) ce.remove(); } { const cp = Q('.f-cal .fh .fsub'); if (cp) T(cp, 'Dates That Matter'); else if (cal) sub(cal, 'fsub', 'Dates That Matter'); }", 1)]
+CSS += """
+html body .f-cal .fh .eyb{display:none!important}
+html body .f-cal .fh h2{margin-top:0!important;max-width:22ch!important}
+html body .f-cal .fh{margin-bottom:16px!important}
+html body #main .f-cal .fh-t{margin-bottom:0!important}
 """
 

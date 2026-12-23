@@ -25,7 +25,7 @@
     const news = Q('.nh-news h2.nhn-dh'); if (news && news.textContent !== 'News that moved HCC') { news.textContent = 'News that moved HCC'; } sub(news, 'v79-sub', 'Catch up on the latest stories and updates here.');
     { const ey = Q('.nh-news .nhn-dl .nh-eyb'); if (ey) ey.remove(); }
     { const ey = Q('.hl52 .nh-eyb'); if (ey) ey.classList.add('v79-hide'); const gh = Q('.hl52 h2.hl52-t'); T(gh, 'At a glimpse'); sub(gh, 'v79-sub', 'What’s happening?'); }
-    const cal = Q('.f-cal h2'); T(cal, 'Dates That Matter'); const ce = Q('.f-cal .eyb'); if (ce && /Your Calendar ·\s*/.test(ce.textContent)) ce.textContent = ce.textContent.replace(/Your Calendar ·\s*/, '');
+    const cal = Q('.f-cal h2'); T(cal, 'Upcoming holidays and events'); { const ce = Q('.f-cal .eyb'); if (ce) ce.remove(); } { const cp = Q('.f-cal .fh .fsub'); if (cp) T(cp, 'Dates That Matter'); else if (cal) sub(cal, 'fsub', 'Dates That Matter'); }
     T(Q('.f-lead .eyb'), 'The Leader’s Lens');
     const life = Q('.nh-life'); if (life) {
       const ey = Q('.nh-eyb', life); if (ey) ey.classList.add('v79-hide'); const lh = Q('h2.nh-h2', life); T(lh, 'Looking for someone?'); sub(lh, 'v79-sub', 'Search by name, department or designation.');

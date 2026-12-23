@@ -594,7 +594,7 @@ function pageSearch() {
 const V4_ROT = ['news', 'people', 'brands', 'moments'];
 function fhead(k, title, o) {
   o = o || {};
-  return `<div class="fh${o.light ? ' l' : ''}"><div class="fh-t"><span class="eyb${o.light ? ' l' : ''} up">${k}</span><h2 class="up" style="--d:1">${title}</h2>${o.sub ? `<p class="fsub up" style="--d:2">${o.sub}</p>` : ''}</div>${o.right ? `<div class="fh-r up" style="--d:2">${o.right}</div>` : ''}</div>`;
+  return `<div class="fh${o.light ? ' l' : ''}"><div class="fh-t">${k ? `<span class="eyb${o.light ? ' l' : ''} up">${k}</span>` : ''}<h2 class="up" style="--d:1">${title}</h2>${o.sub ? `<p class="fsub up" style="--d:2">${o.sub}</p>` : ''}</div>${o.right ? `<div class="fh-r up" style="--d:2">${o.right}</div>` : ''}</div>`;
 }
 const slNav = (id) => `<div class="sl-nav"><button data-sl="${id}" data-dir="-1" aria-label="Previous">${ic('left', 20)}</button><button data-sl="${id}" data-dir="1" aria-label="Next">${ic('right', 20)}</button></div>`;
 const avs = () => `<span class="av-st" aria-hidden="true"><span class="avatar b-yellow" style="color:#111111">AB</span><span class="avatar b-green" style="color:#111111">CD</span><span class="avatar b-blue">EF</span></span>`;
@@ -727,7 +727,7 @@ function v4Cal() {
   const title = MON[m] + ' ' + y;
   const nav = `<button class="eko-calnav" data-act="calMo" data-v="-1" aria-label="Previous month"${off <= -3 ? ' disabled' : ''}>${ic('left', 18)}</button><button class="eko-calnav" data-act="calMo" data-v="1" aria-label="Next month"${off >= 12 ? ' disabled' : ''}>${ic('right', 18)}</button>`;
   return `<section class="fold f-cal rv" id="cal" aria-label="${t('cal')}"><div class="fw">
-    ${fhead('Your Calendar · Upcoming holidays and events', 'Your <span style="color:var(--yellow)">Calendar.</span>', { light: 1, sub: 'Holidays shown for Bangalore Support Center, your office.', right: '' })}
+    ${fhead('', 'Upcoming holidays and events', { light: 1, sub: 'Dates That Matter', right: '' })}
     <div class="cal4">
       <div class="wk4 up"><div class="eko-calmo"><p class="mo" aria-live="polite">${title}</p>${nav}</div>
         <div class="mg4" role="group" aria-label="${title}, pick a day">${DOW.map((d) => `<span class="hd">${d}</span>`).join('')}${(() => { const lead = dowOf(new Date(y, m, 1)); const dim = new Date(y, m + 1, 0).getDate(); let h = ''; for (let i = 0; i < lead; i++) h += '<span></span>'; for (let d = 1; d <= dim; d++) { const dt = new Date(y, m, d); const s = iso(dt); const e = eventsOn(s); h += `<button class="dd ${s === iso(TODAY) ? 'today' : ''} ${dt < TODAY ? 'past' : ''} ${e.length ? 'has' : ''}" data-act="day" data-d="${s}" data-fk="day${s}" aria-pressed="${s === S.day}" aria-label="${d} ${MON[m]}${e.length ? ', ' + e.length + (e.length > 1 ? ' events' : ' event') : ''}"><b>${d}</b><span class="dts">${e.slice(0, 3).map((x) => `<i style="background:${EV_KIND[x.k][2]}"></i>`).join('')}</span></button>`; } return h; })()}</div>

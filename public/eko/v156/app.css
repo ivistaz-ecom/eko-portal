@@ -11281,6 +11281,11 @@ html body #main .tk8 section#tk-linkedin .lkb{background:#FFF8F2!important;borde
 
 html body #main #nh-news .nhn-dl .nh-eyb{display:none!important}
 html body #main #nh-news .nhn-dh{margin-top:0!important}
+
+html body .f-cal .fh .eyb{display:none!important}
+html body .f-cal .fh h2{margin-top:0!important;max-width:22ch!important}
+html body .f-cal .fh{margin-bottom:16px!important}
+html body #main .f-cal .fh-t{margin-bottom:0!important}
 html body #main #nh-news .nhn-dl .v79-sub{font-size:18.72px!important;line-height:1.6!important;margin-top:18px!important;color:#16120F!important}
 html body #main #nh-news h2 .eko-gw{background-image:linear-gradient(274deg,#FD6310 0%,#F50002 100%)!important}
 
