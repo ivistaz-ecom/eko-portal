@@ -11392,7 +11392,7 @@ html body .onb2-main .onb-act{margin-top:6px!important}
 @media (max-width:760px){html body .modal.onb2 .onb2-g{grid-template-columns:1fr;min-height:0}html body .onb2-hero{min-height:230px}html body .onb2-cap{width:64px}html body .modal.onb.onb2{max-height:calc(100dvh - 24px);overflow:auto!important}}
 @media (prefers-reduced-motion:reduce){html body .onb2-fz i,html body .onb2-cap{animation:none}}
 
-html body #main .f-cal .fh-t>p.fsub{font-size:20px!important;font-weight:500!important;line-height:1.6!important;padding-bottom:28px!important}
+html body #main .f-cal .fh-t>p.fsub{font-size:var(--t-lead)!important;font-weight:400!important;line-height:1.6!important;padding-bottom:28px!important}
 html body .f-cal .up4 .up4-nl{cursor:default}
 html body .f-cal .up4 .ua{display:none!important}
 

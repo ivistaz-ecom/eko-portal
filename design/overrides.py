@@ -1786,9 +1786,9 @@ html body .onb2-main .onb-act{margin-top:6px!important}
 @media (prefers-reduced-motion:reduce){html body .onb2-fz i,html body .onb2-cap{animation:none}}
 """
 
-# Dates That Matter: the line under the heading is 20px / 500 with 28px below; event rows are no longer links
+# Dates That Matter: the line under the heading matches other section p tags; 28px below; event rows are no longer links
 CSS += """
-html body #main .f-cal .fh-t>p.fsub{font-size:20px!important;font-weight:500!important;line-height:1.6!important;padding-bottom:28px!important}
+html body #main .f-cal .fh-t>p.fsub{font-size:var(--t-lead)!important;font-weight:400!important;line-height:1.6!important;padding-bottom:28px!important}
 html body .f-cal .up4 .up4-nl{cursor:default}
 html body .f-cal .up4 .ua{display:none!important}
 """
