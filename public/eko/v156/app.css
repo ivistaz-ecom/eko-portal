@@ -11279,12 +11279,17 @@ html body #main .tk8 section#tk-linkedin .lkb{background:#FFF8F2!important;borde
 .bn[data-bn="campaign-assets"] .bn-r::after{background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 55%)!important}
 .bn[data-bn="campaign-assets"] .bn-r img{object-position:right center!important}
 
-html body #main #nh-news .nhn-dl .nh-eyb{color:#16120F}
-html body #main #nh-news .nhn-dh{margin-top:16px!important}
+html body #main #nh-news .nhn-dl .nh-eyb{display:none!important}
+html body #main #nh-news .nhn-dh{margin-top:0!important}
 html body #main #nh-news .nhn-dl .v79-sub{font-size:18.72px!important;line-height:1.6!important;margin-top:18px!important;color:#16120F!important}
 html body #main #nh-news h2 .eko-gw{background-image:linear-gradient(274deg,#FD6310 0%,#F50002 100%)!important}
 
 html body #main .ba7 .mcx-bd{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;overflow:visible!important;padding:0!important;margin:0!important}
 @media (max-width:1100px){html body #main .ba7 .mcx-bd{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html body #main .ba7 .mcx-bd>.bd-c{width:auto!important;min-width:0!important;flex:none!important}
+
+html body .arrtab{display:none!important}
+
+html body .hl52 .nh-eyb.v79-hide{display:none!important}
+html body #main .hl52 .v79-sub{font-size:18.72px!important;line-height:1.6!important;margin-top:18px!important;color:#16120F!important}
 

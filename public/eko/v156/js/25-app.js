@@ -996,7 +996,7 @@ function renderRail() {
     ${SIDE.filter((g) => g.mob).map(sgHtml).join('')}
     <div class="side-k side-k2 mob">${t('deptK')}</div>
     ${SIDE.filter((g) => !g.mob).map(sgHtml).join('')}
-    <div class="side-tools" role="group" aria-label="Page tools"><button data-act="arrOpen">Arrange this page</button><button data-act="sdOpen">Show or hide sections</button><button data-act="fbtab">Give feedback</button></div>`;
+    <div class="side-tools" role="group" aria-label="Page tools"><button data-act="sdOpen">Show or hide sections</button><button data-act="fbtab">Give feedback</button></div>`;
   const fc = $('#rail .fzcard');
   if (fc) for (let i = 0; i < 7; i++) { const b = document.createElement('i'); b.className = 'bub'; const sz = 4 + Math.random() * 9, dur = 5 + Math.random() * 6; b.style.cssText = `left:${Math.random() * 95}%;width:${sz}px;height:${sz}px;--dx:${Math.random() * 20 - 10}px;animation-duration:${dur}s;animation-delay:${-Math.random() * dur}s`; fc.appendChild(b); }
 }
@@ -3225,7 +3225,7 @@ function modalHtml() {
 const ARR_NAMES = { news: 'Top highlights and Recent news', cal: 'Your Calendar', lead: 'Leader in Focus', life: 'Find your people', conv: 'Shoutouts & Milestones', say: 'Quizzes & polls', kit: 'Employee Tool Kit', comm: 'Employee resource groups', brands: 'Our brands in the market', india: 'Presence in India' };
 const ARR_FOLD = { news: 'f-news', cal: 'f-cal', lead: 'f-lead', life: 'f-life', conv: 'f-conv', say: 'f-say', kit: 'f-kit', comm: 'f-comm', brands: 'f-brands', india: 'f-india' };
 function arrTabHtml() { return `<button class="arrtab" id="arrtab" data-act="arrOpen" aria-haspopup="dialog" aria-label="Arrange the page and export it as a PNG" title="Arrange page and export"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></button>`; }
-function fabHtml() { return fabHtmlBase() + sdTabHtml() + arrTabHtml(); }
+function fabHtml() { return fabHtmlBase() + sdTabHtml(); }
 function arrRows() {
   const o = homeOrder();
   return o.map((k, i) => `<li class="arr-r ${secOn(k) || (k === 'say' && secOn('games')) ? '' : 'off'}" data-k="${k}"><button class="arr-h" aria-label="Drag ${ARR_NAMES[k]} to a new place" title="Drag to move"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg></button><span class="arr-n">${i + 1}</span><span class="arr-t">${ARR_NAMES[k]}${secOn(k) ? '' : '<small>Hidden in Settings</small>'}</span><span class="arr-b"><button data-act="arrMove" data-k="${k}" data-d="-1" aria-label="Move ${ARR_NAMES[k]} up" ${i === 0 ? 'disabled' : ''}>${ic('up', 16)}</button><button data-act="arrMove" data-k="${k}" data-d="1" aria-label="Move ${ARR_NAMES[k]} down" ${i === o.length - 1 ? 'disabled' : ''}>${ic('down', 16)}</button></span></li>`).join('');

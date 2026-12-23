@@ -23,7 +23,8 @@
     T(Q('.hs47 .hs47-ask'), 'How can we help you today?');
     /* section heads */
     const news = Q('.nh-news h2.nhn-dh'); if (news && news.textContent !== 'News that moved HCC') { news.textContent = 'News that moved HCC'; } sub(news, 'v79-sub', 'Catch up on the latest stories and updates here.');
-    T(Q('.hl52 .nh-eyb'), 'At a glimpse'); T(Q('.hl52 h2.hl52-t'), 'What’s happening?');
+    { const ey = Q('.nh-news .nhn-dl .nh-eyb'); if (ey) ey.remove(); }
+    { const ey = Q('.hl52 .nh-eyb'); if (ey) ey.classList.add('v79-hide'); const gh = Q('.hl52 h2.hl52-t'); T(gh, 'At a glimpse'); sub(gh, 'v79-sub', 'What’s happening?'); }
     const cal = Q('.f-cal h2'); T(cal, 'Dates That Matter'); const ce = Q('.f-cal .eyb'); if (ce && /Your Calendar ·\s*/.test(ce.textContent)) ce.textContent = ce.textContent.replace(/Your Calendar ·\s*/, '');
     T(Q('.f-lead .eyb'), 'The Leader’s Lens');
     const life = Q('.nh-life'); if (life) {

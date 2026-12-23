@@ -1620,3 +1620,36 @@ html body #main .ba7 .mcx-bd{display:grid!important;grid-template-columns:repeat
 html body #main .ba7 .mcx-bd>.bd-c{width:auto!important;min-width:0!important;flex:none!important}
 
 """
+
+# 23 Dec: remove the Arrange page tab (red layout button on the right edge)
+JS += [("remove arrange page tab", "25-app.js",
+        "LIT:function fabHtml() { return fabHtmlBase() + sdTabHtml() + arrTabHtml(); }",
+        "function fabHtml() { return fabHtmlBase() + sdTabHtml(); }", 1),
+       ("remove arrange from mobile side tools", "25-app.js",
+        'LIT:<button data-act="arrOpen">Arrange this page</button>',
+        "", 1)]
+CSS += """
+html body .arrtab{display:none!important}
+"""
+
+# 23 Dec: At a glimpse is the heading; What's happening? is the line under it
+JS += [("glimpse: heading and subtitle", "32-v79.js",
+        "LIT:T(Q('.hl52 .nh-eyb'), 'At a glimpse'); T(Q('.hl52 h2.hl52-t'), 'What’s happening?');",
+        "{ const ey = Q('.hl52 .nh-eyb'); if (ey) ey.classList.add('v79-hide'); const gh = Q('.hl52 h2.hl52-t'); T(gh, 'At a glimpse'); sub(gh, 'v79-sub', 'What’s happening?'); }", 1)]
+CSS += """
+html body .hl52 .nh-eyb.v79-hide{display:none!important}
+html body #main .hl52 .v79-sub{font-size:18.72px!important;line-height:1.6!important;margin-top:18px!important;color:#16120F!important}
+"""
+
+# 23 Dec: drop the Top five eyebrow above News that moved HCC
+JS += [("top five: remove eyebrow span", "27-app.js",
+        'LIT:<div class="nhn-dl"><span class="nh-eyb">${k}</span><h2 class="nhn-dh">',
+        '<div class="nhn-dl"><h2 class="nhn-dh">', 1),
+       ("top five: remove leftover eyebrow", "32-v79.js",
+        "LIT:    const news = Q('.nh-news h2.nhn-dh'); if (news && news.textContent !== 'News that moved HCC') { news.textContent = 'News that moved HCC'; } sub(news, 'v79-sub', 'Catch up on the latest stories and updates here.');",
+        "    const news = Q('.nh-news h2.nhn-dh'); if (news && news.textContent !== 'News that moved HCC') { news.textContent = 'News that moved HCC'; } sub(news, 'v79-sub', 'Catch up on the latest stories and updates here.');\n    { const ey = Q('.nh-news .nhn-dl .nh-eyb'); if (ey) ey.remove(); }", 1)]
+CSS += """
+html body #main #nh-news .nhn-dl .nh-eyb{display:none!important}
+html body #main #nh-news .nhn-dh{margin-top:0!important}
+"""
+
