@@ -11162,7 +11162,8 @@ html body .nhn-card .nhn-tag{display:none!important}
 html body .f-cal .eko-calmo{display:flex;align-items:center;gap:8px}
 html body .f-cal .eko-calmo .mo{margin-right:auto!important}
 html body .f-cal .eko-calnav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(0,0,0,.6);background:transparent;color:#000;cursor:pointer;padding:0;transition:background .2s,color .2s}
-html body .f-cal .eko-calnav:hover:not([disabled]){background:#000;color:#fff}
+html body .f-cal .eko-calnav:hover:not([disabled]),html body .f-cal .eko-calnav:focus-visible:not([disabled]){background:#000!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .f-cal .eko-calnav:hover:not([disabled]) svg,html body .f-cal .eko-calnav:focus-visible:not([disabled]) svg,html body .f-cal .eko-calnav:hover:not([disabled]) svg *,html body .f-cal .eko-calnav:focus-visible:not([disabled]) svg *{stroke:#fff!important;color:#fff!important}
 html body .f-cal .eko-calnav[disabled]{opacity:.3;cursor:default}
 html body .f-cal .eko-calnav:focus-visible{outline:3px solid #F50002;outline-offset:2px}
 html body .f-cal .eko-cal0{list-style:none;padding:22px 0;border-bottom:1px solid rgba(0,0,0,.14)}
@@ -11297,4 +11298,16 @@ html body .arrtab{display:none!important}
 
 html body .hl52 .nh-eyb.v79-hide{display:none!important}
 html body #main .hl52 .v79-sub{font-size:18.72px!important;line-height:1.6!important;margin-top:18px!important;color:#16120F!important}
+
+html body #main section.f-cal.fold{padding-top:calc(clamp(88px,11vw,150px) + 34px)!important}
+html body .f-cal .eko-calnav:hover:not([disabled]),html body .f-cal .eko-calnav:focus-visible:not([disabled]){background:#000!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .f-cal .eko-calnav:hover:not([disabled]) svg,html body .f-cal .eko-calnav:focus-visible:not([disabled]) svg,html body .f-cal .eko-calnav:hover:not([disabled]) svg *,html body .f-cal .eko-calnav:focus-visible:not([disabled]) svg *{stroke:#fff!important;color:#fff!important}
+
+html body .v85-erg .v85-eyb{display:none!important}
+html body .v85-erg .v85-head h2{margin-top:0!important}
+html body .nhk7 .nh-eyb,html body .f-eng .fh .eyb,html body .f-brands .fh .eyb,html body .f-india .fh .eyb{display:none!important}
+html body .nhk7 .nh-h2,html body .f-eng .fh h2,html body .f-brands .fh h2,html body .f-india .fh h2{margin-top:0!important;max-width:none!important}
+html body .f-india .fsub{display:block!important;margin-top:18px!important;color:#16120F!important;opacity:.82}
+html body .f-eng .fsub,html body .f-brands .fsub{display:block!important;margin-top:18px!important;color:#FFFFFF!important;opacity:.92}
+html body .nhk7 .nh-sub{display:block!important;margin-top:18px!important;color:#16120F!important}
 

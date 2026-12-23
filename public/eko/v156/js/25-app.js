@@ -3107,7 +3107,7 @@ function locGuide() { return indiaMap('guide'); }
 function v4India() {
   const L = HCCB_LOCS; const nP = L.filter((l) => l[4] === 'p').length, nO = L.filter((l) => l[4] !== 'p').length; const nS = new Set(L.map((l) => stOf(l[1]))).size;
   return `<section class="fold f-india rv" aria-label="${t('india')}"><div class="fw">
-    <div class="in-head"><div class="in-tx">${fhead(t('india'), '<span class="in71-h" data-in71-h>Our people,<br><span class="in-hl">our plants.</span></span>', { sub: 'Find a factory or a zonal office. Tap a state or a pin, or drag the map.' })}</div>
+    <div class="in-head"><div class="in-tx">${fhead('', 'Presence in India', { sub: 'Across the Map' })}</div>
       <div class="in-side"><div class="in-stats up" style="--d:3"><div><b>${nP}</b><span><i class="lg-p"></i>Plants</span></div><div><b>${nO}</b><span><i class="lg-o"></i>Offices</span></div><div><b>${nS}</b><span><i class="lg-s"></i>States</span></div></div>
       </div></div>
     ${indiaMap('home')}<div class="in71-ops"><a class="bt bt-gl" href="#/locations">Our operations in India ${ic('arrow', 18)}</a></div></div></section>`;

@@ -8,8 +8,8 @@
   const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Good Morning' : h < 17 ? 'Good Afternoon' : 'Good Evening'; };
   const sub = (after, cls, txt) => { if (!after) return; let p = after.parentElement.querySelector(':scope > .' + cls); if (!p) { p = document.createElement('p'); p.className = cls; after.insertAdjacentElement('afterend', p); } T(p, txt); };
 
-  /* Across the Map: the map headline no longer rotates through other wordings */
-  try { Object.keys(PLANTS71).forEach((k) => { PLANTS71[k] = 'Across <span class="in-hl">the Map</span>'; }); } catch (e) { /* ignore */ }
+  /* Presence in India: the map headline stays fixed */
+  try { Object.keys(PLANTS71).forEach((k) => { PLANTS71[k] = 'Presence in India'; }); } catch (e) { /* ignore */ }
 
   function home79() {
     if (typeof S === 'undefined' || S.route !== 'home') return;
@@ -31,12 +31,11 @@
       const ey = Q('.nh-eyb', life); if (ey) ey.classList.add('v79-hide'); const lh = Q('h2.nh-h2', life); T(lh, 'Looking for someone?'); sub(lh, 'v79-sub', 'Search by name, department or designation.');
       const n = Q('.nhf-n', life); if (n) n.classList.add('v79-hide');
     }
-    T(Q('.nhk7 h2.nh-h2'), 'Everything you will need');
+    { const kh = Q('.nhk7 h2.nh-h2'); T(kh, 'Employee Tool Kit'); { const ke = Q('.nhk7 .nh-eyb'); if (ke) ke.remove(); } { const kp = Q('.nhk7 .nh-sub'); if (kp) T(kp, 'Everything you will need'); else if (kh) sub(kh, 'nh-sub', 'Everything you will need'); } }
     T(Q('.f-conv h2'), 'On the Conveyor'); T(Q('.f-conv .fsub'), 'Birthdays, work anniversaries, events and more');
-    T(Q('.f-eng h2'), 'Your go-to fun zone'); T(Q('.f-eng .eyb'), 'Refresh corner'); { const fs = Q('.f-eng .fsub'); if (fs) fs.remove(); }
-    T(Q('.f-brands h2'), 'On the Shelves & Screens'); T(Q('.f-brands .eyb'), 'Our Brands in the Market');
-    const ih = Q('.f-india [data-in71-h]') || Q('.f-india h2'); if (ih && ih.textContent.trim() !== 'Across the Map') ih.innerHTML = 'Across <span class="in-hl">the Map</span>';
-    T(Q('.f-india .fsub'), 'Find our plants or zonal offices here');
+    { const eh = Q('.f-eng h2'); T(eh, 'Refresh corner'); { const ee = Q('.f-eng .eyb'); if (ee) ee.remove(); } { const ep = Q('.f-eng .fh .fsub'); if (ep) T(ep, 'Your go-to fun zone'); else if (eh) sub(eh, 'fsub', 'Your go-to fun zone'); } }
+    { const bh = Q('.f-brands h2'); T(bh, 'On the Shelves & Screens'); { const be = Q('.f-brands .eyb'); if (be) be.remove(); } { const bp = Q('.f-brands .fh .fsub'); if (bp) T(bp, 'Our Brands in the Market'); else if (bh) sub(bh, 'fsub', 'Our Brands in the Market'); } }
+    { const ih = Q('.f-india h2'); T(ih, 'Presence in India'); { const ie = Q('.f-india .eyb'); if (ie) ie.remove(); } { const ip = Q('.f-india .fh .fsub'); if (ip) T(ip, 'Across the Map'); else if (ih) sub(ih, 'fsub', 'Across the Map'); } }
   }
 
   /* hamburger menu: heading, and a Volunteer CSR shortcut */

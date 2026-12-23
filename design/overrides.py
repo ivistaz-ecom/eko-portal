@@ -788,7 +788,7 @@ JS += [
     ("tool kit: welcome card on the left", "27-app.js", r'<div class="nhk7-pl">\n.*?\n        </div>\n(        <div class="nhk7-sh">)',
      lambda m: WELCOME_CARD + "\n" + m.group(1), 1),
     ("tool kit: no video-progress ring", "27-app.js", "LIT:${head('Employee Tool Kit', 'Everything from your induction', `<div class=\"nhk7-prog\">${ring}<span><b>Your induction</b>${K7.seen.length} of ${n} videos watched</span></div>`)}",
-     "${head('Employee Tool Kit', 'Everything from your induction', '')}", 1),
+     "${head('', 'Employee Tool Kit', '', 'Everything you will need')}", 1),
 ]
 CSS += """
 html body .nhk7 .eko-wc-wrap{display:block}
@@ -1133,7 +1133,7 @@ JS += [
     ("headings: The Leader's Lens (label)", "27-app.js", 'LIT:aria-label="Employee Tool Kit: A message for new joiners"', 'aria-label="The Leader’s Lens: A message for new joiners"', 1),
     ("headings: Employee Resource Groups", "40-v85.js",
      'LIT:<span class="v85-eyb">Want to join a new community?</span><h2 id="v85-erg-h">Employee Resource Groups</h2>',
-     '<span class="v85-eyb">Employee Resource Groups</span><h2 id="v85-erg-h">Find your people</h2>', 1),
+     '<h2 id="v85-erg-h">Find your people</h2>', 1),
 ]
 CSS += """
 html body .nh-life .nh-eyb.v79-hide{display:none!important}
@@ -1269,7 +1269,8 @@ CSS += """
 html body .f-cal .eko-calmo{display:flex;align-items:center;gap:8px}
 html body .f-cal .eko-calmo .mo{margin-right:auto!important}
 html body .f-cal .eko-calnav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(0,0,0,.6);background:transparent;color:#000;cursor:pointer;padding:0;transition:background .2s,color .2s}
-html body .f-cal .eko-calnav:hover:not([disabled]){background:#000;color:#fff}
+html body .f-cal .eko-calnav:hover:not([disabled]),html body .f-cal .eko-calnav:focus-visible:not([disabled]){background:#000!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .f-cal .eko-calnav:hover:not([disabled]) svg,html body .f-cal .eko-calnav:focus-visible:not([disabled]) svg,html body .f-cal .eko-calnav:hover:not([disabled]) svg *,html body .f-cal .eko-calnav:focus-visible:not([disabled]) svg *{stroke:#fff!important;color:#fff!important}
 html body .f-cal .eko-calnav[disabled]{opacity:.3;cursor:default}
 html body .f-cal .eko-calnav:focus-visible{outline:3px solid #F50002;outline-offset:2px}
 html body .f-cal .eko-cal0{list-style:none;padding:22px 0;border-bottom:1px solid rgba(0,0,0,.14)}
@@ -1424,7 +1425,7 @@ html body .nhk7 .eko-tw{background:radial-gradient(125% 150% at 0% 100%,#FD6310 
 
 # Refresh corner: the label reads "Refresh corner", the heading "Your go-to fun zone" (no line under it)
 JS += [("headings: Refresh corner", "32-v79.js", "LIT:T(Q('.f-eng h2'), 'Refresh corner'); T(Q('.f-eng .fsub'), 'Your go-to fun zone');",
-        "T(Q('.f-eng h2'), 'Your go-to fun zone'); T(Q('.f-eng .eyb'), 'Refresh corner'); { const fs = Q('.f-eng .fsub'); if (fs) fs.remove(); }", 1)]
+        "{ const eh = Q('.f-eng h2'); T(eh, 'Refresh corner'); { const ee = Q('.f-eng .eyb'); if (ee) ee.remove(); } { const ep = Q('.f-eng .fh .fsub'); if (ep) T(ep, 'Your go-to fun zone'); else if (eh) sub(eh, 'fsub', 'Your go-to fun zone'); } }", 1)]
 
 # New joiners: People & Progress / New roles. New chapters.
 JS += [
@@ -1665,5 +1666,44 @@ html body .f-cal .fh .eyb{display:none!important}
 html body .f-cal .fh h2{margin-top:0!important;max-width:22ch!important}
 html body .f-cal .fh{margin-bottom:16px!important}
 html body #main .f-cal .fh-t{margin-bottom:0!important}
+html body #main section.f-cal.fold{padding-top:calc(clamp(88px,11vw,150px) + 34px)!important}
+html body .f-cal .eko-calnav:hover:not([disabled]),html body .f-cal .eko-calnav:focus-visible:not([disabled]){background:#000!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .f-cal .eko-calnav:hover:not([disabled]) svg,html body .f-cal .eko-calnav:focus-visible:not([disabled]) svg,html body .f-cal .eko-calnav:hover:not([disabled]) svg *,html body .f-cal .eko-calnav:focus-visible:not([disabled]) svg *{stroke:#fff!important;color:#fff!important}
+html body .v85-erg .v85-eyb{display:none!important}
+html body .v85-erg .v85-head h2{margin-top:0!important}
+html body .nhk7 .nh-eyb,html body .f-eng .fh .eyb,html body .f-brands .fh .eyb,html body .f-india .fh .eyb{display:none!important}
+html body .nhk7 .nh-h2,html body .f-eng .fh h2,html body .f-brands .fh h2,html body .f-india .fh h2{margin-top:0!important;max-width:none!important}
+html body .f-india .fsub{display:block!important;margin-top:18px!important;color:#16120F!important;opacity:.82}
+html body .f-eng .fsub,html body .f-brands .fsub{display:block!important;margin-top:18px!important;color:#FFFFFF!important;opacity:.92}
+html body .nhk7 .nh-sub{display:block!important;margin-top:18px!important;color:#16120F!important}
 """
+
+# 23 Dec: Home section headings — eyebrow into h2, previous h2 into p
+JS += [
+    ("headings: omit empty tool kit eyebrow", "27-app.js",
+     'LIT:const head = (k, title, right, sub) => `<header class="nh-head"><div><span class="nh-eyb" data-nh-rev>${k}</span><h2 class="nh-h2" data-nh-split>${title}</h2>',
+     'const head = (k, title, right, sub) => `<header class="nh-head"><div>${k ? `<span class="nh-eyb" data-nh-rev>${k}</span>` : \'\'}<h2 class="nh-h2" data-nh-split>${title}</h2>', 1),
+    ("headings: On the Shelves & Screens", "27-app.js",
+     "LIT:${fhead('Our brands in the market', 'On shelves, screens and the street.', { light: 1, right: slNav('bs') })}",
+     "${fhead('', 'On the Shelves & Screens', { light: 1, sub: 'Our Brands in the Market', right: slNav('bs') })}", 1),
+    ("headings: Refresh corner fold", "27-app.js",
+     "LIT:${fhead('Engagement zone', 'Give back, play and <em>have your say.</em>', { light: 1, sub: 'CSR activities every month, a live poll, a quick quiz and a brand memory game, all in one place.' })}",
+     "${fhead('', 'Refresh corner', { light: 1, sub: 'Your go-to fun zone' })}", 1),
+    ("headings: Presence in India", "25-app.js",
+     "LIT:${fhead(t('india'), '<span class=\"in71-h\" data-in71-h>Our people,<br><span class=\"in-hl\">our plants.</span></span>', { sub: 'Find a factory or a zonal office. Tap a state or a pin, or drag the map.' })}",
+     "${fhead('', 'Presence in India', { sub: 'Across the Map' })}", 1),
+    ("headings: tool kit h2 and subtitle", "32-v79.js",
+     "LIT:    T(Q('.nhk7 h2.nh-h2'), 'Everything you will need');",
+     "    { const kh = Q('.nhk7 h2.nh-h2'); T(kh, 'Employee Tool Kit'); { const ke = Q('.nhk7 .nh-eyb'); if (ke) ke.remove(); } { const kp = Q('.nhk7 .nh-sub'); if (kp) T(kp, 'Everything you will need'); else if (kh) sub(kh, 'nh-sub', 'Everything you will need'); } }", 1),
+    ("headings: brands h2 and subtitle", "32-v79.js",
+     "LIT:    T(Q('.f-brands h2'), 'On the Shelves & Screens'); T(Q('.f-brands .eyb'), 'Our Brands in the Market');",
+     "    { const bh = Q('.f-brands h2'); T(bh, 'On the Shelves & Screens'); { const be = Q('.f-brands .eyb'); if (be) be.remove(); } { const bp = Q('.f-brands .fh .fsub'); if (bp) T(bp, 'Our Brands in the Market'); else if (bh) sub(bh, 'fsub', 'Our Brands in the Market'); } }", 1),
+    ("headings: Presence in India h2 and subtitle", "32-v79.js",
+     "LIT:    const ih = Q('.f-india [data-in71-h]') || Q('.f-india h2'); if (ih && ih.textContent.trim() !== 'Across the Map') ih.innerHTML = 'Across <span class=\"in-hl\">the Map</span>';\n    T(Q('.f-india .fsub'), 'Find our plants or zonal offices here');",
+     "    { const ih = Q('.f-india h2'); T(ih, 'Presence in India'); { const ie = Q('.f-india .eyb'); if (ie) ie.remove(); } { const ip = Q('.f-india .fh .fsub'); if (ip) T(ip, 'Across the Map'); else if (ih) sub(ih, 'fsub', 'Across the Map'); } }", 1),
+    ("headings: Presence in India fixed headline", "32-v79.js",
+     "LIT:PLANTS71[k] = 'Across <span class=\"in-hl\">the Map</span>';",
+     "PLANTS71[k] = 'Presence in India';", 1),
+]
+
 
