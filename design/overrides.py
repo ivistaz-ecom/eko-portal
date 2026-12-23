@@ -1305,7 +1305,7 @@ _LL_HTML = (
     '<figure class="ll2-ph"><span class="ll2-art"><i class="ll2-dot o" aria-hidden="true"></i><i class="ll2-dot k" aria-hidden="true"></i>'
     '<img src="' + _LL["photo"] + '" alt="' + _LL["photoAlt"] + '" loading="lazy"></span>'
     '<figcaption><b>' + _CEO["name"] + '</b><span>' + _CEO["role"] + '</span></figcaption></figure>'
-    '<div class="ll2-tx"><h2 id="eko-ll-h">' + _LL["title"] + '<b aria-hidden="true">.</b></h2>'
+    '<div class="ll2-tx"><h2 id="eko-ll-h">' + _LL["title"].replace("Lens", '<span class="eko-gw">Lens</span>') + '</h2>'
     '<p class="ll2-sub">' + _LL["label"] + '</p>'
     '<span class="ll2-q" aria-hidden="true">“</span>'
     '<blockquote>' + _ll_quote(_CEO["text"], _LL.get("highlights", [])) + '</blockquote>'
@@ -1937,4 +1937,17 @@ CSS += """
 """
 CSS += """
 @media (max-width:560px){html body .cvb-p{max-width:min(300px,72vw)}html body .cvb-win{left:calc(var(--H)*.5);right:calc(var(--H)*.5)}}
+"""
+
+# Leader's Lens: "Lens" in the gradient, no full stop; heading, subtitle, button, width and padding as in the other sections
+CSS += """
+html body #main section.eko-ll.ll2{padding:clamp(88px,9.67vw,150px) 0 clamp(72px,8vw,120px)!important}
+html body .ll2-in{width:min(1240px,100%)!important;padding:0 28px!important;box-sizing:border-box}
+html body #main section.ll2 h2{font:500 var(--t-h2)/1.1 var(--fd)!important;letter-spacing:-.035em!important;color:#16120F!important}
+html body #main section.ll2 h2 .eko-gw{font-weight:700!important}
+html body #main section.ll2 .ll2-sub{margin:18px 0 0!important;font:400 var(--t-lead)/1.6 var(--fb)!important;color:#16120F!important}
+html body #main section.ll2 .ll2-q{margin-top:28px!important;font-size:clamp(4.5rem,6vw,6rem)!important}
+html body #main section.ll2 blockquote{margin:18px 0 0!important;font:500 clamp(1.35rem,2.1vw,1.9rem)/1.4 var(--fd)!important;max-width:26ch}
+html body #main section.ll2 .ll2-btn{margin-top:28px!important;min-height:0!important;padding:14px 26px!important;gap:10px!important;font:700 .95rem/1 var(--fd)!important}
+html body #main section.ll2 .ll2-btn:hover,html body #main section.ll2 .ll2-btn:focus-visible{transform:none}
 """
