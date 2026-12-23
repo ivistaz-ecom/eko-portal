@@ -312,8 +312,32 @@
       .catch(function () { /* the request is kept in this browser; the moderator list catches up */ });
   }, true);
 
+  // "Join the group" sends the request straight away: no pop-up and no form page
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-act="join"][data-id]'); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var id = b.dataset.id, card = b.closest('.v85-ec, .ec4, article'), h = card && card.querySelector('h3');
+    var name = h ? h.textContent.trim() : ((typeof ERGS !== 'undefined' && (ERGS.filter(function (x) { return x.id === id; })[0] || {}).t) || 'the group');
+    if (ERG_REQ[id]) { if (typeof toast === 'function') toast(ERG_REQ[id] === 'approved' ? 'You are a member of ' + name : 'Your request to join ' + name + ' is with the moderator'); return; }
+    ERG_REQ[id] = 'pending'; ergPaint();
+    try { var R = JSON.parse(localStorage.getItem('eko_erg_req') || '{}'); R[id] = 'pending'; localStorage.setItem('eko_erg_req', JSON.stringify(R)); } catch (x) { /* ignore */ }
+    if (typeof toast === 'function') toast('Request sent. The ' + name + ' moderator will add you.');
+    api('/api/erg/requests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ groupId: id, groupName: name, message: '' }) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.status) { ERG_REQ[id] = j.status; ergPaint(); } })
+      .catch(function () { /* kept in this browser; the moderator list catches up */ });
+  }, true);
+
   // duplicated (hidden) copies on the moving conveyor shouldn't be tab stops
-  var hideDupes = function () { document.querySelectorAll('[aria-hidden="true"] [data-eko-read]').forEach(function (b) { b.tabIndex = -1; }); ergPaint(); };
+  // conveyor: cards and ribs move at the same speed (px per second), whatever the length of the belt
+  function cvbSpeed() {
+    document.querySelectorAll('.cvb-track').forEach(function (t) {
+      var half = t.scrollWidth / 2, v = 46; if (half < 200 || t.dataset.cvbw == Math.round(half)) return;
+      t.dataset.cvbw = Math.round(half); t.style.setProperty('--dur', (half / v).toFixed(1) + 's');
+      var bl = t.closest('.cvb-belt'); if (bl) bl.style.setProperty('--rib', (22 / v).toFixed(3) + 's');
+    });
+  }
+  var hideDupes = function () { document.querySelectorAll('[aria-hidden="true"] [data-eko-read]').forEach(function (b) { b.tabIndex = -1; }); ergPaint(); cvbSpeed(); };
   var ht; new MutationObserver(function () { clearTimeout(ht); ht = setTimeout(hideDupes, 400); }).observe(document.body, { childList: true, subtree: true });
   hideDupes();
 

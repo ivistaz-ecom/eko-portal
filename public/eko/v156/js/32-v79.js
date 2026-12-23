@@ -8,7 +8,7 @@
   const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Good Morning' : h < 17 ? 'Good Afternoon' : 'Good Evening'; };
   const sub = (after, cls, txt) => { if (!after) return; let p = after.parentElement.querySelector(':scope > .' + cls); if (!p) { p = document.createElement('p'); p.className = cls; after.insertAdjacentElement('afterend', p); } T(p, txt); };
 
-  /* Presence in India: the map headline stays fixed */
+  /* Across the Map: the map headline no longer rotates through other wordings */
   try { Object.keys(PLANTS71).forEach((k) => { PLANTS71[k] = 'Presence in India'; }); } catch (e) { /* ignore */ }
 
   function home79() {

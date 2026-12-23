@@ -210,9 +210,10 @@ const QL_ALL = {
   dir: {"t": "Directory", "icon": "user", "col": "b-teal", "d": "Coming soon", "m": "Directory is coming soon", "soon": true},
   docs: {"t": "HR policies", "icon": "doc", "col": "b-soft", "d": "SharePoint", "m": "Opening HR policies", "href": "https://hccbplcoke.sharepoint.com/sites/HCCBPL-MyOrganization/Pages/HRAwarenessPolicies.aspx"},
   learn: {"t": "Learning", "icon": "cap", "col": "b-orange", "d": "Coming soon", "m": "Learning is coming soon", "soon": true},
-  events: {"t": "Events", "icon": "calendar", "col": "b-blue", "d": "Upcoming calendar items", "go": "/calendar"}
+  events: {"t": "Events", "icon": "calendar", "col": "b-blue", "d": "Upcoming calendar items", "go": "/calendar"},
+  viva: {"t": "Viva Hub", "icon": "link", "col": "b-teal", "d": "Microsoft Viva", "m": "Opening Microsoft Viva", "href": "#viva-hub"}
 };
-const QL_DEFAULT = ['hrdesk', 'it', 'leave', 'pay', 'dir', 'docs', 'learn', 'events'];
+const QL_DEFAULT = ['hrdesk', 'it', 'leave', 'pay', 'dir', 'docs', 'learn', 'events', 'viva'];
 const TOP_TASKS = [
   { t: 'Leave', s: 'Apply and track', icon: 'leave', col: 'b-yellow', go: '/hr' },
   { t: 'Benefits', s: 'Claims and cover', icon: 'gift', col: 'b-green', go: '/hr' },
@@ -307,8 +308,7 @@ const DEPTS = [
   { id: "hr", lbl: "HR", icon: "users", col: "b-red", items: [{"t": "HR policies", "icon": "doc", "ext": true, "href": "https://hccbplcoke.sharepoint.com/sites/HCCBPL-MyOrganization/Pages/HRAwarenessPolicies.aspx"}, {"t": "HR portal (Aprajitha)", "icon": "link", "ext": true, "href": "https://login.simplianceglobal.com/sso_login/sso_login_native/"}, {"t": "SuccessFactors", "icon": "target", "ext": true, "href": "https://performancemanager10.successfactors.com/sf/goals?bplte_company=hindustancP&_s.crb=8cSXN%252fr1q9%252b5CaUljBiB5MMBmRp4DX2nMHHAyd3h9E4%253d"}, {"t": "Payroll (Dayforce/HGS)", "icon": "rupee", "ext": true, "href": "https://ess.dayforce.com/ACS"}, {"t": "Attendance (Beeforce)", "icon": "calendar", "ext": true, "href": "https://app.beeforce.in/landing-page"}, {"t": "Visitor management", "icon": "userplus", "ext": true, "href": "https://app.happy-visitor.com/visitor_management/ssoEmployeeCreateVisit"}, {"t": "Celebrating You points (Tallect)", "icon": "award", "ext": true, "href": "https://coca-cola.tallect.com/home"}, {"t": "Employee wellness (Zyla)", "icon": "heart", "ext": true, "href": "https://navigo.zyla.in/"}, {"t": "Internal job openings", "icon": "briefcase", "soon": true}, {"t": "Employee referral", "icon": "users", "soon": true}] },
   { id: "fin", lbl: "Finance, procurement and compliance", icon: "wallet", col: "b-green", items: [{"t": "Finance corner", "icon": "rupee", "soon": true}, {"t": "Procurement", "icon": "cart", "soon": true}, {"t": "Compliance policies", "icon": "shield", "soon": true}] },
   { id: "conv", lbl: "Conveyance and utilities", icon: "card", col: "b-orange", items: [{"t": "Conveyance", "icon": "card", "soon": true}, {"t": "Utilities", "icon": "key", "soon": true}] },
-  { id: "learn", lbl: "Learning and external sites", icon: "cap", col: "b-yellow", items: [{"t": "Know your HCCB acronyms", "icon": "book", "ext": true, "href": "https://hccbplcoke.sharepoint.com/sites/HCCBPL-MyOrganization/CSR%20Images%20%20photos/april%2023/Know%20your%20HCCB%20acronym_v9_14th%20oct.pdf?ga=1"}, {"t": "Learning and development site", "icon": "cap", "soon": true}, {"t": "Work That Matters", "icon": "target", "soon": true}] },
-  { id: "comm", lbl: "Community", icon: "chat", col: "b-teal", items: [{"t": "Employee resource groups (Viva Engage)", "icon": "chat", "soon": true}] },
+  { id: "learn", lbl: "L&D", icon: "cap", col: "b-yellow", items: [{"t": "Know your HCCB acronyms", "icon": "book", "ext": true, "href": "https://hccbplcoke.sharepoint.com/sites/HCCBPL-MyOrganization/CSR%20Images%20%20photos/april%2023/Know%20your%20HCCB%20acronym_v9_14th%20oct.pdf?ga=1"}, {"t": "Learning and development site", "icon": "cap", "soon": true}, {"t": "Work That Matters", "icon": "target", "soon": true}] },
   { id: "sup", lbl: "Support", icon: "chat", col: "b-red", items: [{"t": "KO Chat", "icon": "chat", "ext": true, "href": "https://teams.microsoft.com/l/app/ce8c2c75-42fb-49b8-b4ba-57e9adc3ccb1?source=app-profile-card"}, {"t": "Contact support", "icon": "chat", "xo": "support"}, {"t": "IT Support ticket", "icon": "monitor", "soon": true}, {"t": "HR Helpdesk", "icon": "users", "soon": true}, {"t": "Give feedback", "icon": "mail", "xo": "feedback"}] }
 ];
 const PAGES = [
@@ -346,7 +346,6 @@ const PAGES = [
 const MEGA = [
   { t: 'News and campaigns', go: '/news', icon: 'mega', col: 'b-yellow', d: 'Top Five News and campaign spotlights' },
   { t: 'Calendar', go: '/calendar', icon: 'calendar', col: 'b-blue', d: 'Events, trainings, special days and holidays' },
-  { t: 'Community', go: '/community', icon: 'chat', col: 'b-green', d: 'Social feed, groups and Viva Engage' },
   { t: 'HR Services and utilities', go: '/hr', icon: 'briefcase', col: 'b-orange', d: 'Leave, benefits, job postings, learning' },
   { t: 'Presence in India', go: '/locations', icon: 'pin', col: 'b-teal', d: 'Factories, zones and offices' },
   { t: 'Smart Search', go: '/search', icon: 'search', col: 'b-red', d: 'Find anything across eKO' }
@@ -701,20 +700,23 @@ function v4Say() {
 }
 function v4Conveyor() {
   const AW = [
-    { id: 'award-top-employer', t: 'Top Employer 2026', d: 'Our people practices, now recognised globally', c: 1 },
-    { id: 'award-et-shark', t: 'ET BrandEquity Shark Awards 2026', d: 'GreenSweep: Driving Sustainability Through Community Engagement', c: 2 },
-    { id: 'award-pro-mfg', t: 'Pro MFG Manufacturing Confluence 2026', d: 'Leading with Safety, Winning with Purpose', c: 3 },
-    { id: 'award-bidadi-boiler', t: 'Best Boiler Award', d: 'Bidadi factory wins Best Boiler Award', c: 4 }
+    { id: 'award-top-employer', t: 'Top Employer 2026', d: 'Our people practices, now recognised globally' },
+    { id: 'award-et-shark', t: 'ET BrandEquity Shark Awards 2026', d: 'GreenSweep: Driving Sustainability Through Community Engagement' },
+    { id: 'award-pro-mfg', t: 'Pro MFG Manufacturing Confluence 2026', d: 'Leading with Safety, Winning with Purpose' },
+    { id: 'award-bidadi-boiler', t: 'Best Boiler Award', d: 'Bidadi factory wins Best Boiler Award' }
   ];
-  const box = (s, dupe) => `<article class="cv-box cv-c${s.c}"${dupe ? ' aria-hidden="true"' : ''}><div class="cv-tx"><span class="cv-tag">${ic('award', 14)} Award</span><div><strong class="cv-t">${s.t}</strong><span class="cv-d">${s.d}</span></div></div><button class="cv-go" type="button" data-eko-read="${s.id}"${dupe ? ' tabindex="-1"' : ''}>Read more ${ic('arrow', 16)}</button></article>`;
-  const row = (arr) => arr.concat(arr).map((s, i) => box(s, i >= arr.length)).join('');
-  const rail = '<span class="cv-rail" aria-hidden="true"></span><span class="cv-legs" aria-hidden="true"></span>';
-  return `<section class="fold f-conv rv" aria-label="On the conveyor">
+  const col = { 'lt-red': 'c-red', 'lt-teal': 'c-teal', 'lt-ochre': 'c-ochre' };
+  const S5 = SHOUTS.map((s) => (dupe) => `<article class="cvb-p"${dupe ? ' aria-hidden="true"' : ''}><span class="cvb-av ${col[s.col] || 'c-teal'}">${s.ini ? s.ini : ic(s.icon2 || s.icon, 22)}</span><p class="cvb-t">${s.html}</p><span class="cvb-tag">${ic(s.icon, 16)} ${s.tag}</span></article>`);
+  const A4 = AW.map((a) => (dupe) => `<button type="button" class="cvb-p cvb-aw" data-eko-read="${a.id}"${dupe ? ' aria-hidden="true" tabindex="-1"' : ''}><span class="cvb-av c-ochre">${ic('award', 22)}</span><span class="cvb-t"><strong>${a.t}</strong>. ${a.d}</span><span class="cvb-tag">${ic('award', 16)} Award</span></button>`);
+  const rowA = [S5[0], A4[0], S5[1], A4[1], S5[2]], rowB = [S5[3], A4[2], S5[4], A4[3]];
+  const belt = (arr, rev) => `<div class="cvb-belt${rev ? ' rev' : ''}"><div class="cvb-win"><div class="cvb-track">${arr.map((f) => f(false)).join('')}${arr.map((f) => f(true)).join('')}</div></div>
+      <span class="cvb-run top" aria-hidden="true"></span><span class="cvb-run bot" aria-hidden="true"></span>
+      <span class="cvb-cap l" aria-hidden="true"><img src="/eko/content/conveyor/cap-ring.svg" alt=""></span><span class="cvb-cap r" aria-hidden="true"><img src="/eko/content/conveyor/cap-ring.svg" alt=""></span>
+      <img class="cvb-gear l" src="/eko/content/conveyor/rotator.svg" alt="" aria-hidden="true"><img class="cvb-gear r" src="/eko/content/conveyor/rotator.svg" alt="" aria-hidden="true"><span class="cvb-frame" aria-hidden="true"></span></div>`;
+  return `<section class="fold f-conv rv cvb" aria-label="On the conveyor">
     <div class="fw">${fhead('Shoutouts &amp; Milestones', 'On the Conveyor.', { light: 1, sub: 'Moments from the eKO community, rolling past.', right: '' })}</div>
-    <div class="belts ${S.beltPaused ? 'paused' : ''}" id="belts">
-      <div class="belt cv-belt"><div class="bt-tr">${row(AW)}</div>${rail}</div>
-      <div class="belt cv-belt rev"><div class="bt-tr">${row(AW.slice(2).concat(AW.slice(0, 2)))}</div>${rail}</div>
-      <button class="belt-pp" data-act="beltPP" aria-pressed="${!!S.beltPaused}" aria-label="${S.beltPaused ? 'Play the conveyor' : 'Pause the conveyor'}">${ic(S.beltPaused ? 'play' : 'pause', 20)}</button>
+    <div class="cvb-belts ${S.beltPaused ? 'paused' : ''}" id="belts">${belt(rowA, false)}${belt(rowB, true)}
+      <button class="belt-pp cvb-pp" data-act="beltPP" aria-pressed="${!!S.beltPaused}" aria-label="${S.beltPaused ? 'Play the conveyor' : 'Pause the conveyor'}">${ic(S.beltPaused ? 'play' : 'pause', 20)}</button>
     </div>
   </section>`;
 }
@@ -733,7 +735,7 @@ function v4Cal() {
         <div class="mg4" role="group" aria-label="${title}, pick a day">${DOW.map((d) => `<span class="hd">${d}</span>`).join('')}${(() => { const lead = dowOf(new Date(y, m, 1)); const dim = new Date(y, m + 1, 0).getDate(); let h = ''; for (let i = 0; i < lead; i++) h += '<span></span>'; for (let d = 1; d <= dim; d++) { const dt = new Date(y, m, d); const s = iso(dt); const e = eventsOn(s); h += `<button class="dd ${s === iso(TODAY) ? 'today' : ''} ${dt < TODAY ? 'past' : ''} ${e.length ? 'has' : ''}" data-act="day" data-d="${s}" data-fk="day${s}" aria-pressed="${s === S.day}" aria-label="${d} ${MON[m]}${e.length ? ', ' + e.length + (e.length > 1 ? ' events' : ' event') : ''}"><b>${d}</b><span class="dts">${e.slice(0, 3).map((x) => `<i style="background:${EV_KIND[x.k][2]}"></i>`).join('')}</span></button>`; } return h; })()}</div>
         <div class="evd evd59" aria-live="polite">${evs.length ? evs.map((e) => `<p><span>On this day</span><b>${esc(e.t)}</b></p>`).join('') : (up[0] ? `<p><span>${off === 0 ? 'Coming up' : 'This month'}</span><b>${esc(up[0].t)}</b></p>` : '')}</div>
       </div>
-      <ol class="up4">${up.length ? up.map((e, i) => { const d = parseISO(e.d); return `<li class="up" style="--d:${i}"><a href="#/calendar"><span class="ud"><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0, 3)}</small></span><span class="ut"><strong>${esc(e.t)}</strong><small>${EV_KIND[e.k][0]} · ${e.time}${e.place ? ' · ' + esc(e.place) : ''}</small></span><span class="ua" aria-hidden="true">${ic('ext', 20)}</span></a></li>`; }).join('') : `<li class="up eko-cal0"><span class="ut"><strong>No holidays or events in ${MON[m]}</strong></span></li>`}</ol>
+      <ol class="up4">${up.length ? up.map((e, i) => { const d = parseISO(e.d); return `<li class="up" style="--d:${i}"><a class="up4-nl"><span class="ud"><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0, 3)}</small></span><span class="ut"><strong>${esc(e.t)}</strong><small>${EV_KIND[e.k][0]} · ${e.time}${e.place ? ' · ' + esc(e.place) : ''}</small></span></a></li>`; }).join('') : `<li class="up eko-cal0"><span class="ut"><strong>No holidays or events in ${MON[m]}</strong></span></li>`}</ol>
     </div>
   </div></section>`;
 }
@@ -2165,7 +2167,7 @@ function renderFooter() {
   const soc = [['Instagram', ic('insta', 20)], ['LinkedIn', ic('linkedin', 20)], ['YouTube', ic('play', 18)], ['Facebook', '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-size="19" font-weight="800" fill="currentColor" font-family="Montserrat,Arial,sans-serif">f</text></svg>'], ['X', '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor" font-family="Montserrat,Arial,sans-serif">X</text></svg>']];
   $('#ftr').innerHTML = `<div class="wrap"><div class="fx fx4">
     <div class="fx-l"><div class="ft59-lg"><img src="${LOGO_WHITE}" alt="Hindustan Coca-Cola"><span class="ft59-div" aria-hidden="true"></span><span class="wordmark" style="color:#FFFFFF">eKO<b class="dotr"></b><small>Employee Portal</small></span></div><p>One place for news, people, brands and the everyday tools that keep HCC moving.</p></div>
-    <nav class="fx-q" aria-label="Quick links"><h4>Quick links</h4>${TOP_SEARCH.map((x, i) => `<button data-act="topGo" data-i="${i}">${x.t} ${ic('arrow', 14)}</button>`).join('')}</nav>
+    <nav class="fx-q" aria-label="Quick links"><h4>Quick links</h4>${TOP_SEARCH.map((x, i) => `<button data-act="topGo" data-i="${i}">${x.t} ${ic('arrow', 14)}</button>`).join('')}<a class="ft-x" href="#viva-hub" target="_blank" rel="noopener">Viva Hub ${ic('ext', 14)}</a><a class="ft-x" href="https://teams.microsoft.com/l/app/ce8c2c75-42fb-49b8-b4ba-57e9adc3ccb1?source=app-profile-card" target="_blank" rel="noopener">KO Chat ${ic('ext', 14)}</a></nav>
     <div class="fx-s"><h4>Social media</h4><div class="soc io" role="list" aria-label="Social media handles, icons only">${soc.map((s) => `<a href="#" role="listitem" data-act="toast" data-m="${s[0]} opens in a new tab" aria-label="${s[0]}" title="${s[0]}">${s[1]}</a>`).join('')}</div></div>
     <div class="fx-b"><h4>Help</h4><button class="lnk l" data-act="xo" data-v="support">Contact support ${ic('arrow', 16)}</button><button class="lnk l" data-act="xo" data-v="feedback">Have feedback ${ic('arrow', 16)}</button><button class="lnk l" data-act="drawer" data-v="a11y">Accessibility statement ${ic('arrow', 16)}</button></div></div>
     <div class="bt"><span>© 2026 HCC. All Rights Reserved.</span></div></div>`;
@@ -3352,3 +3354,26 @@ function ekoQz2() {
 ACT.qz2Pick = (el) => { if (!S.qz2 || S.qz2.pick != null) return; S.qz2.pick = +el.dataset.v; if (S.qz2.pick === QUIZ2[S.qz2.i].ans) S.qz2.score++; keep(renderMain); };
 ACT.qz2Next = () => { if (S.qz2.i >= QUIZ2.length - 1) S.qz2.done = true; else { S.qz2.i++; S.qz2.pick = null; } keep(renderMain); };
 ACT.qz2Reset = () => { S.qz2 = { i: 0, score: 0, pick: null, done: false }; keep(renderMain); };
+
+
+function onbHtml() {
+  const o = S.onb, st = Math.min(o.step, 2), N = 3;
+  const dots = `<div class="onb-dots" aria-hidden="true">${Array.from({ length: N }, (_, i) => `<i class="${i === st ? 'on' : i < st ? 'dn' : ''}"></i>`).join('')}</div>`;
+  const heads = [`Welcome to eKO,<span class="onb2-nm">${EKO_ME.firstH}</span>`, `Add a<span class="onb2-nm">photo</span>`, `Choose your<span class="onb2-nm">language</span>`];
+  const bub = [[6, 14, 0, 6], [18, 8, 1.2, 5], [30, 22, 2.6, 7], [44, 10, .4, 5.5], [58, 16, 1.8, 6.5], [70, 7, 3.1, 4.8], [82, 20, .9, 7.2], [92, 11, 2.2, 5.6], [12, 9, 3.6, 6], [50, 6, 4.2, 5], [64, 12, 5, 6.4], [38, 18, 4.6, 7.5]]
+    .map((b) => `<i style="--x:${b[0]}%;--s:${b[1]}px;--d:${b[2]}s;--t:${b[3]}s"></i>`).join('');
+  let body = '';
+  if (st === 0) body = `<div class="onb-f onb-f2"><label>Full name<input class="fld" data-in-txt="name" value="${esc(o.name)}" aria-label="Full name"></label>
+    <label>Designation<input class="fld" data-in-txt="desig" value="${esc(o.desig)}" aria-label="Designation"></label>
+    <label>Function<select class="fld" data-in-sel="fn" aria-label="Function">${[['isc', 'Integrated Supply Chain'], ['commercial', 'Commercial'], ['enabling', 'Enabling Functions']].map((x) => `<option value="${x[0]}" ${o.fn === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></label>
+    <label>Location<select class="fld" data-in-sel="loc" aria-label="Location">${o.loc ? '' : '<option value="" selected disabled>Choose your location</option>'}${ONB_LOCS.map((x) => `<option ${o.loc === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div>`;
+  if (st === 1) body = `<p class="muted">A clear face photo helps colleagues find and recognise you. You can add it later.</p>
+    <div class="onb-ph"><span class="onb-av ${o.photo ? 'has' : ''}" ${o.photo ? `style="background-image:url(${o.photo})"` : ''}>${o.photo ? '' : EKO_ME.initialsH}</span><label class="btn ghost sm"><input type="file" accept="image/*" data-in-file="photo" class="sr">${ic('plus', 16)} Choose a photo</label></div>`;
+  if (st === 2) body = `<p class="muted">${LANGS.length} languages are planned. English and Hindi have sample text here.</p>
+    <div class="onb-lg" role="radiogroup" aria-label="Preferred language">${LANGS.map((x) => `<button role="radio" aria-checked="${o.lang === x.id}" data-act="onbLang" data-v="${x.id}"><span class="b ${o.lang === x.id ? 'b-yellow' : 'b-soft'}">${o.lang === x.id ? ic('check', 18) : ic('globe', 18)}</span>${x.name}</button>`).join('')}</div>`;
+  const last = st === N - 1;
+  return `<div class="scrim"></div><div class="modal onb onb2" role="dialog" aria-modal="true" aria-labelledby="onb2-h"><div class="xo-b onb2-g">
+    <aside class="onb2-hero"><span class="onb2-fz" aria-hidden="true">${bub}</span><img class="onb2-cap" src="${CAP_IMG}" alt=""><span class="onb2-k">Step ${st + 1} of ${N}</span><h2 id="onb2-h">${heads[st]}</h2>${dots}</aside>
+    <div class="onb2-main">${body}
+    <div class="onb-act"><div class="row"><button class="lnk" data-act="onbSkip">Skip</button><button class="lnk" data-act="onbLater">Remind me later</button></div><div class="row">${st > 0 ? `<button class="btn ghost sm" data-act="onbBack">Back</button>` : ''}<button class="btn dark" data-act="${last ? 'onbDone' : 'onbNext'}" id="onb-next">${last ? 'Finish' : 'Continue'} ${ic('arrow', 16)}</button></div></div></div></div></div>`;
+}

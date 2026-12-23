@@ -52,5 +52,12 @@
     "colour": "b-blue",
     "subtitle": "Upcoming calendar items",
     "page": "/calendar"
+  },
+  "viva": {
+    "title": "Viva Hub",
+    "icon": "link",
+    "colour": "b-teal",
+    "subtitle": "Microsoft Viva",
+    "link": "vivahub"
   }
 }

@@ -1,9 +1,13 @@
 {
-  "_about": "Home › The Leader’s Lens: the leaders' message of the month, in the style of the Message from the leaders page. The quote, name and role come from leadership.json (ceoMessage), so the page and Home always match.",
+  "_about": "Home › The Leader’s Lens: the leaders' message of the month, in the style of the Message from the leaders page. The quote, name and role come from leadership.json (ceoMessage), so the page and Home always match. 'highlights': phrases of the quote shown in red.",
   "eyebrow": "The Leader’s Lens",
-  "title": "Message from the leaders",
-  "label": "Message of the month · October",
-  "photo": "/eko/content/leaders/hemant-rupani-cutout.webp",
+  "title": "The Leader’s Lens",
+  "label": "Message of the month",
+  "photo": "/eko/content/leaders/hemant-rupani-cutout-teal.webp",
   "photoAlt": "Hemant Rupani, Chief Executive Officer",
-  "link": "#/leadMsg"
+  "link": "#/leadMsg",
+  "highlights": [
+    "someone on this team",
+    "raising the bar"
+  ]
 }

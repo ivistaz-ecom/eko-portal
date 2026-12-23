@@ -1296,16 +1296,20 @@ html body .ddm .ddm-i{align-items:center}
 # Home: Employee Tool Kit back in its earlier (v120) format, after Refresh corner; The Leader's Lens is its own
 # section where the toolkit was, in the style of the Message from the leaders page
 _LL = data("leaders-lens"); _CEO = data("leadership")["ceoMessage"]
+def _ll_quote(t, hl):
+    for h in hl:
+        t = t.replace(h, '<em>' + h + '</em>', 1)
+    return t
 _LL_HTML = (
-    '<section class="nh-sec eko-ll" id="nh-lens" aria-labelledby="eko-ll-h"><div class="eko-ll-in">'
-    '<div class="eko-ll-l"><span class="eko-ll-k">' + _LL["eyebrow"] + '</span>'
-    '<h2 id="eko-ll-h">' + _LL["title"] + '<b aria-hidden="true">.</b></h2>'
-    '<div class="lm93-msg"><span class="lm93-eyb">' + _LL["label"] + '</span>'
-    '<blockquote><span class="lm93-q" aria-hidden="true">“</span>' + _CEO["text"] + '</blockquote>'
-    '<p class="lm93-by"><b>' + _CEO["name"] + '</b><span>' + _CEO["role"] + '</span></p>'
-    '<div class="lm93-act"><a class="bt bt-k" href="' + _LL["link"] + '">Read the full message ${ic(\'arrow\', 16)}</a>'
-    '<a class="bt bt-o" href="' + _LL["link"] + '">${ic(\'play\', 16)} Watch</a></div></div></div>'
-    '<figure class="eko-ll-ph"><img src="' + _LL["photo"] + '" alt="' + _LL["photoAlt"] + '" loading="lazy"></figure>'
+    '<section class="nh-sec eko-ll ll2" id="nh-lens" aria-labelledby="eko-ll-h"><div class="ll2-in">'
+    '<figure class="ll2-ph"><span class="ll2-art"><i class="ll2-dot o" aria-hidden="true"></i><i class="ll2-dot k" aria-hidden="true"></i>'
+    '<img src="' + _LL["photo"] + '" alt="' + _LL["photoAlt"] + '" loading="lazy"></span>'
+    '<figcaption><b>' + _CEO["name"] + '</b><span>' + _CEO["role"] + '</span></figcaption></figure>'
+    '<div class="ll2-tx"><h2 id="eko-ll-h">' + _LL["title"] + '<b aria-hidden="true">.</b></h2>'
+    '<p class="ll2-sub">' + _LL["label"] + '</p>'
+    '<span class="ll2-q" aria-hidden="true">“</span>'
+    '<blockquote>' + _ll_quote(_CEO["text"], _LL.get("highlights", [])) + '</blockquote>'
+    '<a class="ll2-btn" href="' + _LL["link"] + '">Read More ${ic(\'arrow\', 18)}</a></div>'
     '</div></section>'
 )
 _KIT7_V120 = (Path(__file__).parent / "kit7_v120.js").read_text(encoding="utf-8")
@@ -1319,17 +1323,29 @@ JS += [
     ("home: section names", "27-app.js", "LIT:kit: 'Employee Tool Kit', lead:", "kit: 'The Leader’s Lens', tkit: 'Employee Tool Kit', lead:", 1),
 ]
 CSS += """
-html body .eko-ll{position:relative;overflow:hidden;color:#fff;background:radial-gradient(70% 90% at 75% 60%,rgba(255,210,90,.18),rgba(255,210,90,0) 60%),linear-gradient(120deg,#003D41 0%,#00A19A 100%)!important;padding:clamp(56px,7vw,110px) 0 0!important}
-html body .eko-ll-in{width:min(1240px,100% - 56px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
-html body .eko-ll-l{padding-bottom:clamp(48px,6vw,96px)}
-html body .eko-ll-k{display:block;font:700 var(--t-eyb,.8rem)/1 var(--fb);letter-spacing:.16em;text-transform:uppercase;color:#fff}
-html body .eko-ll h2{margin:clamp(22px,2.6vw,36px) 0 0;font:700 clamp(2.6rem,5.4vw,5.2rem)/1.02 var(--fd);letter-spacing:-.035em;color:#fff!important}
-html body .eko-ll h2 b{color:#F50002}
-html body .eko-ll .lm93-msg{margin-top:clamp(28px,3.4vw,48px)}
-html body .eko-ll .lm93-act a{text-decoration:none}
-html body .eko-ll-ph{margin:0;align-self:end;display:flex;justify-content:center}
-html body .eko-ll-ph img{display:block;width:min(100%,560px);height:auto}
-@media (max-width:900px){html body .eko-ll-in{grid-template-columns:1fr}html body .eko-ll-l{padding-bottom:12px}html body .eko-ll-ph img{width:min(86%,420px)}}
+html body #main section.eko-ll.ll2{position:relative;overflow:hidden;color:#16120F;background:#F0F0F0!important;padding:clamp(64px,7vw,110px) 0 clamp(56px,6vw,96px)!important}
+html body .ll2-in{width:min(1240px,100% - 56px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);align-items:center}
+html body .ll2-ph{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+html body .ll2-art{position:relative;display:block;width:min(100%,520px)}
+html body .ll2-art img{display:block;width:100%;height:auto;position:relative;z-index:1}
+html body .ll2-dot{position:absolute;z-index:2;border-radius:50%;display:block}
+html body .ll2-dot.o{width:clamp(36px,4.4vw,62px);aspect-ratio:1;background:#F49900;left:-1%;top:36%;animation:ll2f 6s ease-in-out infinite}
+html body .ll2-dot.k{width:clamp(24px,2.8vw,40px);aspect-ratio:1;background:#000;right:9%;top:22%;animation:ll2f 7s ease-in-out -2s infinite}
+@keyframes ll2f{50%{transform:translateY(-10px)}}
+html body .ll2-ph figcaption{margin-top:clamp(16px,2vw,26px);display:flex;flex-direction:column;gap:6px}
+html body .ll2-ph figcaption b{font:700 clamp(1.3rem,1.9vw,1.75rem)/1.2 var(--fd);color:#16120F}
+html body .ll2-ph figcaption span{font:500 clamp(1rem,1.25vw,1.2rem)/1.3 var(--fb);color:#343434}
+html body .ll2 h2{margin:0;font:700 clamp(2.6rem,5vw,4.6rem)/1.02 var(--fd)!important;letter-spacing:-.035em;color:#16120F!important}
+html body .ll2 h2 b{color:#F50002}
+html body .ll2-sub{margin:clamp(14px,1.6vw,22px) 0 0;font:400 clamp(1.1rem,1.5vw,1.45rem)/1.4 var(--fb);color:#343434}
+html body .ll2-q{display:block;margin-top:clamp(28px,3.6vw,56px);font:700 clamp(6rem,10vw,9.5rem)/.62 var(--fd);color:#F50002;height:.62em;letter-spacing:-.06em}
+html body .ll2 blockquote{margin:clamp(22px,2.8vw,40px) 0 0;font:500 clamp(1.75rem,3vw,2.85rem)/1.32 var(--fd);color:#16120F;max-width:20ch;letter-spacing:-.01em}
+html body .ll2 blockquote em{font-style:normal;color:#F50002}
+html body .ll2-btn{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(28px,3.4vw,48px);padding:0 30px;min-height:60px;border-radius:999px;background:#000;color:#fff!important;text-decoration:none!important;font:700 1.1rem/1 var(--fb);transition:transform .2s,background .2s}
+html body .ll2-btn:hover,html body .ll2-btn:focus-visible{background:#F50002;transform:translateY(-2px)}
+html body .ll2-btn svg{transition:transform .2s}html body .ll2-btn:hover svg{transform:translateX(4px)}
+@media (max-width:900px){html body .ll2-in{grid-template-columns:1fr}html body .ll2-art{width:min(86%,420px)}html body .ll2 blockquote{max-width:none}}
+@media (prefers-reduced-motion:reduce){html body .ll2-dot{animation:none}}
 """
 
 
@@ -1707,3 +1723,218 @@ JS += [
 ]
 
 
+
+
+# =====================================================================================================
+# 23 Dec round (2)
+# =====================================================================================================
+# Preloader: the new design (design/preloader_v174.js + .css, from eKO_preloader.html): "Where HCC" and the
+# rotating word on one line, in the brand font
+_PRE_JS = (Path(__file__).parent / "preloader_v174.js").read_text(encoding="utf-8")
+JS += [("preloader: v174 design", "57-eko-intro-js.js", r"\(function \(\) \{.*\}\)\(\);\s*\Z", lambda m: _PRE_JS + "\n", 1)]
+CSS += (Path(__file__).parent / "preloader_v174.css").read_text(encoding="utf-8")
+
+# First-visit pop-up: brand panel on the left (fizz, cap, greeting), the form on the right.
+# No "Welcome message" label and no "Signed in with your HCC single sign on" line.
+_ONB2 = r"""
+function onbHtml() {
+  const o = S.onb, st = Math.min(o.step, 2), N = 3;
+  const dots = `<div class="onb-dots" aria-hidden="true">${Array.from({ length: N }, (_, i) => `<i class="${i === st ? 'on' : i < st ? 'dn' : ''}"></i>`).join('')}</div>`;
+  const heads = [`Welcome to eKO,<span class="onb2-nm">${EKO_ME.firstH}</span>`, `Add a<span class="onb2-nm">photo</span>`, `Choose your<span class="onb2-nm">language</span>`];
+  const bub = [[6, 14, 0, 6], [18, 8, 1.2, 5], [30, 22, 2.6, 7], [44, 10, .4, 5.5], [58, 16, 1.8, 6.5], [70, 7, 3.1, 4.8], [82, 20, .9, 7.2], [92, 11, 2.2, 5.6], [12, 9, 3.6, 6], [50, 6, 4.2, 5], [64, 12, 5, 6.4], [38, 18, 4.6, 7.5]]
+    .map((b) => `<i style="--x:${b[0]}%;--s:${b[1]}px;--d:${b[2]}s;--t:${b[3]}s"></i>`).join('');
+  let body = '';
+  if (st === 0) body = `<div class="onb-f onb-f2"><label>Full name<input class="fld" data-in-txt="name" value="${esc(o.name)}" aria-label="Full name"></label>
+    <label>Designation<input class="fld" data-in-txt="desig" value="${esc(o.desig)}" aria-label="Designation"></label>
+    <label>Function<select class="fld" data-in-sel="fn" aria-label="Function">${[['isc', 'Integrated Supply Chain'], ['commercial', 'Commercial'], ['enabling', 'Enabling Functions']].map((x) => `<option value="${x[0]}" ${o.fn === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></label>
+    <label>Location<select class="fld" data-in-sel="loc" aria-label="Location">${o.loc ? '' : '<option value="" selected disabled>Choose your location</option>'}${ONB_LOCS.map((x) => `<option ${o.loc === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div>`;
+  if (st === 1) body = `<p class="muted">A clear face photo helps colleagues find and recognise you. You can add it later.</p>
+    <div class="onb-ph"><span class="onb-av ${o.photo ? 'has' : ''}" ${o.photo ? `style="background-image:url(${o.photo})"` : ''}>${o.photo ? '' : EKO_ME.initialsH}</span><label class="btn ghost sm"><input type="file" accept="image/*" data-in-file="photo" class="sr">${ic('plus', 16)} Choose a photo</label></div>`;
+  if (st === 2) body = `<p class="muted">${LANGS.length} languages are planned. English and Hindi have sample text here.</p>
+    <div class="onb-lg" role="radiogroup" aria-label="Preferred language">${LANGS.map((x) => `<button role="radio" aria-checked="${o.lang === x.id}" data-act="onbLang" data-v="${x.id}"><span class="b ${o.lang === x.id ? 'b-yellow' : 'b-soft'}">${o.lang === x.id ? ic('check', 18) : ic('globe', 18)}</span>${x.name}</button>`).join('')}</div>`;
+  const last = st === N - 1;
+  return `<div class="scrim"></div><div class="modal onb onb2" role="dialog" aria-modal="true" aria-labelledby="onb2-h"><div class="xo-b onb2-g">
+    <aside class="onb2-hero"><span class="onb2-fz" aria-hidden="true">${bub}</span><img class="onb2-cap" src="${CAP_IMG}" alt=""><span class="onb2-k">Step ${st + 1} of ${N}</span><h2 id="onb2-h">${heads[st]}</h2>${dots}</aside>
+    <div class="onb2-main">${body}
+    <div class="onb-act"><div class="row"><button class="lnk" data-act="onbSkip">Skip</button><button class="lnk" data-act="onbLater">Remind me later</button></div><div class="row">${st > 0 ? `<button class="btn ghost sm" data-act="onbBack">Back</button>` : ''}<button class="btn dark" data-act="${last ? 'onbDone' : 'onbNext'}" id="onb-next">${last ? 'Finish' : 'Continue'} ${ic('arrow', 16)}</button></div></div></div></div></div>`;
+}
+"""
+JS += [("first visit: new pop-up design", "25-app.js", r"\Z", lambda m: "\n" + _ONB2, 1)]
+CSS += """
+html body .modal.onb.onb2{width:min(1020px,calc(100vw - 32px))!important;max-width:none!important;padding:0!important;border-radius:32px!important;overflow:hidden!important;background:#fff!important;box-shadow:0 40px 120px -30px rgba(40,0,0,.55)!important}
+html body .modal.onb2 .onb2-g{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding:0!important;min-height:540px;gap:0!important}
+html body .onb2-hero{position:relative;overflow:hidden;color:#fff;padding:clamp(28px,3.4vw,44px);display:flex;flex-direction:column;justify-content:flex-end;gap:16px;
+  background-color:#2A0806;background-image:linear-gradient(160deg,rgba(245,0,2,.62) 0%,rgba(253,99,16,.5) 36%,rgba(255,182,85,.38) 60%,rgba(107,206,127,.42) 84%,rgba(106,198,205,.5) 100%),linear-gradient(135deg,#F50002,#FD6310)}
+html body .onb2-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 320px at 40% 40%,rgba(0,0,0,.22),transparent 72%);pointer-events:none}
+html body .onb2-fz{position:absolute;inset:0;pointer-events:none}
+html body .onb2-fz i{position:absolute;bottom:-30px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(255,255,255,.14) 45%,transparent 70%);opacity:0;animation:onb2b var(--t) cubic-bezier(.3,.1,.3,1) var(--d) infinite}
+@keyframes onb2b{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-640px) translateX(18px) scale(1);opacity:.85}}
+html body .onb2-cap{position:absolute;top:clamp(26px,3.4vw,44px);left:clamp(28px,3.4vw,44px);width:clamp(78px,8vw,104px);height:auto;filter:drop-shadow(0 16px 26px rgba(52,0,0,.45));animation:onb2c 5s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes onb2c{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(6deg)}}
+html body .onb2-k{position:relative;align-self:flex-start;display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);font:500 .85rem/1 var(--fb);letter-spacing:.04em;color:#fff}
+html body .onb2-hero h2{position:relative;margin:0!important;font:700 clamp(1.9rem,3.2vw,2.8rem)/1.04 var(--fd)!important;letter-spacing:-.03em;color:#fff!important;text-shadow:0 8px 28px rgba(52,0,0,.35)}
+html body .onb2-hero h2 .onb2-nm{display:block;font-size:1.32em;letter-spacing:-.035em}
+html body .onb2-hero .onb-dots{position:relative;display:flex;gap:8px;margin:4px 0 0!important}
+html body .onb2-hero .onb-dots i{display:block;width:34px;height:6px;border-radius:999px;background:rgba(255,255,255,.35)!important}
+html body .onb2-hero .onb-dots i.on{width:58px;background:#fff!important}
+html body .onb2-hero .onb-dots i.dn{background:rgba(255,255,255,.75)!important}
+html body .onb2-main{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:clamp(28px,3.6vw,48px)}
+html body .onb2-main .onb-f2{margin:0!important}
+html body .onb2-main .muted{margin:0!important}
+html body .onb2-main .onb-act{margin-top:6px!important}
+@media (max-width:760px){html body .modal.onb2 .onb2-g{grid-template-columns:1fr;min-height:0}html body .onb2-hero{min-height:230px}html body .onb2-cap{width:64px}html body .modal.onb.onb2{max-height:calc(100dvh - 24px);overflow:auto!important}}
+@media (prefers-reduced-motion:reduce){html body .onb2-fz i,html body .onb2-cap{animation:none}}
+"""
+
+# Dates That Matter: the line under the heading is 20px / 500 with 28px below; event rows are no longer links
+CSS += """
+html body #main .f-cal .fh-t>p.fsub{font-size:20px!important;font-weight:500!important;line-height:1.6!important;padding-bottom:28px!important}
+html body .f-cal .up4 .up4-nl{cursor:default}
+html body .f-cal .up4 .ua{display:none!important}
+"""
+JS += [("calendar: event rows are not links", "25-app.js", 'LIT:<li class="up" style="--d:${i}"><a href="#/calendar"><span class="ud">',
+        '<li class="up" style="--d:${i}"><a class="up4-nl"><span class="ud">', 1),
+       ("calendar: no arrow on event rows", "25-app.js", "LIT:<span class=\"ua\" aria-hidden=\"true\">${ic('ext', 20)}</span></a></li>`; }).join('')",
+        "</a></li>`; }).join('')", 1)]
+
+# On the Conveyor: the new belt (design/content/conveyor, from Conveyor_Belt_Animation_Pack): two belts with
+# gears at both ends; shout-outs and awards ride inside, the second belt runs the other way
+_CVB = r"""function v4Conveyor() {
+  const AW = [
+    { id: 'award-top-employer', t: 'Top Employer 2026', d: 'Our people practices, now recognised globally' },
+    { id: 'award-et-shark', t: 'ET BrandEquity Shark Awards 2026', d: 'GreenSweep: Driving Sustainability Through Community Engagement' },
+    { id: 'award-pro-mfg', t: 'Pro MFG Manufacturing Confluence 2026', d: 'Leading with Safety, Winning with Purpose' },
+    { id: 'award-bidadi-boiler', t: 'Best Boiler Award', d: 'Bidadi factory wins Best Boiler Award' }
+  ];
+  const col = { 'lt-red': 'c-red', 'lt-teal': 'c-teal', 'lt-ochre': 'c-ochre' };
+  const S5 = SHOUTS.map((s) => (dupe) => `<article class="cvb-p"${dupe ? ' aria-hidden="true"' : ''}><span class="cvb-av ${col[s.col] || 'c-teal'}">${s.ini ? s.ini : ic(s.icon2 || s.icon, 22)}</span><p class="cvb-t">${s.html}</p><span class="cvb-tag">${ic(s.icon, 16)} ${s.tag}</span></article>`);
+  const A4 = AW.map((a) => (dupe) => `<button type="button" class="cvb-p cvb-aw" data-eko-read="${a.id}"${dupe ? ' aria-hidden="true" tabindex="-1"' : ''}><span class="cvb-av c-ochre">${ic('award', 22)}</span><span class="cvb-t"><strong>${a.t}</strong>. ${a.d}</span><span class="cvb-tag">${ic('award', 16)} Award</span></button>`);
+  const rowA = [S5[0], A4[0], S5[1], A4[1], S5[2]], rowB = [S5[3], A4[2], S5[4], A4[3]];
+  const belt = (arr, rev) => `<div class="cvb-belt${rev ? ' rev' : ''}"><div class="cvb-win"><div class="cvb-track">${arr.map((f) => f(false)).join('')}${arr.map((f) => f(true)).join('')}</div></div>
+      <span class="cvb-run top" aria-hidden="true"></span><span class="cvb-run bot" aria-hidden="true"></span>
+      <span class="cvb-cap l" aria-hidden="true"><img src="/eko/content/conveyor/cap-ring.svg" alt=""></span><span class="cvb-cap r" aria-hidden="true"><img src="/eko/content/conveyor/cap-ring.svg" alt=""></span>
+      <img class="cvb-gear l" src="/eko/content/conveyor/rotator.svg" alt="" aria-hidden="true"><img class="cvb-gear r" src="/eko/content/conveyor/rotator.svg" alt="" aria-hidden="true"><span class="cvb-frame" aria-hidden="true"></span></div>`;
+  return `<section class="fold f-conv rv cvb" aria-label="On the conveyor">
+    <div class="fw">${fhead('Shoutouts &amp; Milestones', 'On the Conveyor.', { light: 1, sub: 'Moments from the eKO community, rolling past.', right: '' })}</div>
+    <div class="cvb-belts ${S.beltPaused ? 'paused' : ''}" id="belts">${belt(rowA, false)}${belt(rowB, true)}
+      <button class="belt-pp cvb-pp" data-act="beltPP" aria-pressed="${!!S.beltPaused}" aria-label="${S.beltPaused ? 'Play the conveyor' : 'Pause the conveyor'}">${ic(S.beltPaused ? 'play' : 'pause', 20)}</button>
+    </div>
+  </section>`;
+}
+"""
+JS += [("conveyor: new belt design", "25-app.js", r"function v4Conveyor\(\) \{\n.*?\n\}\n", lambda m: _CVB, 1)]
+CSS += """
+html body .f-conv.cvb .cvb-belts{--H:150px;--b:15px;--g:calc(var(--H) - 2*var(--b) - 12px);position:relative;display:flex;flex-direction:column;gap:clamp(36px,4vw,56px);padding:clamp(28px,3vw,44px) 0 0;zoom:1!important}
+html body .cvb-belt{position:relative;height:var(--H);margin:0 clamp(8px,1.2vw,20px)}
+html body .cvb-run{position:absolute;left:calc(var(--H)/2);right:calc(var(--H)/2);height:var(--b);background:url(/eko/content/conveyor/rib-tile.svg) 0 0/22px 100% repeat-x;animation:cvbrib var(--rib,.5s) linear infinite;z-index:1}
+html body .cvb-run.top{top:0}html body .cvb-run.bot{bottom:0;animation-direction:reverse}
+html body .cvb-belt.rev .cvb-run.top{animation-direction:reverse}html body .cvb-belt.rev .cvb-run.bot{animation-direction:normal}
+@keyframes cvbrib{to{background-position:-22px 0}}
+html body .cvb-cap{position:absolute;top:0;width:var(--H);height:var(--H);z-index:2}
+html body .cvb-cap.l{left:0;clip-path:inset(0 50% 0 0)}html body .cvb-cap.r{right:0;clip-path:inset(0 0 0 50%)}
+html body .cvb-cap img{width:100%;height:100%;display:block;animation:cvbspin 34s linear infinite reverse}
+html body .cvb-gear{position:absolute;top:50%;width:var(--g);height:var(--g);margin-top:calc(var(--g)/-2);z-index:3;animation:cvbspin 9s linear infinite reverse}
+html body .cvb-gear.l{left:calc(var(--H)/2 - var(--g)/2)}html body .cvb-gear.r{right:calc(var(--H)/2 - var(--g)/2)}
+html body .cvb-belt.rev .cvb-gear,html body .cvb-belt.rev .cvb-cap img{animation-direction:normal}
+@keyframes cvbspin{to{transform:rotate(360deg)}}
+html body .cvb-frame{position:absolute;inset:0;z-index:4;pointer-events:none;border:2px solid #4d5257;border-radius:calc(var(--H)/2)}
+html body .cvb-frame::after{content:"";position:absolute;inset:calc(var(--b) - 2px);border:2px solid #4d5257;border-radius:calc(var(--H)/2 - var(--b))}
+html body .cvb-win{position:absolute;top:var(--b);bottom:var(--b);left:calc(var(--H)*.62);right:calc(var(--H)*.62);overflow:hidden;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+html body .cvb-track{display:flex;gap:56px;height:100%;align-items:center;width:max-content;padding-left:56px;animation:cvbslide var(--dur,80s) linear infinite}
+html body .cvb-belt.rev .cvb-track{animation-direction:reverse}
+@keyframes cvbslide{to{transform:translateX(-50%)}}
+html body .cvb-p{flex:none;display:flex;align-items:center;gap:16px;max-width:min(720px,80vw);min-height:84px;padding:12px 26px 12px 12px;border-radius:999px;background:#fff;border:0;box-shadow:0 10px 0 -4px rgba(0,0,0,.16);color:#16120F;text-align:left;font:inherit}
+html body button.cvb-p{cursor:pointer}html body button.cvb-p:hover .cvb-t strong,html body button.cvb-p:focus-visible .cvb-t strong{color:#F50002}
+html body .cvb-av{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;font:700 1.15rem/1 var(--fd);color:#16120F}
+html body .cvb-av.c-red{background:#F50002;color:#fff}html body .cvb-av.c-teal{background:#6AC6CD}html body .cvb-av.c-ochre{background:#F49900}
+html body .cvb-av svg{width:24px;height:24px}
+html body .cvb-t{margin:0!important;font:500 1.05rem/1.45 var(--fb)!important;color:#16120F!important;max-width:44ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body .cvb-t strong{font-weight:700;color:#16120F;transition:color .2s}
+html body .cvb-tag{flex:none;display:inline-flex;align-items:center;gap:8px;padding-left:20px;border-left:1.5px solid rgba(22,18,15,.14);font:700 1rem/1.2 var(--fb);color:#F50002;white-space:nowrap}
+html body .cvb-tag svg{width:17px;height:17px}
+html body .cvb-belts.paused *,html body .cvb-belt:hover *{animation-play-state:paused!important}
+html body .cvb-pp{position:absolute!important;right:clamp(12px,2vw,28px);top:-8px;z-index:6}
+@media (max-width:900px){html body .f-conv.cvb .cvb-belts{--H:118px;--b:12px}html body .cvb-p{min-height:68px;gap:12px;padding:8px 18px 8px 8px}html body .cvb-av{width:48px;height:48px;font-size:1rem}html body .cvb-t{font-size:.95rem!important;max-width:32ch}html body .cvb-tag{font-size:.9rem;padding-left:14px}}
+@media (max-width:560px){html body .f-conv.cvb .cvb-belts{--H:96px;--b:10px}html body .cvb-tag{display:none}html body .cvb-t{font-size:.88rem!important;max-width:26ch}html body .cvb-av{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){html body .cvb-belts *{animation:none!important}html body .cvb-win{overflow-x:auto}}
+"""
+
+# Employee Tool Kit on Home: the colleagues photo on the left in place of Ritesh's card; on the right, files and
+# PowerPoint decks from the Employee Toolkit page
+_TK_FILES = [("Employee handbook 2026", "PDF", "2.4 MB"), ("Code of conduct", "PDF", "1.1 MB"), ("POSH policy", "PDF", "820 KB"),
+             ("Induction deck", "PPTX", "The slides from your induction call"), ("Corporate PowerPoint template", "PPTX", "16:9, with the HCC master")]
+_TK_COL = {"PDF": "#F50002", "PPTX": "#FD6310"}
+_TK_DL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
+_TK_FILES_HTML = "".join(
+    f'<button class="nhk7-f" style="--i:{i}" data-act="toast" data-m="{t} is downloading"><span class="doc" data-ty="{ty.lower()}" style="--c:{_TK_COL[ty]}"><b>{ty}</b></span>'
+    f'<span class="tt">{t}<small>{m}</small></span><span class="dl">{_TK_DL}</span></button>' for i, (t, ty, m) in enumerate(_TK_FILES))
+JS += [("tool kit: colleagues photo instead of Ritesh's card", "27-app.js", r'<article class="eko-tw" aria-label="A welcome message from [^"]*">.*?</article>',
+        lambda m: '<figure class="eko-tkph"><img src="/eko/content/toolkit/employee-toolkit-home.webp" alt="Two HCC colleagues talking over a laptop at work" loading="lazy"></figure>', 1),
+       ("tool kit: files and decks from the toolkit", "27-app.js",
+        "LIT:<div class=\"nhk7-files eko-tk-files\" data-nh-k7files>${(() => { const t = K7.tab; K7.tab = 'docs'; const h = kit7Files(); K7.tab = t; return h; })()}</div>\n          <a class=\"eko-tk-b\"",
+        '<div class="nhk7-files eko-tk-files" data-nh-k7files>' + _TK_FILES_HTML.replace("`", "\\`").replace("${", "\\${") + '</div>\n          <a class="eko-tk-b"', 1)]
+CSS += """
+html body .nhk7 .eko-tkph{margin:0;position:relative;border-radius:28px;overflow:hidden;min-height:100%;box-shadow:0 24px 60px -28px rgba(60,20,10,.35)}
+html body .nhk7 .eko-tkph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 40%;display:block}
+@media (max-width:900px){html body .nhk7 .eko-tkph{min-height:0;aspect-ratio:3/2}}
+"""
+
+# Presence in India: the Bengaluru head office card uses the new lobby photo
+JS += [("presence in india: Bangalore office photo", "15-app.js", 'LIT:"Head office": "/eko/img/b4ecf298fd.webp"', '"Head office": "/eko/content/img/bangalore-office.webp"', 1)]
+
+# Header and footer: Viva Hub in Quick links and the footer, KO Chat in the footer; no Community in the menus;
+# "Learning and external sites" is now L&D (data/menu.json)
+JS += [("quick links: Viva Hub by default", "25-app.js", "LIT:const QL_DEFAULT = ['hrdesk', 'it', 'leave', 'pay', 'dir', 'docs', 'learn', 'events'];",
+        "const QL_DEFAULT = ['hrdesk', 'it', 'leave', 'pay', 'dir', 'docs', 'learn', 'events', 'viva'];", 1),
+       ("menu: no Community in the mega menu", "25-app.js", "LIT:  { t: 'Community', go: '/community', icon: 'chat', col: 'b-green', d: 'Social feed, groups and Viva Engage' },\n", "", 1),
+       ("footer: Viva Hub and KO Chat", "25-app.js",
+        "LIT:${TOP_SEARCH.map((x, i) => `<button data-act=\"topGo\" data-i=\"${i}\">${x.t} ${ic('arrow', 14)}</button>`).join('')}</nav>",
+        "${TOP_SEARCH.map((x, i) => `<button data-act=\"topGo\" data-i=\"${i}\">${x.t} ${ic('arrow', 14)}</button>`).join('')}"
+        + "<a class=\"ft-x\" href=" + json.dumps(L["vivahub"]) + " target=\"_blank\" rel=\"noopener\">Viva Hub ${ic('ext', 14)}</a>"
+        + "<a class=\"ft-x\" href=" + json.dumps(L["kochat"]) + " target=\"_blank\" rel=\"noopener\">KO Chat ${ic('ext', 14)}</a></nav>", 1)]
+
+# Brand Assets › Virtual backgrounds: without "What it takes to be digital" (Becoming the Best)
+def _pg_no_btb(m):
+    pg, end = json.JSONDecoder().raw_decode(m.group(1))
+    a = pg["assets"]
+    i = a.index('<img alt="What it takes to be digital"'); st = a.rfind('<figure class="b7-f', 0, i); en = a.index("</figure>", i) + len("</figure>")
+    pg["assets"] = a[:st] + a[en:]
+    return "var PG=" + json.dumps(pg, ensure_ascii=False) + m.group(1)[end:]
+JS += [("brand assets: drop What it takes to be digital", "63-eko-d-js.js", r"var PG=(.*)\Z", _pg_no_btb, 1)]
+
+# Fonts: TCCC only. Every other face (Montserrat, Caveat, Lilita, the intro's Poppins and Serif) now points at the
+# TCCC Unity files; Noto Sans stays only for Indian scripts (TCCC has no Devanagari, Kannada, Tamil and so on).
+_ALIAS = {"Montserrat": "TCCC Unity Text", "eKO Intro Poppins": "TCCC Unity Text", "Caveat": "TCCC Unity Text",
+          "V107 Lilita": "TCCC Unity Headline", "eKO Intro Serif": "TCCC Unity Headline", "Noto Sans": "TCCC Unity Text"}
+def CSS_POST(css):
+    faces = re.findall(r"@font-face\s*\{[^}]*\}", css)
+    tccc = {}
+    for f in faces:
+        fam = re.search(r"font-family:\s*['\"]?([^;'\"]+)", f).group(1).strip()
+        w = re.search(r"font-weight:\s*([\d ]+)", f); src = re.search(r"src:\s*([^;}]+)", f)
+        if fam.startswith("TCCC Unity") and src:
+            tccc.setdefault(fam, {})[w.group(1).strip() if w else "400"] = src.group(1).strip()
+    out = css
+    for f in faces:
+        fam = re.search(r"font-family:\s*['\"]?([^;'\"]+)", f).group(1).strip()
+        if fam in _ALIAS:
+            out = out.replace(f, f.replace("{", "{unicode-range:U+0900-0DFF,U+1CD0-1CFF,U+A8E0-A8FF;", 1) if fam == "Noto Sans" else "")
+    add = []
+    for fam, tgt in _ALIAS.items():
+        for w, src in sorted(tccc.get(tgt, {}).items()):
+            rng = "unicode-range:U+0000-08FF,U+0E00-FFFF;" if fam == "Noto Sans" else ""
+            add.append(f"@font-face{{font-family:'{fam}';font-weight:{w};font-style:normal;font-display:swap;{rng}src:{src}}}")
+    return out + "\n/* TCCC only: other families are aliases of the TCCC Unity files */\n" + "\n".join(add) + "\n"
+CSS += """
+html body footer .fx-q{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html body footer .fx-q a.ft-x{font-weight:600!important;text-decoration:none!important;display:inline-flex;align-items:center;gap:6px}
+html body #main section.ll2 h2,html body #main section.ll2 h2 *{font-weight:700!important}
+html body #main section.ll2 h2 b{color:#F50002!important;-webkit-text-fill-color:#F50002!important;background:none!important}
+html body #main section.ll2 .ll2-q{font-size:clamp(7rem,11vw,10.5rem)!important}
+"""
+CSS += """
+@media (max-width:760px){html body .onb2-cap{left:auto!important;right:22px;top:20px!important;width:58px!important}html body .onb2-hero{padding-top:28px!important}}
+"""
+CSS += """
+@media (max-width:560px){html body .cvb-p{max-width:min(300px,72vw)}html body .cvb-win{left:calc(var(--H)*.5);right:calc(var(--H)*.5)}}
+"""

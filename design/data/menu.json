@@ -102,7 +102,7 @@
     },
     {
       "id": "learn",
-      "label": "Learning and external sites",
+      "label": "L&D",
       "icon": "cap",
       "colour": "b-yellow",
       "items": [
@@ -119,19 +119,6 @@
         {
           "title": "Work That Matters",
           "icon": "target",
-          "soon": true
-        }
-      ]
-    },
-    {
-      "id": "comm",
-      "label": "Community",
-      "icon": "chat",
-      "colour": "b-teal",
-      "items": [
-        {
-          "title": "Employee resource groups (Viva Engage)",
-          "icon": "chat",
           "soon": true
         }
       ]

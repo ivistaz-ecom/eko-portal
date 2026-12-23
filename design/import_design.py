@@ -160,6 +160,10 @@ def apply_overrides(out: Path) -> None:
     if css:
         with open(out / "app.css", "a", encoding="utf-8") as fh:
             fh.write("\n" + css)
+    post = getattr(overrides, "CSS_POST", None)  # optional: a function that rewrites the finished app.css
+    if post:
+        p = out / "app.css"
+        p.write_text(post(p.read_text(encoding="utf-8")), encoding="utf-8")
 
 
 def main() -> None:
