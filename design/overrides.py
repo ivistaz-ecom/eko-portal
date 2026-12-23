@@ -1951,3 +1951,18 @@ html body #main section.ll2 blockquote{margin:18px 0 0!important;font:500 clamp(
 html body #main section.ll2 .ll2-btn{margin-top:28px!important;min-height:0!important;padding:14px 26px!important;gap:10px!important;font:700 .95rem/1 var(--fd)!important}
 html body #main section.ll2 .ll2-btn:hover,html body #main section.ll2 .ll2-btn:focus-visible{transform:none}
 """
+
+# Leader's Lens, refined: smaller photo, 18px name / 16px role, quieter quote, spacing as the other sections
+CSS += """
+html body #main section.ll2 .ll2-in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;gap:clamp(32px,5vw,80px)!important;align-items:center!important}
+html body #main section.ll2 .ll2-art{width:min(100%,380px)!important}
+html body #main section.ll2 .ll2-dot.o{width:clamp(26px,2.8vw,40px)!important;left:-2%!important;top:38%!important}
+html body #main section.ll2 .ll2-dot.k{width:clamp(16px,1.8vw,26px)!important;right:8%!important;top:24%!important}
+html body #main section.ll2 .ll2-ph figcaption{margin-top:18px!important;gap:4px!important}
+html body #main section.ll2 .ll2-ph figcaption b{font:700 18px/1.3 var(--fd)!important;color:#16120F!important}
+html body #main section.ll2 .ll2-ph figcaption span{font:400 16px/1.4 var(--fb)!important;color:#343434!important}
+html body #main section.ll2 .ll2-q{margin-top:28px!important;font-size:clamp(3.4rem,4.4vw,4.4rem)!important}
+html body #main section.ll2 blockquote{margin:14px 0 0!important;font:500 clamp(1.2rem,1.6vw,1.45rem)/1.55 var(--fd)!important;max-width:32ch!important;letter-spacing:0!important}
+html body #main section.ll2 .ll2-btn{margin-top:28px!important}
+@media (max-width:900px){html body #main section.ll2 .ll2-in{grid-template-columns:1fr!important}html body #main section.ll2 .ll2-art{width:min(72%,300px)!important}}
+"""
