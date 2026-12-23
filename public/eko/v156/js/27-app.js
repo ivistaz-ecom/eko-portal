@@ -730,7 +730,7 @@
       ${fhead('Engagement zone', 'Give back, play and <em>have your say.</em>', { light: 1, sub: 'CSR activities every month, a live poll, a quick quiz and a brand memory game, all in one place.' })}
       <div class="eng4">
         <article class="gm up"><span class="kk">${ic('leaf', 16)} CSR · This month</span><h3>CSR activities</h3>${csr}</article>
-        <article class="gm up" style="--d:1"><span class="kk">${ic('poll', 16)} Feedback · Live poll</span><h3>${SAY_POLL.q}</h3><div class="o4" role="group" aria-label="Poll options">${poll}</div></article>
+        <article class="gm up" style="--d:1"><span class="kk">${ic('target', 16)} Quick quiz · ${QUIZ2.length} questions</span>${ekoQz2()}</article>
         <article class="gm up" style="--d:2"><span class="kk">${ic('target', 16)} Quick quiz · ${QUIZ.length} questions</span>${quiz}</article>
         <article class="gm up" style="--d:3"><span class="kk">${ic('sparkle', 16)} Match the brands</span><h3>Memory game</h3>${game}</article>
       </div>
@@ -746,7 +746,7 @@
     const L = HL52();
     return `<section class="nh-sec hl52 hl59" aria-label="Highlights"><div class="nh-in"><header class="hl52-h"><div><span class="nh-eyb">Highlights · This week</span><h2 class="hl52-t">What’s been happening</h2></div></header></div>
       <div class="nh-in"><div class="hl61m">${[[0, 1], [2, 3], [4, 5]].map((c, ci) => `<div class="col">${c.filter((i) => L[i]).map((i, k) => { const x = L[i]; const PL = window.PIN_LOGOS || {}, pin = [['coke', 'Coca-Cola'], ['tu', 'Thums Up'], ['fanta', 'Fanta'], ['maaza', 'Maaza'], ['sprite', 'Sprite'], [PL.monster ? 'monster' : 'limca', PL.monster ? 'Monster Energy' : 'Limca']][i];
-            return `<a class="it" href="${x[2]}"><span class="pin74 ${pin[0]}" aria-hidden="true">${PL[pin[0]] ? `<img src="${PL[pin[0]]}" alt="">` : `<b>${pin[1]}</b>`}</span><span class="ph" style="--ar:${[['4/2.25', '4/5'], ['4/3.2', '4/2.6'], ['4/2.6', '4/6']][ci][k]}"><img src="${x[0]}" alt="" loading="lazy"></span><b>${esc(x[1])}</b><small>${esc(x[3] || '')}</small></a>`; }).join('')}</div>`).join('')}</div></div>
+            return `<a class="it" href="${x[2]}"><span class="pin74 ${pin[0]}" aria-hidden="true">${PL[pin[0]] ? `<img src="${PL[pin[0]]}" alt="">` : `<b>${pin[1]}</b>`}</span><span class="ph" style="--ar:${[['4/2.25', '4/2.6'], ['4/3.2', '4/5'], ['4/2.6', '16/9']][ci][k]}"><img src="${x[0]}" alt="" loading="lazy"></span><b>${esc(x[1])}</b><small>${esc(x[3] || '')}</small></a>`; }).join('')}</div>`).join('')}</div></div>
     </section>`;
   }
 
@@ -1211,7 +1211,7 @@
   if (V === 6) document.documentElement.classList.add('nh-doc6');
   if (window.NH_PRE === 40) { document.documentElement.classList.add('nh-pre40'); document.documentElement.style.setProperty('--nh-login', 'linear-gradient(135deg,#F50002,#FD6310)'); }
   /* v43: Organisation structure uses the same people finder as the home page */
-  ROUTES.leadOrg = function () { return `${crumbs('Our Leadership', 'Organisation structure')}${pageHero('team', 'Colleagues talking together', 'Our Leadership', 'Organisation structure', 'From the CEO to every team on the ground. Search for anyone, or pick a function, a department and a location.')}<div class="nh nh-v6 nhorg" data-nh-root>${life()}</div>`; };
+  ROUTES.leadOrg = function () { return `${crumbs('Our Leadership', 'Our Network')}${pageHero('team', 'Colleagues talking together', 'Our Leadership', 'Our Network', 'From the CEO to every team on the ground. Search for anyone, or pick a function, a department and a location.')}<div class="nh nh-v6 nhorg" data-nh-root>${life()}</div>`; };
   /* plug into the v34 shell */
   ROUTES.home = page;
   const _after = v4After;

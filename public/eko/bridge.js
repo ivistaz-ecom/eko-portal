@@ -573,7 +573,17 @@
   /* ---- back-to-top bottle: a mute button for its pop and fizz sound (remembered in this browser) ---- */
   var SND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
   var SND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l6 6M22 9l-6 6"/></svg>';
-  try { S.mute = localStorage.getItem('eko_mute') === '1'; } catch (e) { /* private mode */ }
+  /* Home: sound on by default, with the mute button (the choice holds for this visit).
+     Inner pages: always muted, and the button is hidden. */
+  var homeMute = false;
+  try { homeMute = sessionStorage.getItem('eko_mute_home') === '1'; } catch (e) { /* private mode */ }
+  function isHome() { return !S.route || S.route === 'home'; }
+  function muteSync() {
+    var home = isHome(); S.mute = home ? homeMute : true;
+    var b = document.querySelector('#btlw .eko-mute');
+    if (b) { b.hidden = !home; b.style.display = home ? '' : 'none'; mutePaint(b); }
+  }
+  S.mute = isHome() ? homeMute : true;
   function mutePaint(b) {
     b.innerHTML = S.mute ? SND_OFF : SND_ON;
     b.setAttribute('aria-pressed', String(!!S.mute));
@@ -581,17 +591,23 @@
     b.title = S.mute ? 'Sound off' : 'Sound on';
   }
   function muteBtn() {
-    var w = document.getElementById('btlw'); if (!w || w.querySelector('.eko-mute')) return;
+    var w = document.getElementById('btlw'); if (!w) return;
+    if (w.querySelector('.eko-mute')) { muteSync(); return; }
     var b = document.createElement('button'); b.type = 'button'; b.className = 'eko-mute'; mutePaint(b);
     b.addEventListener('click', function (e) {
-      e.stopPropagation(); S.mute = !S.mute;
-      try { localStorage.setItem('eko_mute', S.mute ? '1' : '0'); } catch (x) { /* ignore */ }
+      e.stopPropagation(); if (!isHome()) return;
+      homeMute = !homeMute; S.mute = homeMute;
+      try { sessionStorage.setItem('eko_mute_home', homeMute ? '1' : '0'); } catch (x) { /* ignore */ }
       mutePaint(b); if (typeof toast === 'function') toast(S.mute ? 'Bottle sound off' : 'Bottle sound on');
     });
-    w.appendChild(b);
+    w.appendChild(b); muteSync();
   }
   muteBtn(); setTimeout(muteBtn, 1500);
   new MutationObserver(muteBtn).observe(document.body, { childList: true }); // the bottle is added or redrawn later
+  var lastRoute = S.route;
+  setInterval(function () { if (S.route !== lastRoute) { lastRoute = S.route; muteSync(); } }, 300);
+  window.addEventListener('popstate', function () { setTimeout(muteSync, 50); });
+  window.addEventListener('hashchange', function () { setTimeout(muteSync, 50); });
 
   /* ---- header height (mobile header is shorter, so banners must not slide over the ticker) ---- */
   function hdrSync() {

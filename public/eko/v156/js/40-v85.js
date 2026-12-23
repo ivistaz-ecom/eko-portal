@@ -48,7 +48,7 @@
       <div class="v85-head"><span class="v85-eyb">Employee Resource Groups</span><h2 id="v85-erg-h">Find your people</h2><p>Join communities and connect with people across HCC</p><p class="v85-note">Every group has its own page and a Viva Engage community. Join on request, and a moderator approves.</p></div>
       <div class="v85-erg-g">${ERG85.map((e) => { const j = !!joined[e.id]; return `<article class="v85-ec" style="--c:${e.c}"><div class="v85-ec-im"><img class="im" src="${e.img}" alt="${H(e.alt)}"><span class="v85-ec-ic" aria-hidden="true">${ic(e.icon, 22)}</span></div><div class="v85-ec-b"><h3>${H(e.t)}</h3><p class="v85-ec-tg">${H(e.tag)}</p><p>${H(e.d)}</p><button class="bt sm ${j ? 'bt-o' : 'bt-k'}" data-act="join" data-id="${e.id}" aria-pressed="${j}">${j ? 'Joined ' + ic('check', 16) : 'Join the group'}</button></div></article>`; }).join('')}</div>
     </div></section></div>`;
-    lifeW.insertAdjacentHTML('beforebegin', html);
+    { const jw = Q('.mixk-join'); if (jw) jw.insertAdjacentHTML('afterend', html); else lifeW.insertAdjacentHTML('beforebegin', html); }
   }
 
   /* ---------- 7. CSR: its own fold, in a grid; the poll comes and goes ---------- */

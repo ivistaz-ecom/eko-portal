@@ -70,7 +70,7 @@
     if (route() !== 'leadOrg') return;
     const o = Q('main.pg4 .nhorg'); if (!o) return;
     o.classList.add('v91-org');
-    const e = Q('.nh-eyb', o); if (e) e.textContent = 'Organisation structure';
+    const e = Q('.nh-eyb', o); if (e) e.textContent = 'Our Network';
     if (!Q('.v91-orgs', o)) {
       const h = Q('h2', o); const n = LEAD.length - 1; const d = ORG.fns.reduce((a, f) => a + f.depts.length, 0);
       if (h) h.insertAdjacentHTML('afterend', `<ul class="v91-orgs" aria-label="The structure at a glance"><li><b>1</b>Chief Executive Officer</li><li><b>${ORG.fns.length}</b>Functions</li><li><b>${n}</b>Leaders</li><li><b>${d}</b>Departments</li></ul>`);

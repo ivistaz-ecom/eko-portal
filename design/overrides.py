@@ -1551,3 +1551,72 @@ CSS += """
 .bn[data-bn="campaign-assets"] .bn-r::after{background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 55%)!important}
 .bn[data-bn="campaign-assets"] .bn-r img{object-position:right center!important}
 """
+
+# =====================================================================================================
+# 22 Dec round
+# =====================================================================================================
+# At a glimpse: the 16:9 slot for the 6th card; the magnets follow the cards that swapped (2nd <-> 4th in data)
+JS += [("glimpse: shapes follow the photos, 6th 16:9", "27-app.js", "LIT:[['4/2.25', '4/5'], ['4/3.2', '4/2.6'], ['4/2.6', '4/6']][ci][k]", "[['4/2.25', '4/2.6'], ['4/3.2', '4/5'], ['4/2.6', '16/9']][ci][k]", 1)]
+
+# Top five heading: same as Dates That Matter
+CSS += """
+html body #main #nh-news .nhn-dl .nh-eyb{color:#16120F}
+html body #main #nh-news .nhn-dh{margin-top:16px!important}
+html body #main #nh-news .nhn-dl .v79-sub{font-size:18.72px!important;line-height:1.6!important;margin-top:18px!important;color:#16120F!important}
+html body #main #nh-news h2 .eko-gw{background-image:linear-gradient(274deg,#FD6310 0%,#F50002 100%)!important}
+"""
+
+# After the Leader's Lens: Looking for someone?, New roles, then Find your people
+JS += [("home: ERG after New joiners", "40-v85.js", "LIT:    lifeW.insertAdjacentHTML('beforebegin', html);",
+        "    { const jw = Q('.mixk-join'); if (jw) jw.insertAdjacentHTML('afterend', html); else lifeW.insertAdjacentHTML('beforebegin', html); }", 1)]
+
+# Refresh corner: no poll, two quizzes side by side (the second quiz takes next week's three questions)
+_QZ2 = r"""
+;const QUIZ2 = (() => { const n = QUIZ_BANK.length, sets = Math.floor(n / 3), k = ((QUIZ_WEEK + 1) % sets) * 3; return QUIZ_BANK.slice(k, k + 3).map((x, j) => { const r = (QUIZ_WEEK + j + k + 1) % x.opts.length; const opts = x.opts.slice(r).concat(x.opts.slice(0, r)); return { q: x.q, opts, ans: (x.ans - r + opts.length) % opts.length, why: x.why }; }); })();
+function ekoQz2() {
+  if (!S.qz2) S.qz2 = { i: 0, score: 0, pick: null, done: false };
+  const z = S.qz2, Q2 = QUIZ2, q = Q2[z.i];
+  if (z.done) return `<div class="qz-end"><span class="qz-sc">${z.score}<small>/${Q2.length}</small></span><p>${z.score === Q2.length ? 'Perfect score. Well done.' : 'Nice try. Play again to improve your score.'}</p><button class="bt bt-k sm" data-act="qz2Reset">Play again</button></div>`;
+  return `<div class="qz-p" aria-label="Question ${z.i + 1} of ${Q2.length}">${Q2.map((x, i) => `<i class="${i < z.i ? 'dn' : i === z.i ? 'on' : ''}"></i>`).join('')}</div><h3>${q.q}</h3><div class="o4" role="group" aria-label="Quiz options">${q.opts.map((o, i) => { const c = z.pick == null ? '' : i === q.ans ? 'ok' : i === z.pick ? 'no' : ''; return `<button class="op ${c}" data-act="qz2Pick" data-v="${i}" data-fk="qy${i}" ${z.pick != null ? 'aria-disabled="true"' : ''}>${c === 'ok' ? ic('check', 18) : c === 'no' ? ic('x', 18) : ''}${o}</button>`; }).join('')}</div><p class="note" aria-live="polite">${z.pick == null ? 'Pick an answer to check it' : (z.pick === q.ans ? 'Correct! ' : 'Not quite. ') + q.why}</p>${z.pick != null ? `<button class="bt bt-k sm" data-act="qz2Next">${z.i >= Q2.length - 1 ? 'See my score' : 'Next question'} ${ic('arrow', 16)}</button>` : ''}`;
+}
+ACT.qz2Pick = (el) => { if (!S.qz2 || S.qz2.pick != null) return; S.qz2.pick = +el.dataset.v; if (S.qz2.pick === QUIZ2[S.qz2.i].ans) S.qz2.score++; keep(renderMain); };
+ACT.qz2Next = () => { if (S.qz2.i >= QUIZ2.length - 1) S.qz2.done = true; else { S.qz2.i++; S.qz2.pick = null; } keep(renderMain); };
+ACT.qz2Reset = () => { S.qz2 = { i: 0, score: 0, pick: null, done: false }; keep(renderMain); };
+"""
+JS += [("refresh corner: second quiz (defs)", "25-app.js", r"\Z", lambda m: "\n" + _QZ2, 1),
+       ("refresh corner: poll becomes a second quiz", "27-app.js",
+        "LIT:<article class=\"gm up\" style=\"--d:1\"><span class=\"kk\">${ic('poll', 16)} Feedback · Live poll</span><h3>${SAY_POLL.q}</h3><div class=\"o4\" role=\"group\" aria-label=\"Poll options\">${poll}</div></article>",
+        "<article class=\"gm up\" style=\"--d:1\"><span class=\"kk\">${ic('target', 16)} Quick quiz · ${QUIZ2.length} questions</span>${ekoQz2()}</article>", 1)]
+
+# Our Leadership menu: Leadership team first; Organisation structure is now Our Network
+JS += [("menu: leadership team first", "25-app.js",
+        "LIT:    { t: 'Organisation structure', go: '/leadOrg', icon: 'grid', d: 'How leadership is organised' },\n    { t: 'Leadership team', go: '/leadTeam', icon: 'users', d: 'Photo, name and designation' }] },",
+        "    { t: 'Leadership team', go: '/leadTeam', icon: 'users', d: 'Photo, name and designation' },\n    { t: 'Our Network', go: '/leadOrg', icon: 'grid', d: 'How leadership is organised' }] },", 1),
+       ("rename: Our Network (25)", "25-app.js", "LIT:'Organisation structure'", "'Our Network'", 9),
+       ("rename: Our Network (27)", "27-app.js", "LIT:'Organisation structure'", "'Our Network'", 2),
+       ("rename: Our Network (v91)", "45-v91.js", "LIT:e.textContent = 'Organisation structure'", "e.textContent = 'Our Network'", 1),
+       ("rename: Our Network (pill)", "25-app.js", "LIT:Organisation structure ${ic(", "Our Network ${ic(", 1)]
+
+# Brand Assets: badges move to Campaign assets (first type); banner title "Campaign assets"
+def _pg_badges(m):
+    pg, end = json.JSONDecoder().raw_decode(m.group(1))
+    a = pg["assets"]; j = a.index("<h3>Badges"); st = a.rfind('<div class="b7-rh">', 0, j)
+    k = a.index("</article></div>", a.rindex("Badge_Own_Grow_Win_white_58mm_print.pdf")) + len("</article></div>")
+    blk = a[st:k]; pg["assets"] = a[:st] + a[k:]
+    blk = re.sub(r'<span class="b7-rn">.*?</span>(?=</div><div class="b7-rail)', "", blk, flags=re.S)
+    blk = blk.replace('class="b7-rail bd-rail"', 'class="b7-rail bd-rail mcx-bd"')
+    mo = pg["more"]
+    mo = mo.replace('<button aria-selected="true" data-sub="m0" role="tab">', '<button aria-selected="false" data-sub="m0" role="tab">', 1)
+    mo = mo.replace('<div aria-label="Asset type" class="b7-chips" role="tablist">',
+                    '<div aria-label="Asset type" class="b7-chips" role="tablist"><button aria-selected="true" data-sub="mb" role="tab"><span>Badges</span><em>4</em></button>', 1)
+    mo = mo.replace('<div class="b7-sp" data-sp="m0">', '<div class="b7-sp" data-sp="mb">' + blk + '</div><div class="b7-sp" data-sp="m0" hidden="">', 1)
+    pg["more"] = mo
+    return "var PG=" + json.dumps(pg, ensure_ascii=False) + m.group(1)[end:]
+JS += [("campaign assets: badges moved from Brand Assets", "63-eko-d-js.js", r"var PG=(.*)\Z", _pg_badges, 1),
+       ("campaign assets: banner title", "63-eko-d-js.js", "LIT:'Brand Assets','More campaign assets',", "'Brand Assets','Campaign assets',", 1)]
+CSS += """
+html body #main .ba7 .mcx-bd{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;overflow:visible!important;padding:0!important;margin:0!important}
+@media (max-width:1100px){html body #main .ba7 .mcx-bd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body #main .ba7 .mcx-bd>.bd-c{width:auto!important;min-width:0!important;flex:none!important}
+
+"""

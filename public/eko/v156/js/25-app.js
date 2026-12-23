@@ -318,7 +318,7 @@ const PAGES = [
   { t: 'Own Grow Win', go: '/who', icon: 'target', col: 'b-orange', d: 'Mission, values and behaviours' },
   { t: 'What we do', go: '/what', icon: 'sparkle', col: 'b-orange', d: 'How we work, end to end' },
   { t: 'Our Leadership', go: '/leadership', icon: 'users', col: 'b-teal', d: 'Organisation structure, team and messages' },
-  { t: 'Organisation structure', go: '/leadOrg', icon: 'grid', col: 'b-teal', d: 'Our Leadership' },
+  { t: 'Our Network', go: '/leadOrg', icon: 'grid', col: 'b-teal', d: 'Our Leadership' },
   { t: 'Leadership team', go: '/leadTeam', icon: 'users', col: 'b-teal', d: 'Our Leadership' },
   { t: 'Message from the leaders', go: '/leadMsg', icon: 'mega', col: 'b-teal', d: 'Our Leadership, monthly' },
   { t: 'Functions', go: '/functions', icon: 'grid', col: 'b-green', d: 'Integrated Supply Chain, Commercial, Enabling Functions' },
@@ -797,7 +797,7 @@ function v4India() {
   return `<section class="fold f-india rv" aria-label="${t('india')}"><div class="fw"><div class="in4">
     <div class="in-tx">${fhead(t('india'), 'Our people, <span style="color:var(--yellow)">our plants.</span>', { light: 1, sub: 'Find a factory, a zone office or a distribution center.' })}
       <div class="in-stats up" style="--d:3"><div><b>${nP}</b><span><i class="lg-p"></i>Plants</span></div><div><b>${nO}</b><span><i class="lg-o"></i>Offices</span></div></div>
-      <div class="in-btns up" style="--d:4"><a class="bt bt-w" href="#/leadOrg">Organisation structure ${ic('arrow', 18)}</a><a class="bt bt-gl" href="#/locations">Our operations in India ${ic('arrow', 18)}</a></div></div>
+      <div class="in-btns up" style="--d:4"><a class="bt bt-w" href="#/leadOrg">Our Network ${ic('arrow', 18)}</a><a class="bt bt-gl" href="#/locations">Our operations in India ${ic('arrow', 18)}</a></div></div>
     <div class="icar up" id="icar" style="--d:1" aria-roledescription="carousel" aria-label="Our people and our locations">
       <div class="icar-tr" style="transform:translateX(-${sl * 100}%)">
         <div class="isl" aria-hidden="${sl !== 0}"><figure class="in-ph2">${im('factory', 'HCC colleagues standing in front of the plant')}<figcaption><span class="eyb l">Our people</span><strong>Thousands of colleagues, one team</strong></figcaption></figure></div>
@@ -1197,7 +1197,7 @@ function route() {
   const was = S.route; S.route = (p === 'login' || ROUTES[p]) ? p : 'home'; S.q = q;
   document.body.classList.toggle('is-login', S.route === 'login');
   S.menu = null; S.mega = false; S.qlMega = false; S.palette = false; S.modal = null; S.drawer = null; S.dept = null; S.railExtra = null; S.dd = null; if (S.xo !== 'onb') S.xo = null; document.body.classList.remove('fab-open');
-  const names = { toolkit: 'Toolkit', home: 'Home', ourHccb: 'Our HCC', leadership: 'Our leadership', functions: 'Functions', assets: 'Brand Assets', news: 'News and campaigns', calendar: 'Calendar', community: 'Community', hr: 'HR Services', locations: 'Presence in India', search: 'Smart Search', login: 'Sign in', about: 'About us', who: 'Who we are', what: 'What we do', leadOrg: 'Organisation structure', leadTeam: 'Leadership team', leadMsg: 'Message from the leaders', isc: 'Integrated Supply Chain', commercial: 'Commercial', enabling: 'Enabling Functions', svc: 'Services', kitMsg: 'Welcome message', acronyms: 'Know your acronyms', life: 'Life at HCC', say: 'Have your say', games: 'Quizzes and Games', local: 'Local news', holidays: 'Holidays' };
+  const names = { toolkit: 'Toolkit', home: 'Home', ourHccb: 'Our HCC', leadership: 'Our leadership', functions: 'Functions', assets: 'Brand Assets', news: 'News and campaigns', calendar: 'Calendar', community: 'Community', hr: 'HR Services', locations: 'Presence in India', search: 'Smart Search', login: 'Sign in', about: 'About us', who: 'Who we are', what: 'What we do', leadOrg: 'Our Network', leadTeam: 'Leadership team', leadMsg: 'Message from the leaders', isc: 'Integrated Supply Chain', commercial: 'Commercial', enabling: 'Enabling Functions', svc: 'Services', kitMsg: 'Welcome message', acronyms: 'Know your acronyms', life: 'Life at HCC', say: 'Have your say', games: 'Quizzes and Games', local: 'Local news', holidays: 'Holidays' };
   document.title = (names[S.route] || 'Home') + ' | eKO, HCC Employee Portal';
   if (S.route === 'assets' && !S.checks.c4) { S.checks.c4 = true; save(); }
   renderHeader(); renderRail(); renderMain(); renderOverlay(); measureHdr(); setTimeout(btlUpdate, 60);
@@ -1461,8 +1461,8 @@ const NAVX = [
     { t: 'Own Grow Win', go: '/who', icon: 'target', d: 'Mission, values and behaviours' },
     { t: 'What we do', go: '/what', icon: 'sparkle', d: 'How we work, end to end' }] },
   { id: 'lead', t: 'Our Leadership', route: 'leadership', d: 'The people steering HCC.', items: [
-    { t: 'Organisation structure', go: '/leadOrg', icon: 'grid', d: 'How leadership is organised' },
-    { t: 'Leadership team', go: '/leadTeam', icon: 'users', d: 'Photo, name and designation' }] },
+    { t: 'Leadership team', go: '/leadTeam', icon: 'users', d: 'Photo, name and designation' },
+    { t: 'Our Network', go: '/leadOrg', icon: 'grid', d: 'How leadership is organised' }] },
   { id: 'func', t: 'Functions', route: 'functions', d: 'Three groups, one HCC.', items: [
     { t: 'Integrated Supply Chain', go: '/isc', icon: 'building', d: 'Factories, procurement and operations' },
     { t: 'Commercial', go: '/commercial', icon: 'briefcase', d: 'Commercial and Modern Trade' },
@@ -1880,12 +1880,12 @@ function pageWhat() {
 function pageLead() {
   return `${crumbs('Our Leadership')}${pageHero('video', 'A leader speaking in an interview', 'Our Leadership', 'The people steering HCC', 'See how leadership is organised, meet the team and read the monthly message.')}
   <section class="rv">${secH('Choose a page', {})}<div class="grid g3">
-  ${pgCard('/leadOrg', 'grid', 'b-teal', 'Organisation structure', 'How leadership at HCC is organised.')}
+  ${pgCard('/leadOrg', 'grid', 'b-teal', 'Our Network', 'How leadership at HCC is organised.')}
   ${pgCard('/leadTeam', 'users', 'b-yellow', 'Leadership team', 'Photo, name and designation of each leader.')}
   ${pgCard('/leadMsg', 'mega', 'b-orange', 'Message from the leaders', 'The monthly message from our leaders.')}</div></section>`;
 }
 function pageLeadOrgBase() {
-  return `${crumbs('Our Leadership', 'Organisation structure')}<section class="rv">${secH('Organisation structure', { chip: 'Sample', sub: 'How leadership is organised. Names and designations are to be supplied by HCC.' })}
+  return `${crumbs('Our Leadership', 'Our Network')}<section class="rv">${secH('Our Network', { chip: 'Sample', sub: 'How leadership is organised. Names and designations are to be supplied by HCC.' })}
   <div class="org"><article class="card pad org-top"><span class="avatar b-yellow" style="width:64px;height:64px;color:#111111">HR</span><strong>Hemant Rupani</strong><span class="muted">CEO, HCC</span></article><span class="org-l" aria-hidden="true"></span>
   <div class="org-row">${[['Integrated Supply Chain', '/isc', 'building', 'Rakshith Sharma'], ['Commercial', '/commercial', 'briefcase', 'Niraj Kumar'], ['Enabling Functions', '/enabling', 'doc', 'Sangita D Gopinath']].map((f) => `<a class="card pad lift org-n" href="#${f[1]}"><span class="b b-soft" style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center">${ic(f[2], 22)}</span><strong>${f[0]}</strong><span class="muted">${f[3]}</span></a>`).join('')}</div>
   <div class="row org-s" style="justify-content:center">${['Legal', 'PACs', 'Finance', 'HR', 'Digital'].map((x) => `<span class="chip">${x}</span>`).join('')}</div></div></section>`;
@@ -2377,7 +2377,7 @@ function orgRerender() {
 }
 function pageLeadOrgBase() {
   setTimeout(orgLines, 60);
-  return `${crumbs('Our Leadership', 'Organisation structure')}<section class="rv">${secH('Organisation structure', { chip: 'Branch tree', sub: 'From the CEO to every team on the ground. Start with the leadership team, then pick a function, a department, a location and a team. Names shown are sample names.' })}${orgTree()}</section>`;
+  return `${crumbs('Our Leadership', 'Our Network')}<section class="rv">${secH('Our Network', { chip: 'Branch tree', sub: 'From the CEO to every team on the ground. Start with the leadership team, then pick a function, a department, a location and a team. Names shown are sample names.' })}${orgTree()}</section>`;
 }
 
 /* ---------- home: Life at HCC, the branch tree ---------- */
@@ -2674,7 +2674,7 @@ function pageLeadOrgBase() {
   let c5 = '';
   if (tm) { const key = f.id + d[0] + l + tm; const size = teamSize(key); const show = Math.min(size, 10); c5 = Array.from({ length: show }, (_, i) => { const nm = i === 0 ? orgName(key) : orgName(key + i); return `<button class="oc-pp" data-act="pcard" data-v="m:${i}" style="--c:${f.col}"><span class="avatar">${ini(nm)}</span><span class="oc-t"><strong>${esc(nm)}</strong><small>${i === 0 ? 'Team lead' : MEM_ROLES[i % 5]}</small></span></button>`; }).join('') + (size > show ? `<p class="oc-more">and ${size - show} more colleagues</p>` : ''); }
   const path = ['HCC', f && f.t, d && d[0], l, tm].filter(Boolean);
-  return `${crumbs('Our Leadership', 'Organisation structure')}
+  return `${crumbs('Our Leadership', 'Our Network')}
   <section class="rv oc-top"><div class="oc-th"><span class="eyb">Organisation structure</span><h2>From the CEO to every team on the ground</h2><p class="muted">Pick a function, then a department, a location and a team. Tap any person for their contact card. Names below the leadership team are sample names.</p></div>
     <div class="oc-lead"><button class="oc-ceo" data-act="pcard" data-v="ceo"><span class="oc-cph">${im('ceo', 'Hemant Rupani')}</span><span><small>Chief Executive Officer</small><strong>${esc(ORG.ceo.n)}</strong></span></button>
       <div class="oc-team">${ORG.top.map((x, i) => `<button class="oc-tm" data-act="pcard" data-v="top:${i}"><span class="avatar">${ini(x.n)}</span><span><strong>${esc(x.n)}</strong><small>${esc(x.r)}</small></span></button>`).join('')}</div></div></section>
@@ -2850,7 +2850,7 @@ function pageHero(img, alt, kicker, title, text, extra) {
   return `<section class="bn rv"><div class="bn-card"><div class="bn-l"><span class="bn-k"><i></i>${kicker}</span><h1>${title}<b class="bn-dot"></b></h1><p>${text}</p>${extra || ''}</div><figure class="bn-r">${im(img, alt)}<span class="bn-seg" aria-hidden="true"><i class="on"></i><i></i></span></figure></div></section>`;
 }
 const BN_META = {
-  leadOrg: ['team', 'Colleagues laughing together at a colorful tiled wall', 'Our Leadership', 'Organisation structure', 'From the CEO to every team on the ground. Search for any person, department, location or team.'],
+  leadOrg: ['team', 'Colleagues laughing together at a colorful tiled wall', 'Our Leadership', 'Our Network', 'From the CEO to every team on the ground. Search for any person, department, location or team.'],
   leadTeam: ['qupid', 'HCC team on stage at the QuPID Manufacturing Confluence', 'Our Leadership', 'Leadership team', 'The people steering HCC, with their department and designation.'],
   leadMsg: ['video', 'A leader speaking in an interview', 'Our Leadership', 'Message from the leaders', 'A new message every month from our leaders.'],
   calendar: ['team', 'Colleagues collaborating at a bar counter', 'Your Calendar', 'Your Calendar', 'Upcoming holidays and events.'],
@@ -3340,3 +3340,15 @@ async function arrExport() {
 })();
 
 
+
+
+;const QUIZ2 = (() => { const n = QUIZ_BANK.length, sets = Math.floor(n / 3), k = ((QUIZ_WEEK + 1) % sets) * 3; return QUIZ_BANK.slice(k, k + 3).map((x, j) => { const r = (QUIZ_WEEK + j + k + 1) % x.opts.length; const opts = x.opts.slice(r).concat(x.opts.slice(0, r)); return { q: x.q, opts, ans: (x.ans - r + opts.length) % opts.length, why: x.why }; }); })();
+function ekoQz2() {
+  if (!S.qz2) S.qz2 = { i: 0, score: 0, pick: null, done: false };
+  const z = S.qz2, Q2 = QUIZ2, q = Q2[z.i];
+  if (z.done) return `<div class="qz-end"><span class="qz-sc">${z.score}<small>/${Q2.length}</small></span><p>${z.score === Q2.length ? 'Perfect score. Well done.' : 'Nice try. Play again to improve your score.'}</p><button class="bt bt-k sm" data-act="qz2Reset">Play again</button></div>`;
+  return `<div class="qz-p" aria-label="Question ${z.i + 1} of ${Q2.length}">${Q2.map((x, i) => `<i class="${i < z.i ? 'dn' : i === z.i ? 'on' : ''}"></i>`).join('')}</div><h3>${q.q}</h3><div class="o4" role="group" aria-label="Quiz options">${q.opts.map((o, i) => { const c = z.pick == null ? '' : i === q.ans ? 'ok' : i === z.pick ? 'no' : ''; return `<button class="op ${c}" data-act="qz2Pick" data-v="${i}" data-fk="qy${i}" ${z.pick != null ? 'aria-disabled="true"' : ''}>${c === 'ok' ? ic('check', 18) : c === 'no' ? ic('x', 18) : ''}${o}</button>`; }).join('')}</div><p class="note" aria-live="polite">${z.pick == null ? 'Pick an answer to check it' : (z.pick === q.ans ? 'Correct! ' : 'Not quite. ') + q.why}</p>${z.pick != null ? `<button class="bt bt-k sm" data-act="qz2Next">${z.i >= Q2.length - 1 ? 'See my score' : 'Next question'} ${ic('arrow', 16)}</button>` : ''}`;
+}
+ACT.qz2Pick = (el) => { if (!S.qz2 || S.qz2.pick != null) return; S.qz2.pick = +el.dataset.v; if (S.qz2.pick === QUIZ2[S.qz2.i].ans) S.qz2.score++; keep(renderMain); };
+ACT.qz2Next = () => { if (S.qz2.i >= QUIZ2.length - 1) S.qz2.done = true; else { S.qz2.i++; S.qz2.pick = null; } keep(renderMain); };
+ACT.qz2Reset = () => { S.qz2 = { i: 0, score: 0, pick: null, done: false }; keep(renderMain); };
