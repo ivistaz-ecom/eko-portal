@@ -1966,3 +1966,21 @@ html body #main section.ll2 blockquote{margin:14px 0 0!important;font:500 clamp(
 html body #main section.ll2 .ll2-btn{margin-top:28px!important}
 @media (max-width:900px){html body #main section.ll2 .ll2-in{grid-template-columns:1fr!important}html body #main section.ll2 .ll2-art{width:min(72%,300px)!important}}
 """
+
+# =====================================================================================================
+# 24 Dec: Employee Toolkit page from v184 (only the toolkit): a welcome from Hemant Rupani at the top and from
+# Ritesh Pratap Singh after "Read and keep", black-and-white cut-outs on a red shape, Read More opens the rest
+# =====================================================================================================
+_TK184 = (Path(__file__).parent / "toolkit_v184_tk.html").read_text(encoding="utf-8")
+def _pg_tk184(m):
+    pg, end = json.JSONDecoder().raw_decode(m.group(1))
+    pg["tk"] = _TK184
+    return "var PG=" + json.dumps(pg, ensure_ascii=False) + m.group(1)[end:]
+JS += [("toolkit: v184 page", "63-eko-d-js.js", r"var PG=(.*)\Z", _pg_tk184, 1),
+       ("toolkit: v184 intro line", "63-eko-d-js.js",
+        "LIT:A welcome from our leaders, your induction video and documents, and the guides you will need after: acronyms, locations, visits, banners, newsletters and social media.",
+        "A welcome from our leaders, the documents and guides you will need after: acronyms, visits, banners, newsletters and social media.", 1),
+       ("toolkit: leader panels keep their white", "63-eko-d-js.js",
+        "LIT:if(e.dataset.lbg||e.classList.contains('nhj6')||e.classList.contains('nhk7'))continue;",
+        "if(e.dataset.lbg||e.classList.contains('nhj6')||e.classList.contains('nhk7')||e.id==='nh-lens'||e.id==='tk-welcome'||e.id==='tk-chro')continue;", 1)]
+CSS += "\n/* v184 toolkit leader panels */\n" + (Path(__file__).parent / "toolkit_v184.css").read_text(encoding="utf-8")

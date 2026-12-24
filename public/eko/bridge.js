@@ -688,7 +688,7 @@
 
 
   /* ---- section headings: the last word in the brand gradient ---- */
-  var GW_SKIP = '.eko-ll,.bn,.lf48,.eko-wl,.ld-tx,.ld,.modal,.side,.eko-pop,.pop,[class*="hero"],.login,footer';
+  var GW_SKIP = '.eko-ll,.tkp,.bn,.lf48,.eko-wl,.ld-tx,.ld,.modal,.side,.eko-pop,.pop,[class*="hero"],.login,footer';
   function bgTone(el) {
     for (var e = el; e && e !== document.body; e = e.parentElement) {
       var cs = getComputedStyle(e), c = cs.backgroundColor, im = cs.backgroundImage, m = null, hex = false;
